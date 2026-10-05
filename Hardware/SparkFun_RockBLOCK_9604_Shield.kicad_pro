@@ -554,7 +554,7 @@
     "annotate_start_num": 0,
     "annotation": {
       "method": 0,
-      "sort_order": 0
+      "sort_order": 1
     },
     "bom_export_filename": "",
     "bom_fmt_presets": [],
@@ -663,7 +663,7 @@
         "uuid": "e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
       }
     ],
-    "used_designators": "D7-8,#PWR2,#PWR4,#PWR47-48,#PWR50,#PWR52-54,#PWR56,#PWR69-76,U1,U4-5,C1,C6,C10-12,C16,J2,J4",
+    "used_designators": "L1-3,D2-11,#PWR2-132,U1-16,RTK.3,C1-44,R1-27,J1-10,JP1-6,F1,FID3-6,G3-4,PVT.3,PWR.3,ST3-10,TP3-8,Q1,Q3,SW3-5",
     "variants": []
   },
   "sheets": [
