@@ -52650,9 +52650,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "untitled.kicad_sch"
+		(property "Sheetfile" "IO.kicad_sch"
 			(at 364.49 244.4246 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

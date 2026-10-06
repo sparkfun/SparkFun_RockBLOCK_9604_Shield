@@ -187,7 +187,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -200,7 +200,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -213,10 +213,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3744fcf0-a1d8-48b1-b985-4036e308ef23")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6d3d828-691c-4fbe-bca2-d2f0ea83eadc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1b14d9c-b5c7-407f-9ad4-665180e206fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/8fc53c4e-9d9b-4b8e-acfd-cc25939d2545")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -379,7 +424,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -392,7 +437,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -405,10 +450,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14106"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e9447e6-4163-4c0e-8efb-4989ea768a67")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "35V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "557fb36a-0b6d-4d54-86a4-a9b002920d39")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e05b92a0-b343-4864-8835-fc2383d4a942")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/f835bc4d-4ee1-40e7-a11b-fb332a3c3254")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -572,7 +662,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -585,7 +675,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -598,10 +688,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-08064"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "844bb76e-fc41-4027-a98e-eb81acc228bf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74ac004c-081a-42d3-96cf-7d4dcc8da90b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c03f336-ccae-4db3-9b7b-d24d7acdf22b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/c9bfb67a-64a2-474b-a343-196419c0b733")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -793,6 +928,12 @@
 		(path "/a21e6db0-b885-4793-a405-9dcb22fe3734")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_text user "Released under the Creative Commons Attribution Share-Alike 4.0 License"
@@ -850,7 +991,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -863,7 +1004,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -876,10 +1017,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6a9e58b-007f-4e54-ba2e-0002a6909fc6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6fa6ca2c-b687-4cb3-8883-6926089aa659")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79f0fb10-a223-4cf9-9f91-8b0a8e626823")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/cfbd4f3f-dbb8-49d1-b9ed-133b252e5655")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1042,7 +1228,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1055,7 +1241,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1068,10 +1254,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "900705f2-4a04-400a-b25d-f7fe80b5f670")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a13d5ba2-10a8-448c-9052-913ce22a3045")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2649816f-65ce-4e21-87e7-dfc1a9179c4e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/41fa8d4c-aef8-4650-bc06-715f2f02ca3f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1235,7 +1466,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1248,7 +1479,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1261,10 +1492,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "437e3465-28c4-472d-a5fe-32c58419e46f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5c340ce3-ae6e-4262-a2c9-ef9f1f735666")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1427,7 +1677,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1440,7 +1690,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1453,10 +1703,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-25001"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d9a2171e-f764-4b9c-99b3-41e6ed41bb5f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "6.3V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86593c4b-7e61-483b-b91b-ecd3afea593c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61e60239-1cff-490b-95af-86a9e69478e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/57bc4544-0a20-4d15-ac92-fa85c93a8fbb")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1620,7 +1915,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1633,7 +1928,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1646,10 +1941,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-09385"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58df05a8-72bf-4d51-a4e2-d908d81c3452")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/8f029d07-48ac-4329-8d05-fa73fc3517dc")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1812,7 +2126,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1825,7 +2139,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1838,10 +2152,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f4cf5a2-c6b7-4a56-92b3-40cd29b6bbb5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1fe9dbd9-c475-41ea-a52b-7b224b73277e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2f8d729-fae1-4c67-b227-d9edd6470bf2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/fec5291f-5759-4b3c-bac2-354de553a7be")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2003,7 +2362,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://tech.alpsalpine.com/cms.media/product_catalog_ta_02_skrp_en_2cd80f610b.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2016,7 +2375,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single Pole Single Throw (SPST) switch"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2029,9 +2388,41 @@
 				)
 			)
 		)
+		(property "PROD_ID" "SWCH-24981"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "201b437b-5e0c-4e92-9b0d-d98244884176")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mfg Part#" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e978a96-240a-4a7f-a963-cab4133f7e95")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5246bfaf-4f97-436c-bb60-ab2343bb9610")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2233,7 +2624,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "9mm SMD Audio Buzzer"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2246,9 +2637,28 @@
 				)
 			)
 		)
+		(property "PROD_ID" "COMP-08568"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7cc0268-753e-435a-8ff6-4d1385b58a58")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/58e18ce7-c44c-4fb3-92ec-6057b1ad5b75")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2481,7 +2891,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2494,7 +2904,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2507,10 +2917,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a4b5b2a-7009-4153-8722-a779c8793260")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e10c67f-5e06-40ff-a98f-ea2ada8f03f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1595f59-143b-4f61-9a94-c23cfed70efa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/357236a7-48ec-4af9-82b5-0860d6227b29")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2671,7 +3126,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/SMLE12_Series_Rev2.0_2007.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2684,7 +3139,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2697,10 +3152,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-08575"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d741f516-eb3d-47ce-8037-6b147e72af8e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/5939f6b8-538d-41bf-9e8a-5ad9ec9ee70e")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2865,7 +3339,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/gpn/SN74CBTLV1G125"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2878,7 +3352,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single FET Bus Switch"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2895,6 +3369,12 @@
 		(path "/d11d22fd-e2d6-4284-88a6-7e402d564e78")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "5" "3" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3081,7 +3561,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3094,7 +3574,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3107,10 +3587,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14106"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70d59a67-2ee4-4630-9415-018483091034")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "35V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55f4d7a5-0e3a-4c12-88be-d08f0522eb0c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c9c70c4-9098-49a6-8252-e20a22f869f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/60465257-3aa5-4f2f-8719-3242e1433702")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3276,7 +3801,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG4005EJ.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3289,7 +3814,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Schottky diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3302,10 +3827,68 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-10955"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "036736ff-e1c2-4679-9f96-e6f6f816e6bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "0.5A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ade5c7a0-e9de-4341-955e-ca7dbcc63ae1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VDrop" "0.42V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcd82f08-8048-40b2-8b66-0e7881c92182")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "40V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b987afb-b835-49a3-b864-72e0e2f1dcf4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/7d42c966-0877-469d-90b9-1764893580d3")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3412,7 +3995,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3425,7 +4008,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3438,10 +4021,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-09385"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "036c62fe-1d69-4f10-962f-54889ce04678")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/dcbadd2b-198a-45cd-9dc7-dc95a38f4c11")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3604,7 +4206,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3617,7 +4219,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3630,10 +4232,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14106"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bc49ffee-303c-4cfb-bc2d-5efe474f7fe0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "35V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a037c628-1189-4790-ac89-58a9ea5ad173")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15c06918-6621-4eac-b5ae-94fdfd7f1ff9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/b74e70e4-7b7d-4f76-8794-5a19901ea05b")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3799,7 +4446,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG4005EJ.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3812,7 +4459,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Schottky diode"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3825,10 +4472,68 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-10955"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "912f7cc3-11ea-41cd-878e-2f85c49060a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "0.5A"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a3b266a-e8b1-4480-a999-a543395cdcac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VDrop" "0.42V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02ee86c9-e8a5-44e6-8d06-5ab79baf8e1e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "40V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94db3234-7031-4c49-b8be-c6ad6f283a80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/8220c858-3cf7-4877-9512-8a909ac2c86d")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4463,7 +5168,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/P02/JELF243A-9135.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4475,7 +5180,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Inductor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4487,10 +5192,42 @@
 				)
 			)
 		)
+		(property "PROD_ID" "NDUC-14107"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14333f38-48e3-4936-982e-e87850c7a389")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Current" "700mA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dab534ac-d889-44a5-8667-af7abd7bdb15")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/0605dce6-2021-4863-8f19-9fb64f32f834")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4613,7 +5350,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4626,7 +5363,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4639,10 +5376,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-25001"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d8b6289-850d-4666-8caa-7b91bf56ed08")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "6.3V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "939a3e3f-b1cb-46e6-a583-7b65186c9caa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "febbf2df-f39f-4e4d-8cd4-c5885d2abfd4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/44b78c4c-f5f2-403e-9a62-a7f5c6ee8796")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4821,7 +5603,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "6-DoF IMU"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4834,10 +5616,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-18009"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "caba8486-b8c3-49f2-a24e-aa65e4aa6c70")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOIC*5.23x5.23mm*P1.27mm*")
 		(path "/5823da0d-a03d-4857-9ff5-ec344b6b11e6")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "8" "5" "4" "9" "6" "7" "14" "13" "1" "12" "2" "3" "10" "11")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5253,7 +6054,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5266,7 +6067,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5279,10 +6080,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d33f781-32fa-4572-aafe-0ae50f3a06a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a5f13043-fe90-40f3-9b50-966d61fb9a4c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "033d46b6-685e-485f-9a1e-a56c45c0d48b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/66f87131-b51f-42f0-8224-97aec97d97ab")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5443,7 +6289,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32g030c6.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5456,7 +6302,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "STM32 32-bit MCU"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5469,10 +6315,31 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f03e775-1d73-4f2e-b02c-937083d9de2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "LQFP*14x14mm*P0.5mm*")
 		(path "/3f1cecc3-df1c-4b39-ba3e-c7bddfb95f07")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "6" "19" "18" "2" "3" "4" "5" "7" "8" "9" "10" "11" "12" "13" "14"
+					"16" "17" "15" "20" "1"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -5829,7 +6696,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5842,7 +6709,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5855,10 +6722,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eff6819c-1d1b-4740-a596-3162ede64cc7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c1268ed-9182-4d2d-a55a-759435abe942")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6def474e-74e9-4631-a569-3cccce8d31d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/a38a2571-d84c-43ad-822f-566fc7b212b9")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6021,7 +6933,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6034,7 +6946,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6047,10 +6959,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b01f9107-4140-45c1-9bf1-677dc859955a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4cf040e6-da12-4acd-972e-ee5cbb941751")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "29b6a93a-6b96-460c-a46b-639b54971953")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/a982893e-bc7c-4a7b-8d7b-f8c2910fe272")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6214,7 +7171,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6227,7 +7184,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6240,10 +7197,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e38ee33-ed1b-4140-88a8-a867a49d9650")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/0e1b93a1-4e79-4f18-bf84-a745922f5192")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6407,7 +7383,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6420,7 +7396,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6433,10 +7409,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-07863"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a099f0b-470b-4f95-bad8-0ff94bf671f5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/09d43041-c24d-42b1-8bd9-bc1a7ec40f33")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6611,7 +7606,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6628,6 +7623,12 @@
 		(path "/7a72b518-2fca-4a85-8df7-c0d3aac86170")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6689,7 +7690,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/gpn/SN74CBTLV1G125"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6702,7 +7703,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single FET Bus Switch"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6719,6 +7720,12 @@
 		(path "/b9e3dfad-97e6-42ef-ba98-99b33c3b21f2")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "5" "3" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6905,7 +7912,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6918,7 +7925,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6931,10 +7938,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-08390"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "474afc76-8c46-4388-8193-02955e10f2ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aec80204-c5aa-43bb-af14-b64601c58b80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1fc731a3-c859-48f7-a01d-2c377c135a4a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/bd0b88bd-b128-481d-b90d-9f4fdbeb8cb4")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7098,7 +8150,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7111,7 +8163,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7124,10 +8176,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d81e843d-8cca-4658-8e1e-cd0313942c8d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/f5931665-e48c-43ea-937b-f4aceca1c7a5")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7302,7 +8373,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7319,6 +8390,12 @@
 		(path "/a7ec6cc9-20f8-4a12-9541-29a9be25ae1c")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -7369,7 +8446,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "Power_Jack_SMD"
+		(property "Value" "Barrel_Jack_SMD"
 			(at 3.81 3.302 180)
 			(layer "F.Fab")
 			(uuid "31121861-6ae9-4fa9-b73e-0cc6e3dfef20")
@@ -7381,7 +8458,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" "https://gct.co/files/drawings/dcj200-05.pdf"
+		(property "Datasheet" "https://tensility.s3.us-west-2.amazonaws.com/uploads/pdffiles/54-00164.pdf"
 			(at 0 7.62 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7394,7 +8471,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "DC Barrel Jack with an internal switch"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7407,10 +8484,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CONN-08106"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dbadde12-1fb2-4dd8-ab23-2d39f3ffe3f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "BarrelJack*")
 		(path "/e8afb2f7-2f88-4314-bd24-77f3167fedaf")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "PWR" "GNDBREAK" "GND")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7692,7 +8788,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/szlcsc/Jiangsu-Qin-Heng-CH340C_C84681.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7705,7 +8801,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "USB serial converter, UART, SOIC-16"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7718,10 +8814,31 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-14038"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d23d5984-ee8c-44d2-a201-42febcf4bef1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOIC*3.9x9.9mm*P1.27mm*")
 		(path "/5a22c981-e592-4dc7-a847-8ce1576578c1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "15" "5" "6" "7" "8" "4" "16" "1" "2" "3" "9" "10" "11" "12" "13"
+					"14"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8244,7 +9361,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://tech.alpsalpine.com/cms.media/product_catalog_ta_02_skrp_en_2cd80f610b.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8257,7 +9374,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single Pole Single Throw (SPST) switch"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8270,9 +9387,41 @@
 				)
 			)
 		)
+		(property "PROD_ID" "SWCH-24981"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3cfd37e7-0661-45d3-aade-4fcee112f157")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mfg Part#" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8194417-37a9-43d1-b71c-0f4dc811aa3f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/30637ed0-c329-4a5d-b6ea-b2b12f3c2ce6")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8460,7 +9609,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://tech.alpsalpine.com/cms.media/product_catalog_ta_02_skrp_en_2cd80f610b.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8473,7 +9622,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single Pole Single Throw (SPST) switch"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8486,9 +9635,41 @@
 				)
 			)
 		)
+		(property "PROD_ID" "SWCH-24981"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2d7d35c-4677-4df3-a97a-3ed818c1d70b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mfg Part#" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c169eba6-d39f-4792-991e-7938dc42bbbc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75c232e7-cab8-4893-9ee5-a710ddc52ba1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8678,7 +9859,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8691,7 +9872,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8704,10 +9885,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-07857"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "686a3b30-285c-4483-9911-8b75b09f1bb6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/3582b7ed-8df0-4ceb-9710-f4bdf7a88193")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8871,7 +10071,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/pca9306.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8883,7 +10083,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Dual bidirectional I2C Bus and SMBus voltage level translator"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8895,10 +10095,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-14450"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb3ff138-5c6f-4bea-855c-e73cfbc490ec")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SSOP*2.95x2.8mm*P0.65mm* VSSOP*2.3x2mm*P0.5mm* X2SON*1.4x1mm*P0.35mm*")
 		(path "/3b94a612-438c-47ac-b88c-01bf7cc4a7cf")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "4" "2" "1" "7" "8" "6" "5")
+			)
+		)
 		(attr smd allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9209,7 +10428,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9222,7 +10441,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9235,10 +10454,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "596f00d7-3eb1-42b3-9d80-0c3e8f65fe8e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9be5f3bf-d465-4172-b100-84f72b76a5a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e033d8e-8f99-4733-aede-100b8e86133e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/173273ab-51b7-4d2e-bad5-01aff0cabd9c")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9400,7 +10664,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://tech.alpsalpine.com/cms.media/product_catalog_ta_02_skrp_en_2cd80f610b.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9413,7 +10677,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single Pole Single Throw (SPST) switch"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9426,9 +10690,41 @@
 				)
 			)
 		)
+		(property "PROD_ID" "SWCH-24981"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6698edc4-2e87-437a-8811-2ab77fceb00a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mfg Part#" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7baedc42-16bd-4d28-9079-32e524facafa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/1213b303-6784-4dea-a732-d8e9b6dbf53d")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9618,7 +10914,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9631,7 +10927,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9644,10 +10940,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-12083"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2df9565-f5a6-4ff5-8cdc-fb36bf6e3781")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/7d911ae5-9353-4866-a597-d5fa0b607438")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9811,7 +11126,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9824,7 +11139,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9837,10 +11152,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-12083"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3a5e235-bc2f-4e81-95d8-f7d3d3bf267d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/4b38018e-5902-437a-a956-e61d7a823e2e")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10017,7 +11351,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Drill holes for mechanically mounting via screws, standoffs, etc."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10034,6 +11368,12 @@
 		(path "/0de61cb4-ac28-47f1-8f00-7dbc859bb252")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10109,7 +11449,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10122,7 +11462,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10135,10 +11475,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20259353-cb67-4a83-b53f-b8267d093937")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/a32b585c-6f98-4651-aa3c-f31b9878a4c4")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10346,6 +11705,14 @@
 		(path "/dddd6cac-e6b2-4675-b35b-035555aa37ef")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15"
+					"16" "17" "18"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11176,7 +12543,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11189,7 +12556,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11202,10 +12569,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14973"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73dc78aa-c63b-4e81-9d72-731d75330b8c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "10V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20c8e3ec-b14a-4bf4-9587-d5f2b7c67318")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9cff7544-6a34-402b-a54a-57c0c8dca57b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/83a61666-01a0-46e0-9681-a844909b13d1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11368,7 +12780,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11381,7 +12793,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11394,10 +12806,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e23dabb-b76a-469f-9257-17615fe704e4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a450712-56d8-4c71-9674-a33b43229ccc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6bf8b8b-67aa-4bce-9b69-ea28df7463d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/4722fb5f-4e8d-4d66-b880-1e13fd8fd869")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11558,7 +13015,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SYCK.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11571,7 +13028,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11584,10 +13041,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-09003"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e96e6d24-fe6f-471a-85b5-91d3fb21b588")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/b1902f4b-5599-4050-8d32-b229bedb88cf")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11756,7 +13232,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG4005EJ.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11769,7 +13245,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Schottky diode"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11782,10 +13258,68 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-10955"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "380f4334-25e6-48a0-8590-b47fffc2f31d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "0.5A"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d58f6e31-7753-4129-9910-447eeccd452d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VDrop" "0.42V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2e1724b-eda9-44a2-8ba1-ae4f0a0b034b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "40V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93516c7d-4997-4fb6-a110-3113fb6b7c6e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/7f533433-00cc-47d3-82b4-7f041c10adcd")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12058,7 +13592,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG4005EJ.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12071,7 +13605,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Schottky diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12084,10 +13618,68 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-10955"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "392b160d-44cc-4013-abf3-1498dd587fff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "0.5A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aca5a680-7dbe-4c45-83bf-863d6bee4652")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VDrop" "0.42V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61eec3e8-7165-494d-aff4-0a7933095503")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "40V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a9a44639-8854-4120-913b-f8ef61140720")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/186191f3-eb95-4c26-a2b9-58ea11442da1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12193,7 +13785,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12206,7 +13798,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12219,10 +13811,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e67798bd-ea3b-466b-8e83-78d24914ba13")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "862b1d78-09c1-4647-8233-725108827882")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc3038aa-9983-459e-a06e-6cbbe7ffb387")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/323a0b4e-8e3e-4cb4-8308-ceb046d51f37")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12386,7 +14023,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12399,7 +14036,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12412,10 +14049,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-09824"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4fb15217-6736-4c91-a84f-2083c70457e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6896da2-922a-425b-82b4-278ac2e8944e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5efe1bd1-81bd-45c4-919d-4412989183e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/7607905c-a8ad-4f57-8938-6b9181dacf7d")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12579,7 +14261,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12592,7 +14274,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12605,10 +14287,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-10066"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47120dd2-1f13-4c44-a097-d00ee7058046")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d253d75a-a860-45b6-bab8-fe3a4aa2a5b1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12785,7 +14486,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "SMA PCB Edge Mount connector"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12798,10 +14499,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CONN-19593"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "522c5ef8-0eec-4552-ada1-5f57d6bb2744")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO*")
 		(path "/181e141a-7184-41a9-a948-524394d055cc")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -13663,7 +15383,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13676,7 +15396,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13689,10 +15409,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "837a4175-f9df-49a8-bc5c-58bd7c50727b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "222dc643-b3b1-4c41-a571-46c05336b4c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe730750-3bcd-4bfb-9dd7-bedcb0a1486f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/25322568-3e5c-4a50-9fc1-e9b5af4e6efd")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13858,7 +15623,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/BMRA000606306R8MA1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13871,7 +15636,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Inductor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13884,10 +15649,42 @@
 				)
 			)
 		)
+		(property "PROD_ID" "NDUC-17223"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef8af3dc-3a0f-47aa-aceb-822e297015a0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Current" "4.5A"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4d38b6b-5cd1-4663-8c64-10fdbd0217cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/f1349f81-3bcb-4cfc-80d4-643fe7ace0aa")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13991,7 +15788,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/3/0/b/4/0/00140.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14003,7 +15800,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Cortex Debug Connector 10 pin"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14015,9 +15812,28 @@
 				)
 			)
 		)
+		(property "SF_ID" "PRT-15362"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "473b7beb-5ca1-4267-b941-826d90f5a627")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4ac6d41d-e413-49fe-9e1d-103615c3d4f6")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "9" "3" "5" "7" "10" "2" "4" "6" "8")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14382,7 +16198,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14395,7 +16211,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14408,10 +16224,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c8a0186-5b8d-47f3-91c5-94f976b58606")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/48e04a3b-6eb3-4da1-b351-3484331256ac")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14840,7 +16675,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://tools.molex.com/pdm_docs/sd/1050270001_sd.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14853,7 +16688,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Micro SD socket External Pin"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14866,10 +16701,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CONN-20948"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19603bf6-27f6-448f-a2c5-1cd836c65ddb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "microSD*")
 		(path "/a829c7e8-4402-4ee1-9048-f154f89871fe")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "4" "2" "1" "8" "7" "5" "3" "9" "10" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15596,7 +17450,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15609,7 +17463,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15622,10 +17476,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14106"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27f7f3cf-5df8-41f7-b256-00bbf4020460")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "35V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3260b8f9-2b4d-40c7-8cf0-09a4f2963217")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb20b00b-cc9a-4461-b141-e7ee06ad5cbd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/9ae9f00b-afe2-4294-a268-e5cfe4234613")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15788,7 +17687,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15801,7 +17700,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15814,10 +17713,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-25001"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65c4a41a-bca6-4d89-ace9-5d561ead7e18")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "6.3V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a0417afc-fbf0-4e34-a164-b93c918235e5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85c34da1-d3d7-448c-be62-9be614985151")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/e065650a-a37d-4871-89d3-965e8c18418e")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15981,7 +17925,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15994,7 +17938,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16007,10 +17951,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14973"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bbfc4e14-292d-428d-8c59-afceee79f83e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "10V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "efd2ce7f-2539-4a68-99cf-6f9a87d6e954")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a36fece-38a5-4bbf-b78c-f72dbe45f3b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/d31e6a50-cb8d-4d1c-bde9-2133cdca4db2")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16174,7 +18163,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C313.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16187,7 +18176,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16200,10 +18189,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08609"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22823918-b76f-49f5-a89e-6d329e5dce0d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/cf4cf339-1dd7-4d24-9e36-f241641bf5d4")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16367,7 +18375,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16380,7 +18388,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16393,10 +18401,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2b54596-6c28-4ca9-ada8-2013149ace6b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d8e9092d-3789-4dd5-a5f9-d868e3510ca5")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16560,7 +18587,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16573,7 +18600,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16586,10 +18613,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9ff4000-6c8f-4b50-8084-3dc2d9580b46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/b025aff6-2f4a-48d9-b838-b706a3525a51")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16753,7 +18799,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/pca9306.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16765,7 +18811,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Dual bidirectional I2C Bus and SMBus voltage level translator"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16777,10 +18823,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-14450"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce196448-5ba5-465a-a2a0-c187ec28d432")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SSOP*2.95x2.8mm*P0.65mm* VSSOP*2.3x2mm*P0.5mm* X2SON*1.4x1mm*P0.35mm*")
 		(path "/9199a16e-059e-4af3-a326-e549b8ce6c9b")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "4" "2" "1" "7" "8" "6" "5")
+			)
+		)
 		(attr smd allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17092,7 +19157,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17105,7 +19170,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17118,10 +19183,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de5d7de0-5c85-48f6-9b66-a711961bd576")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/21e442af-6f34-4eba-a5d0-945534688e70")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17298,7 +19382,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Drill holes for mechanically mounting via screws, standoffs, etc."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17315,6 +19399,12 @@
 		(path "/fa42017c-6469-4f5b-9b29-d709dc9e0b92")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -17389,7 +19479,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17402,7 +19492,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17415,10 +19505,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15500933-776a-4e1e-a11e-517e3e3d579c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c269a4f-d332-47ed-a127-db9c90e73a30")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f20bc30-a966-453d-881b-c40e72a86fbb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/58271721-e81d-40a9-b861-d24a51975c91")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17582,7 +19717,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17595,7 +19730,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17608,10 +19743,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "51711358-a692-4d6a-bdb0-40551d2d063b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/572a04e9-56e8-4af0-96f0-b8fcf839dfdc")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17774,7 +19928,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DT1042-04SO.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17787,7 +19941,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Very low capacitance ESD protection diode, 4 data-line, SOT-23-6"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17800,10 +19954,42 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-13538"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ffe39233-b8fa-49c3-b99d-fa94fee3acc5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Rating" "5VWM/9VC"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34b65571-427f-4f46-869b-95c6ceea9019")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23*")
 		(path "/64883398-2476-47eb-b641-a0f3aaec0af1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "6" "1" "5" "2" "4" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18038,43 +20224,6 @@
 		(uuid "933877ba-b360-4de9-8cbd-1405257b6557")
 		(at 151.57 57.46 -90)
 		(tags "SparkFun Raspberry Pi Hat Connector SMD Passthrough")
-		(property "Value" "2x13_SMD_Passthrough"
-			(at 0.0375 17.35 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "6d03fcb1-c8dc-4664-b5b7-551f5b31a051")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.raspberrypi.org/documentation/hardware/raspberrypi/schematics/rpi_SCH_3bplus_1p0_reduced.pdf"
-			(at 0 26.924 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f6a05058-86ab-46cb-a373-a10d29f32b07")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 4.8 -32.5 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "cb0fc7a0-aead-43ec-95f8-44840967e1c2")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
 		(property "Reference" "J4"
 			(at 0.0375 -17.26 270)
 			(unlocked yes)
@@ -18087,10 +20236,68 @@
 				)
 			)
 		)
+		(property "Value" "2x13_SMD_Passthrough"
+			(at 0.0375 17.35 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(uuid "6d03fcb1-c8dc-4664-b5b7-551f5b31a051")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.4uconnector.com/online/object/4udrawing/21010.pdf"
+			(at 0 26.924 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6a05058-86ab-46cb-a373-a10d29f32b07")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Description" "2x13 surface mount socket with passthrough and alignment pegs"
+			(at 4.8 -32.5 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cb0fc7a0-aead-43ec-95f8-44840967e1c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PROD_ID" "CONN-"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71755540-7fe0-4f68-93b0-25d613d909a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "PinHeader*2x20*P2.54mm*Vertical* PinSocket*2x20*P2.54mm*Vertical*")
 		(path "/f964ae91-fb91-464b-9212-2a2fa6d42d2b")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "17" "19" "21" "23" "25" "2"
+					"4" "6" "8" "10" "12" "14" "16" "18" "20" "22" "24" "26"
+				)
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.5 16.61)
@@ -18895,7 +21102,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Package-Files/SOT363.pdf"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BC846BS.pdf"
 			(at 0 2.3 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18908,7 +21115,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100mA IC, 65V Vce, Dual NPN/NPN Transistors, SOT-363"
 			(at 0 -1.4 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18921,10 +21128,33 @@
 				)
 			)
 		)
+		(property "PROD_ID" "TRANS-13337"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dddca2cf-0c04-4510-9a18-2943836b651e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?363*")
 		(path "/eb979999-5cd8-4677-bf5d-f9e8b26cef1c")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "6" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "3" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19122,7 +21352,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19135,7 +21365,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19148,10 +21378,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "555a1c18-eb55-4f63-ba5d-8ab9c5978036")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/0be30cf8-6e74-4103-83ba-0e2b034a6a38")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19314,7 +21563,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19327,7 +21576,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19340,10 +21589,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b415fe37-437d-4974-bf5e-677aadbad07a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6cbe0be-6f34-47e8-a54f-4385c01885ef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27ac5757-c8a7-48d9-883e-aaefcbab3716")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/84b32ffc-a366-4746-b642-23c42d71a801")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19506,7 +21800,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19519,7 +21813,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19532,10 +21826,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c642f5b-db4f-4ff5-aacc-e48abbcb1b05")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0618874b-df1c-49a5-b7a5-3b95a4086f9a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0bb97df8-ed73-467f-ab2a-b434e2782ff5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/671af214-2b52-488d-a247-20a097577d81")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19699,7 +22038,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19712,7 +22051,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19725,10 +22064,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b0a7d960-9a4d-4362-b455-00ad295387a7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/86a41b29-c0b6-47fd-8455-6f3d80d5ea3d")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19891,7 +22249,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" "https://cdn.sparkfun.com/assets/parts/1/2/2/8/9/Qwiic_Connector_Datasheet.pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
 			(at 0 3.25 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19904,7 +22262,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "4 pin JST 1mm polarized connector for I2C"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19917,10 +22275,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CONN-13694"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "518a7e44-31bd-4c23-8b62-0492f46d0932")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/419547d5-38a9-4c2b-80ab-5f8a12ed39cc")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "4" "3" "2" "1" "NC1" "NC2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20099,7 +22476,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9555.pdf"
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tca9555.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20112,7 +22489,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16-bit I/O expander, I2C and SMBus interface, interrupts, w/ pull-ups, QFN-24"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20125,10 +22502,31 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-27579"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c044c8cb-653e-409b-8f03-38d4f9aae32d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "WQFN*1EP*4x4mm*P0.5mm*")
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/76384ccb-bf90-4763-bce8-7eabccb2a3dc")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "20" "19" "22" "24" "23" "18" "9" "21" "25" "1" "2" "3" "4" "5"
+					"6" "7" "8" "10" "11" "12" "13" "14" "15" "16" "17"
+				)
+			)
+		)
 		(solder_paste_margin_ratio -0.05)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -20659,7 +23057,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20672,7 +23070,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20685,10 +23083,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a560a43-660f-4a4d-8fad-9c414ad86f79")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ff0baf4-e501-4701-b3fe-316cd846e6c5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f47cd5f-a7c3-4570-aed8-6a4061691129")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/c6a9ac5f-cc0f-4ac3-b7bc-3d7a0631a587")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20852,7 +23295,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20865,7 +23308,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20878,10 +23321,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b23908eb-ce02-4f7a-a038-f4a75f744975")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/bddbc33b-dc26-4e2b-8f3b-b43cf862dedb")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21047,7 +23509,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS16J.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21060,7 +23522,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21073,10 +23535,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-09646"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4112d619-ead8-4d08-ad6f-27761308cf6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc422643-cb23-42f7-98ef-ceaf6b1d7eb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IRev" "0.5μA"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30cbeaae-ae05-4da0-8ece-e65c433028d5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/122ff173-b646-473d-a9d7-ce0237379983")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21182,7 +23689,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21195,7 +23702,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21208,10 +23715,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99859f34-bc33-4742-8d5b-b98af3e77736")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3ae2213-c755-4d14-ad55-a3419dde6de1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "41cb8f3c-df16-4c69-99cc-4e23e81b295c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/fbb3d56c-2ec5-4881-9e4f-d6dd3013b47c")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21374,7 +23926,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21387,7 +23939,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21400,10 +23952,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-25001"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71b58624-7c00-4177-b422-cc3fa4646227")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "6.3V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ac3426c-946e-4f3c-a49b-442609867f2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8ed4ae9-3ddb-49b9-941a-e6c3e767cc9e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/ff1adca2-b7b1-4360-a680-0c312dde9f18")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21568,7 +24165,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.richtek.com/SaveDownload.aspx?specid=RT9080"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21581,7 +24178,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21594,10 +24191,68 @@
 				)
 			)
 		)
+		(property "PROD_ID" "VREG-19034"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1597dbc7-4727-48c1-a9df-e022c8674129")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "5.5V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef780054-027b-4f33-9ebe-b3436cd11515")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "600mA"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b4e159a-c1fa-440b-9f37-546af9df4b30")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Iq" "4µA"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "daf0828d-5909-4e20-b1d3-ed5db2c8c2e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23?5*")
 		(path "/971a5a2f-9e59-4b23-a920-429c267177d3")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2" "4" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21845,7 +24500,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21858,7 +24513,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21871,10 +24526,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-08064"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e35ea46a-7dae-4aa5-ac9b-8cc85af9bc68")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2f4c5bd-4790-4b7f-a82a-24788787264c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fe134b1-ace9-4fa3-ad2b-5ffc3bf13c85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/b9a9c9dd-cbab-4916-86c6-87ad80a7473a")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22038,7 +24738,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C313.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22051,7 +24751,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22064,10 +24764,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08609"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e38b6a59-6141-4394-b089-149c74103548")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/babce5bb-4f83-4152-870f-4707e7821c8a")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22231,7 +24950,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22244,7 +24963,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22257,10 +24976,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3bd8e657-e1fc-401d-8f58-6d5e2a20ec53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/6cd7cab6-0efe-4f53-8d81-35ad84c66686")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22421,7 +25159,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22434,7 +25172,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22447,10 +25185,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-17976"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c41b2231-179c-421c-a6a2-0ae5fef4f732")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/f0ea3a4e-c56b-452e-8ee0-d68e5ff4cea5")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22617,7 +25374,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22630,7 +25387,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22643,10 +25400,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14973"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3741a79d-ee50-4731-a773-0d1039f14e1a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "10V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71d2b372-b347-402b-a62b-0ef7129a1bae")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "602d9047-5b34-4372-a7c9-9e5f720c699d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/75b17e7a-b66f-4d06-a659-696f98a43504")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22811,7 +25613,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.farnell.com/datasheets/89200.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22824,7 +25626,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "The MAX809 and MAX810 are cost−effective system supervisor circuits designed to monitor VCC in digital systems and provide a reset signal to the host processor when necessary. No external components are required."
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22837,9 +25639,28 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "539852a5-bee3-47fd-82f5-3f105fd8afa2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f4f01d0b-329b-459c-9214-c94b0174793f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23019,7 +25840,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Drill holes for mechanically mounting via screws, standoffs, etc."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23036,6 +25857,12 @@
 		(path "/610183dd-95f9-41d8-9d94-67fa53a94ad2")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -23110,7 +25937,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23123,7 +25950,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23136,10 +25963,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfb600ee-a536-4e14-8f9a-d1976fae3eed")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7402bdac-abcf-43c2-87dd-fbe688d7abe8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23a3d2e4-2d82-4f4c-8300-f154f0e20bd9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/00be8c18-c6b5-4e69-aa3b-edd17cd3c8f3")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23302,7 +26174,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23315,7 +26187,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23328,10 +26200,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5b89157-5ebf-499b-a74f-db03b9521fd9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "72f34215-3eec-41cb-bf32-385450040784")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ec68f45-78e6-45e6-a966-86fad7175f9c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/b579182e-140b-4f33-82a2-d7eb4dd30d2f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23496,7 +26413,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.richtek.com/SaveDownload.aspx?specid=RT9080"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23509,7 +26426,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23522,10 +26439,68 @@
 				)
 			)
 		)
+		(property "PROD_ID" "VREG-19034"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f3c3e9b-242e-4f25-8988-5f4b7cecfd7c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "5.5V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3894565b-9f6a-4bcc-b659-d67b2c26742a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "600mA"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36642c65-d495-447f-9c90-55a351f18078")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Iq" "4µA"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64e83fa7-3769-4343-8582-0ca6add97389")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23?5*")
 		(path "/6c6c5aab-45cd-478d-814c-98d9bd32770f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2" "4" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23772,7 +26747,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23785,7 +26760,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23798,10 +26773,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-25001"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f117c00-9b4d-4a0f-b1f1-31c25bde4399")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "6.3V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28f1055e-7324-4471-92ab-12217dce4173")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e2fbb21-85f1-4327-8d73-b2e40507d95d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/5fa7099a-0ac7-466c-a3d6-48c1bf1bb51c")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23964,7 +26984,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23977,7 +26997,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23990,10 +27010,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-08390"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "625e56c8-6f31-4017-b037-5c4dac6da4f3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "931eda78-4d56-4c22-878c-b5692936bb53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bac4d74a-0b82-4e09-a218-53c981984a0f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/e93ce7ef-cb23-4d74-9f43-5d90de796a2a")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24157,7 +27222,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24170,7 +27235,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24183,10 +27248,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0beac9b2-770c-4972-8ae1-0a1a4c6cfe6c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d3867f28-0a66-4d09-a0c5-0f1cac20fa71")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24349,7 +27433,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24362,7 +27446,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24375,10 +27459,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8298f883-9c3b-4189-bc0b-f60678691fec")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19f52833-66db-46e4-bc15-1c775b18a949")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06578c99-a45e-4d7e-a9d9-575f1b7e8a73")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/5826eb1e-207a-4eea-95bb-7a1b52ff90d5")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24541,7 +27670,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24554,7 +27683,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24567,10 +27696,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-08913"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70288775-34b8-445b-862f-60a1a5abde54")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "927ab22e-6fa5-4c88-baa9-e7497cf5ae0b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "5%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca08b4ee-55c7-4963-8d38-9f9f271d0a6e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/a5208855-3d74-4f2b-b062-c65ec642e19a")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24732,7 +27906,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=MS8607-02BA01&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=CAT-BLPS0018"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24745,7 +27919,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "The MS8607 is a low power digital sensor providing 3 environmental physical measurements all-in-one: pressure, humidity and temperature (PHT)."
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24758,10 +27932,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-15048"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90747377-e058-4ee1-969d-63ce5924af23")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "LGA*3x5mm*P1.25mm*")
 		(path "/361253ad-5185-4790-92ed-48d817ab5fef")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "7" "8" "1" "3" "2" "4" "5" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25130,7 +28323,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "Val**"
+		(property "Value" "U.FL"
 			(at 0 2.2 270)
 			(layer "F.Fab")
 			(uuid "954be676-ffcd-4bc6-b11d-bd02bd644a69")
@@ -25143,7 +28336,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2607/UFL%20Series.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25156,7 +28349,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "SMA PCB Edge Mount connector SMD"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25169,10 +28362,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CONN-09193"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82cebef4-ec5d-4adb-b760-dc781c414af6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO*")
 		(path "/d889d0fa-c750-4814-bb3e-b208076e00e1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25381,7 +28593,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25394,7 +28606,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25407,10 +28619,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28c466e0-6000-434a-be37-9697eebd1996")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd155bce-e519-4161-88e1-7a1f2ad7755b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "caf73caf-a817-404c-92d3-7e979891a8c9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/ac82c8e5-954d-4d5f-8178-2de0b2e8342f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25572,7 +28829,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/gpn/SN74CBTLV1G125"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25585,7 +28842,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single FET Bus Switch"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25602,6 +28859,12 @@
 		(path "/fa6a6529-5445-4225-a449-099f0bfb5e65")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "5" "3" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25789,7 +29052,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25802,7 +29065,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25815,10 +29078,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df75a10a-3dac-4b4b-b840-4aace3de4d3f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/eba717e3-cc90-4669-98ae-9935dfb4c407")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25984,7 +29266,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS16J.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25997,7 +29279,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26010,10 +29292,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-09646"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "66a6a83f-f793-4e4a-9acd-3c5e8c38646e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "100V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b959d73f-c586-47ea-8cac-8deb380fa10b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IRev" "0.5μA"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "716794dd-6b13-4e65-9e3e-41ca956ac559")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/724f1bb1-9836-42fe-a366-83508d443250")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26119,7 +29446,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26132,7 +29459,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26145,10 +29472,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14106"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6bb07ea9-27bd-491f-bf83-a068388081d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "35V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1cd3ab1d-0dd5-4776-af42-5d6659486671")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c876d90a-0c30-4e24-9a3a-7bad9cab3609")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/00b22ca8-965b-4722-bbd4-70f5620e97fa")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26312,7 +29684,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26325,7 +29697,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26338,10 +29710,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08416"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c390c917-e30c-4fb9-b63e-1019161dc69b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/ff1bc882-975e-4a40-b441-9866869a2072")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26504,7 +29895,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26517,7 +29908,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26530,10 +29921,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-14106"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6af299f1-5797-4d30-a34c-e390345323ef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "35V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81d8c169-9b26-4ce2-85cd-30c02c5f9ba2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ade04be9-a986-4371-8c86-a5d73e816291")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/62ad2504-afbc-40e5-a6f6-f0c4b8702efe")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26695,7 +30131,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63356-AP63357.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26708,7 +30144,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Buck Regulator, Vin=3.8-32V, Iout=3.5A, Adjustable output voltage, V-DFN3020-13 package"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26721,10 +30157,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-17224"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f9b10e2b-d954-4bc7-a3a0-1e22573cfe1e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Imax" "3.5A"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81690b0a-7ffd-423b-9c4e-a5b62234d030")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VIn" "32V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "51631f5e-2ce9-4d33-9320-de8bb31a4db0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23*")
 		(path "/abd8ec27-730d-4a52-a72d-382fd50d6a8a")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "4" "8" "6" "7" "9" "3" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27031,7 +30512,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" "https://cdn.sparkfun.com/assets/parts/1/2/2/8/9/Qwiic_Connector_Datasheet.pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
 			(at 0 3.25 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27044,7 +30525,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "4 pin JST 1mm polarized connector for I2C"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27057,10 +30538,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CONN-13694"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f36bf6d-6fbc-4a36-9ab3-e1ab98e68610")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/39ebf2aa-9d32-43b2-b667-3ce8cc1df36f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "4" "3" "2" "1" "NC1" "NC2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27241,7 +30741,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27254,7 +30754,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27267,10 +30767,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-00824"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3ca1055-d416-41a0-8e9d-b3cd31864966")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/e44aa97f-c98f-4a06-a9a8-a727b755630d")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27434,7 +30953,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27447,7 +30966,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27460,10 +30979,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1789eeb8-31ff-417e-a9a9-f3fd6fe88a28")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/e70a51f9-7475-4f33-ba42-8542a7b9c1c5")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27626,7 +31164,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27639,7 +31177,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "USB 2.0-only Type-C Receptacle connector"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27652,10 +31190,31 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CONN-14122"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b188a092-d5b0-422b-b551-44b3e3ce4262")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "USB*C*Receptacle*")
 		(path "/1bf2494c-bf28-4ff8-a970-9e4e34f6e27d")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "S" "NC1" "NC2" "NC3" "GND" "A8" "B8" "VBUS" "A6" "B6" "A7" "B7"
+					"A5" "B5"
+				)
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28210,7 +31769,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Dual ideal diode device with automatic switchover"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28223,9 +31782,28 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-20783"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6f1ec46-3074-4050-98bb-b6ff3d2dd777")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c6baa554-57a2-4c80-8040-454fad4cd3a1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "6" "4" "8" "2" "7" "1" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28480,7 +32058,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/4/3/6/1/d/Korean-Hroparts-Elec-K1-1210UN-01.pdf"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28493,7 +32071,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Directional Pad"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28506,9 +32084,28 @@
 				)
 			)
 		)
+		(property "PROD_ID" "SWCH-23356"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f9c2d55-b34c-4c65-b37a-2a656f9f8c39")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/1d406570-193b-485a-9448-32c2610904d4")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "7" "3" "6" "8" "9" "10" "1" "5" "4" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29882,7 +33479,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29895,7 +33492,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29908,10 +33505,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-07823"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c938f8db-9e02-4d2a-bb44-690d49cc4b5e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/4675df39-d143-473b-b235-f5fd6690dab2")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30074,7 +33690,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30087,7 +33703,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30100,10 +33716,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "227bf153-f3a8-4bd5-8801-80adc2f1c784")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f5cdc76-95aa-4b44-901b-1f0d759f4251")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f823cb98-4380-489e-95ec-a24c82b33f26")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/372d2acb-2245-4886-beca-d728edaa9d59")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30267,7 +33928,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30280,7 +33941,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30293,10 +33954,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-07868"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ee290446-15ec-430d-ba70-7ab195f8a457")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/3be33b95-fe36-43f0-8820-e74c1ec2c0cf")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30924,7 +34604,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30937,7 +34617,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30950,10 +34630,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43d1e7f6-0f62-4829-aebc-a1ff6fe69f97")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9023d375-5365-42f0-b835-aed89910b48b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1852d41-30a5-4bf3-81bb-8e1d6e6eab13")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/fb3913ea-104c-4635-a7a1-9b6551f418a0")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31118,7 +34843,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4850/DS_785_AO3404A.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31131,7 +34856,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "N-MOSFET transistor, drain/gate/source"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31144,9 +34869,54 @@
 				)
 			)
 		)
+		(property "PROD_ID" "TRANS-12988"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c89506ac-8251-48f6-9bc9-dea54c7aaf1e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "5.8A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f31d9191-c40a-419e-92ff-5b9e39fc0578")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "30V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4c2c5b5-bcef-4d08-afdf-14d79dd3de65")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e2604305-4434-4376-89a5-1a6c5738d73d")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31313,7 +35083,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31339,10 +35109,33 @@
 				)
 			)
 		)
+		(property "PROD_ID" "IC-19265"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f08f8350-8047-45f1-9452-98c377c495c8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "ESP32?WROOM?32*")
 		(path "/823cf65a-8371-45f6-9be5-f7cc51535ba8")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "17" "18" "19" "20" "21" "22" "27" "28" "32" "2" "1" "39.5"
+					"39.3" "39.9" "39.2" "39.1" "38" "39.4" "15" "39.6" "39.7" "39.8" "35"
+					"34" "25" "24" "29" "14" "23" "26" "16" "13" "30" "31" "33" "36" "37"
+					"10" "11" "12" "8" "9" "6" "7" "4" "5"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32973,7 +36766,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -32986,7 +36779,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -32999,10 +36792,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-09824"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "629f6ee0-61e8-4cfd-a764-17097384eaa1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "29d1f8a6-19ca-486e-a53b-ff23d7166276")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6c7a20d-f59c-4793-89e1-68083a792088")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/ea3b7baf-5e7a-403c-8edb-ef522be62fed")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33165,7 +37003,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33178,7 +37016,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33191,10 +37029,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-08390"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb94063e-22d2-480c-95df-f024800eec62")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a74944a-db8b-4514-b13f-ca8f42bf8e34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cdb90121-f6f2-4e45-b348-b2645008a9eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/bd8a4f4c-e9ab-4655-9cfa-f96931f4dae7")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33358,7 +37241,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C313.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33371,7 +37254,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33384,10 +37267,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08609"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d514b99e-4886-4dab-a1c6-86b313ba62e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/02fc6476-7569-4465-a4a4-f7f797d35234")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33550,7 +37452,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33563,7 +37465,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33576,10 +37478,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "045b5540-6963-4af5-aa82-8815ff24be44")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30c84097-b948-4b08-b5ff-f4dd4962cd1c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46b658e6-34ae-40d5-983f-79ec8faf84de")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/bb8bde63-8ff6-4fc6-ae51-dffdbf6488bd")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33744,7 +37691,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4850/DS_785_AO3404A.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33757,7 +37704,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "N-MOSFET transistor, drain/gate/source"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33770,9 +37717,54 @@
 				)
 			)
 		)
+		(property "PROD_ID" "TRANS-12988"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5d17e63-c873-465d-baf7-fb7694e92851")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "5.8A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7d5c720-e3b0-4962-935b-5a195db6dd46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "30V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "815c61a8-1e49-4031-a7f1-a15831cb4293")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/bd88ff15-e782-4269-8fb1-26ff8496ec91/05687064-b4d5-497b-b4c1-8608890821d3")
 		(sheetname "/IO/")
-		(sheetfile "untitled.kicad_sch")
+		(sheetfile "IO.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33939,7 +37931,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33952,7 +37944,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33965,10 +37957,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08272"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "addf97db-3ae8-4873-b80f-94509930e2a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d22ca343-439f-428a-b753-c2a233c35fd1")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34131,7 +38142,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34144,7 +38155,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34157,10 +38168,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30a0620d-05ea-49e8-ad51-53ff67973711")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46f2ca99-cfcb-402e-807c-601aa4b08261")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6dc5237-974c-4f88-a659-0f06300987b8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/0681e56c-4102-4e25-bb3b-5ef1d17cf41b")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34323,7 +38379,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34336,7 +38392,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34349,10 +38405,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-00810"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5cc9986e-5174-4021-87fc-98f13cc08b9d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "760d302b-853d-4824-97ff-7bf5dcec1efa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a8dcbeb-f1d3-4a43-9e03-8ed94f81920c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/287e8048-d529-47f1-8fa3-7d3b8c6c1c03")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34517,7 +38618,7 @@
 				(justify top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.richtek.com/assets/product_file/RT9058/DS9058-03.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34530,7 +38631,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100mA low dropout linear regulator, 3.8V-36V input voltage range, 3.3V fixed positive output, SOT-23-3"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34543,10 +38644,68 @@
 				)
 			)
 		)
+		(property "PROD_ID" "VREG-"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c86dd0e2-ee80-497f-a141-ede0953856db")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VMax" "36V"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ea0f011-e6c5-4256-a940-766b6720286a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IMax" "100mA"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18f80a18-93b6-475e-9c0c-dde87871cfb9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Iq" "2µA"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e060626d-c72d-4072-8ed9-7ddbb28984e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23?5*")
 		(path "/6a7279a7-25c5-40f0-8865-784101d8cd45")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34712,7 +38871,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34725,7 +38884,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34738,10 +38897,55 @@
 				)
 			)
 		)
+		(property "PROD_ID" "CAP-13930"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65e9468a-32f1-44eb-90cc-4ed413a7ae4a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c8b468f7-b09d-497b-a7f4-4833335159bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d94a2932-22db-4e39-a02d-90f4788d5402")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/bbfa8f0f-7e9c-4ff4-8abe-9abdd456b816")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34905,7 +39109,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C313.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34918,7 +39122,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34931,10 +39135,29 @@
 				)
 			)
 		)
+		(property "PROD_ID" "RES-08609"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcfa9f08-eb41-49c2-ae1e-121fa66b413e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/05b729e2-961c-4598-bab1-929adf3fba3f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35097,7 +39320,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://toshiba.semicon-storage.com/info/DF5A5.6LFU_datasheet_en_20140301.pdf?did=22260&prodName=DF5A5.6LFU"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35110,7 +39333,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Low capacitance microSD unidirectional quadruple ESD protection diode array, 3.3V, Common Anode, SOT-353"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35123,10 +39346,42 @@
 				)
 			)
 		)
+		(property "PROD_ID" "DIO-20454"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1adc211f-3ed7-4dac-92de-317a31709a21")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Rating" "3.3VWM/12VC"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc9b3f7f-9635-492a-b22a-eeb8e67bb5df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?353*")
 		(path "/32829409-a162-4e3c-a407-f65f67f51cf2")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "4" "5" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35379,7 +39634,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Test Point"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -35397,6 +39652,12 @@
 		(path "/cc4d738f-2bf3-4600-a66b-c7f96e395318")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -35577,7 +39838,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -35595,6 +39856,12 @@
 		(path "/dc433178-d09e-452f-afc5-9f3f7047a6a6")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -35673,7 +39940,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Test Point"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -35691,6 +39958,12 @@
 		(path "/8a799370-d729-4080-974d-ac1e6b53cc02")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -35761,7 +40034,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -35779,6 +40052,12 @@
 		(path "/77698fb9-10f3-415e-b833-14dcbb563821")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr allow_soldermask_bridges)
 		(net_tie_pad_groups "1,2")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -35968,7 +40247,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Test Point"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -35986,6 +40265,12 @@
 		(path "/9663302d-bea0-430a-a006-18a0a0cca3a0")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -36055,7 +40340,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -36073,6 +40358,12 @@
 		(path "/8a112979-36f8-4a6b-b258-9444d791641a")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -36151,7 +40442,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -36169,6 +40460,12 @@
 		(path "/7268fed2-719e-4c57-80e6-7a183feb72ee")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr allow_soldermask_bridges)
 		(net_tie_pad_groups "1,2")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36330,7 +40627,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Test Point"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -36348,6 +40645,12 @@
 		(path "/9406b5df-b2a6-4f59-a5b9-8e1151b74411")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -36418,7 +40721,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Test Point"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -36436,6 +40739,12 @@
 		(path "/b17edccb-cb7d-4cfa-b7e5-13ec4ed9b160")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -36751,7 +41060,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -36769,6 +41078,12 @@
 		(path "/825e7c90-5bad-4c17-a9e5-e064c37a46a5")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr allow_soldermask_bridges)
 		(net_tie_pad_groups "1,2")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36958,7 +41273,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -36976,6 +41291,12 @@
 		(path "/933c22a7-200f-454a-a071-1234c1836a72")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr allow_soldermask_bridges)
 		(net_tie_pad_groups "1,2")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -37165,7 +41486,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Solder Jumper, 3-pole, pins 1+2+3 closed/bridged"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -37183,6 +41504,12 @@
 		(path "/6eb68e5e-ed6a-4d17-9f99-053ae3a16c2f")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr allow_soldermask_bridges)
 		(net_tie_pad_groups "1,2,3")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -37406,7 +41733,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Test Point"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -37424,6 +41751,12 @@
 		(path "/5905c6e5-be66-48ae-84e8-bcf94b93c5d2")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -38444,7 +42777,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Solder Jumper, 3-pole, pins 1+2+3 closed/bridged"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -38462,6 +42795,12 @@
 		(path "/dd68a9c6-b6e8-410f-bee6-7547cfe34d2c")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr allow_soldermask_bridges)
 		(net_tie_pad_groups "1,2,3")
 		(duplicate_pad_numbers_are_jumpers no)
@@ -39150,22 +43489,6 @@
 				)
 			)
 		)
-	)
-	(via
-		(at 122.47 80.36)
-		(size 0.6096)
-		(drill 0.3048)
-		(layers "F.Cu" "B.Cu")
-		(net "")
-		(uuid "3a5489cc-7f31-47bd-8200-c4ed6e15a10b")
-	)
-	(via
-		(at 120.47 80.36)
-		(size 0.6096)
-		(drill 0.3048)
-		(layers "F.Cu" "B.Cu")
-		(net "")
-		(uuid "bf8dee3c-c1bb-4f8b-97eb-544cdfa9650f")
 	)
 	(via
 		(at 165.5 115.504343)
