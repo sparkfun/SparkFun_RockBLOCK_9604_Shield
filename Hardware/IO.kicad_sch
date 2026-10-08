@@ -5106,7 +5106,7 @@
 		)
 		(uuid "ed47079f-27a4-42d5-a34f-ac4d67e83dec")
 	)
-	(text "POWER ZONE: PERIPHERAL"
+	(text "POWER ZONE: MAIN"
 		(exclude_from_sim no)
 		(at 75.692 138.684 0)
 		(effects
@@ -5223,10 +5223,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ed2636a2-647e-477d-8d30-3196bb4d8f3e")
-	)
-	(no_connect
-		(at 30.48 40.64)
-		(uuid "260a5a36-c377-4526-b403-92f77b521166")
 	)
 	(wire
 		(pts
@@ -6204,6 +6200,16 @@
 			(type default)
 		)
 		(uuid "bd3d3f2f-9058-42de-827b-db2b94c40df5")
+	)
+	(wire
+		(pts
+			(xy 29.21 40.64) (xy 30.48 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd6400e8-b1cd-49a7-8fad-a55c0c90be92")
 	)
 	(wire
 		(pts
@@ -7699,6 +7705,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "GPIO_~{INT}"
+		(shape output)
+		(at 29.21 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e7391013-526e-44d5-a028-57193dbd9f10")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 17.879 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -9399,84 +9429,6 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-PowerSymbol:3.3V_P")
-		(at 104.14 106.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "75381c87-a7d3-440f-8b45-d73dd4e9e9cf")
-		(property "Reference" "#PWR0155"
-			(at 104.14 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3V_P"
-			(at 104.14 102.87 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"3.3V_P\""
-			(at 104.14 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6895dc59-c0d0-4431-aff3-162611da1367")
-		)
-		(instances
-			(project "SparkFun_RockBLOCK_9604_Shield"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
-					(reference "#PWR0155")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "SparkFun-IC-Special-Function:TCA9555RTWR")
 		(at 41.91 53.34 0)
 		(unit 1)
@@ -10136,6 +10088,84 @@
 			(project "SparkFun_RockBLOCK_9604_Shield"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
 					(reference "R37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V_A")
+		(at 119.38 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8e70fc06-b968-435c-9c26-38c61939fa90")
+		(property "Reference" "#PWR0162"
+			(at 119.38 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_A"
+			(at 119.38 105.41 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
+			(at 119.38 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "32c4f035-30cd-4536-9b6b-b9e266a92806")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0162")
 					(unit 1)
 				)
 			)
@@ -11482,84 +11512,6 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-PowerSymbol:3.3V_P")
-		(at 119.38 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c8888d1d-f6dd-4ace-98a5-ccb0833e8a5a")
-		(property "Reference" "#PWR0162"
-			(at 119.38 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3V_P"
-			(at 119.38 105.41 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 119.38 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"3.3V_P\""
-			(at 119.38 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3fb2928e-3a08-4dbe-859e-57c8e485a041")
-		)
-		(instances
-			(project "SparkFun_RockBLOCK_9604_Shield"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
-					(reference "#PWR0162")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "SparkFun-Resistor:10k_0603")
 		(at 363.22 80.01 90)
 		(unit 1)
@@ -11763,6 +11715,84 @@
 			(project "SparkFun_RockBLOCK_9604_Shield"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
 					(reference "C49")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V_A")
+		(at 104.14 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cfcc8a45-b56f-4485-8f8c-347855bc82b6")
+		(property "Reference" "#PWR0155"
+			(at 104.14 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_A"
+			(at 104.14 102.87 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
+			(at 104.14 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8f027379-85d9-40f1-8b80-6dec51a07966")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0155")
 					(unit 1)
 				)
 			)
