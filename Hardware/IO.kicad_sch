@@ -5,7 +5,7 @@
 	(uuid "a46af2ff-95b9-4d7d-b745-b3193aae42aa")
 	(paper "USLedger")
 	(title_block
-		(date "2026-10-09")
+		(date "2026-10-13")
 	)
 	(lib_symbols
 		(symbol "SparkFun-Capacitor:1.0uF_0603_16V_10%"
@@ -6720,7 +6720,7 @@
 	)
 	(global_label "DOWN"
 		(shape input)
-		(at 54.61 41.91 0)
+		(at 54.61 36.83 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6730,7 +6730,7 @@
 		)
 		(uuid "1f0b56d4-9efc-4579-ac0b-b4523e09ba96")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 62.9776 41.91 0)
+			(at 62.9776 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6912,7 +6912,7 @@
 	)
 	(global_label "UP"
 		(shape input)
-		(at 54.61 39.37 0)
+		(at 54.61 44.45 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6922,7 +6922,7 @@
 		)
 		(uuid "321dd6ef-0b32-4535-b7d2-fd2ce643ac5c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.1957 39.37 0)
+			(at 60.1957 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7032,7 +7032,7 @@
 	)
 	(global_label "CENTER"
 		(shape input)
-		(at 54.61 44.45 0)
+		(at 54.61 39.37 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7042,7 +7042,7 @@
 		)
 		(uuid "57213c07-80ad-43ae-a0ce-045187e9f12c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 64.7313 44.45 0)
+			(at 64.7313 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7128,7 +7128,7 @@
 	)
 	(global_label "RIGHT"
 		(shape input)
-		(at 54.61 36.83 0)
+		(at 54.61 41.91 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7138,7 +7138,7 @@
 		)
 		(uuid "69c86769-7206-422f-8786-fb5ebfe69ea4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.0381 36.83 0)
+			(at 63.0381 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
