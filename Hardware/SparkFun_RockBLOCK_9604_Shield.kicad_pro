@@ -215,7 +215,8 @@
       "track_widths": [
         0.0,
         0.1778,
-        0.2667,
+        0.277622,
+        0.28194,
         0.3048,
         0.3302,
         0.4064,
@@ -257,6 +258,10 @@
         {
           "diameter": 0.6096,
           "drill": 0.3048
+        },
+        {
+          "diameter": 0.8128,
+          "drill": 0.508
         }
       ],
       "zones_allow_external_fillets": false

@@ -5391,6 +5391,26 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 62.23) (xy 54.61 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "233d04d4-fbd0-4dbd-9249-3d74c7a627b8")
+	)
+	(wire
+		(pts
+			(xy 53.34 67.31) (xy 54.61 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "237213f2-d810-40d0-8232-8b13f4f4e25d")
+	)
+	(wire
+		(pts
 			(xy 224.79 39.37) (xy 226.06 39.37)
 		)
 		(stroke
@@ -5448,6 +5468,16 @@
 			(type default)
 		)
 		(uuid "2b7d348f-51cd-4965-8122-318d5d21709b")
+	)
+	(wire
+		(pts
+			(xy 53.34 64.77) (xy 54.61 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c8e2d8f-1d57-461a-9826-52af1b062894")
 	)
 	(wire
 		(pts
@@ -5924,16 +5954,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 62.23) (xy 54.61 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85cc4503-49c1-42bd-8b52-a595b658ecbc")
-	)
-	(wire
-		(pts
 			(xy 53.34 39.37) (xy 54.61 39.37)
 		)
 		(stroke
@@ -6034,16 +6054,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 67.31) (xy 54.61 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9cd1efc3-ee81-4c63-8d38-4b0eb86d0758")
-	)
-	(wire
-		(pts
 			(xy 40.64 77.47) (xy 40.64 78.74)
 		)
 		(stroke
@@ -6123,16 +6133,6 @@
 			(type default)
 		)
 		(uuid "aa91d3ec-a262-4f0a-937a-1ff97f2b26bf")
-	)
-	(wire
-		(pts
-			(xy 53.34 64.77) (xy 54.61 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac33ab0c-e230-4db7-ab22-6ae5f22d3142")
 	)
 	(wire
 		(pts
@@ -6840,7 +6840,7 @@
 	)
 	(global_label "RGB_R"
 		(shape output)
-		(at 54.61 62.23 0)
+		(at 54.61 64.77 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6850,7 +6850,7 @@
 		)
 		(uuid "29e43053-9357-4e54-b26a-f59e434ccf03")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.6428 62.23 0)
+			(at 63.6428 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7080,7 +7080,7 @@
 	)
 	(global_label "RGB_G"
 		(shape output)
-		(at 54.61 64.77 0)
+		(at 54.61 67.31 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7090,7 +7090,7 @@
 		)
 		(uuid "5ce717fb-2d9a-42b0-b7e1-26717b30e047")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.6428 64.77 0)
+			(at 63.6428 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7224,7 +7224,7 @@
 	)
 	(global_label "RGB_B"
 		(shape output)
-		(at 54.61 67.31 0)
+		(at 54.61 62.23 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7234,7 +7234,7 @@
 		)
 		(uuid "83044fdb-d175-4959-a7f3-5c42a3726ea6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.6428 67.31 0)
+			(at 63.6428 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
