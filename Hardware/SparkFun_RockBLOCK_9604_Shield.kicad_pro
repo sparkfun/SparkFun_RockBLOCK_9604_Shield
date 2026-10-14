@@ -60,13 +60,13 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.1524,
-          "min_island_area": 9.9999993548,
-          "min_thickness": 0.1778,
+          "min_clearance": 0.1778,
+          "min_island_area": 0.0013161264,
+          "min_thickness": 0.2032,
           "pad_connection": 1,
           "remove_islands": 0,
           "thermal_relief_gap": 0.1778,
-          "thermal_relief_spoke_width": 0.1778
+          "thermal_relief_spoke_width": 0.3048
         }
       },
       "diff_pair_dimensions": [
@@ -76,7 +76,36 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "silk_edge_clearance|187570000|64960000|4a5dd1e9-c64f-4644-9314-059476d5d5d7|947768f5-96ca-4dd9-9c22-3db2bd7e13bc",
+          ""
+        ],
+        [
+          "silk_edge_clearance|187570000|65960000|4a5dd1e9-c64f-4644-9314-059476d5d5d7|04eb1a69-86d7-4be1-b107-9726b2cc0651",
+          ""
+        ],
+        [
+          "silk_edge_clearance|187570000|66960000|4a5dd1e9-c64f-4644-9314-059476d5d5d7|b55f179c-293f-40ba-8149-70a3320e8933",
+          ""
+        ],
+        [
+          "silk_edge_clearance|187570000|69460000|4a5dd1e9-c64f-4644-9314-059476d5d5d7|7ed258dd-26a6-4775-9491-526efbb9a099",
+          ""
+        ],
+        [
+          "silk_edge_clearance|187570000|71960000|4a5dd1e9-c64f-4644-9314-059476d5d5d7|6a126879-b596-417e-86d3-c73ed84a01e6",
+          ""
+        ],
+        [
+          "silk_edge_clearance|187570000|72960000|4a5dd1e9-c64f-4644-9314-059476d5d5d7|5080e67d-7e97-4ecc-8618-e65e2f212adb",
+          ""
+        ],
+        [
+          "silk_edge_clearance|187570000|73960000|4a5dd1e9-c64f-4644-9314-059476d5d5d7|5eb3d37a-6fca-4243-9d6a-7d02c35fe263",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -791,7 +820,7 @@
         "uuid": "e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
       }
     ],
-    "used_designators": "L1-3,D1-15,#PWR2-177,U1-18,RTK.3,C1-56,R1-38,J1-14,JP1-9,F1,FID3-6,G3-4,PVT.3,PWR.3,ST3-10,TP3-26,Q1-5,SW3-6,BZ1",
+    "used_designators": "L1-3,D1-15,#PWR1-177,U1-18,RTK.3,C1-56,R1-38,J1-14,JP1-9,F1,FID3-6,G3-4,PVT.3,PWR.3,ST3-10,TP3-26,Q1-5,SW3-6,BZ1",
     "variants": []
   },
   "sheets": [
