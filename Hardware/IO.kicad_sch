@@ -5,8 +5,8 @@
 	(uuid "a46af2ff-95b9-4d7d-b745-b3193aae42aa")
 	(paper "USLedger")
 	(title_block
-		(date "2026-10-20")
-		(rev "v01")
+		(date "2026-10-21")
+		(rev "v0.1")
 	)
 	(lib_symbols
 		(symbol "SparkFun-Capacitor:1.0uF_0603_16V_10%"
@@ -4910,16 +4910,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Signal Isolation"
-		(exclude_from_sim no)
-		(at 281.94 18.034 0)
-		(effects
-			(font
-				(size 3 3)
-			)
-		)
-		(uuid "00347911-570f-4e45-96ab-f5452d1fa9a0")
-	)
 	(text "RB Power Control"
 		(exclude_from_sim no)
 		(at 364.998 17.526 0)
@@ -4929,18 +4919,6 @@
 			)
 		)
 		(uuid "02a4e1fa-6491-49d2-9911-149ede394b50")
-	)
-	(text "POWER ZONE: MAIN\n74CBTLV1G125 supports power down applications using IOFF.\nThe IOFF circuitry disables the output, preventing backflow\ncurrent through the device when it is powered down.\n"
-		(exclude_from_sim no)
-		(at 252.476 86.868 0)
-		(effects
-			(font
-				(size 1 1)
-				(color 132 132 132 1)
-			)
-			(justify left)
-		)
-		(uuid "09abfe7d-ed8e-4e42-a231-df1039f6e380")
 	)
 	(text "RB_PWR_ON_IN switches the 9604 on/off via an open-drain FET.\nThe FET Gate has 100K pull-down. The extra 10K pull-down here\nprevents the TCA9555 input pull-up from enabling the FET.\nTCA9555 drives RB_PWR_ON_IN high to toggle the power."
 		(exclude_from_sim no)
@@ -5133,7 +5111,7 @@
 	)
 	(text "Signal Isolation"
 		(exclude_from_sim no)
-		(at 216.408 17.78 0)
+		(at 219.202 17.78 0)
 		(effects
 			(font
 				(size 3 3)
@@ -5325,17 +5303,6 @@
 		)
 		(uuid "12cefa2d-cb7a-4e8a-b823-a0a6a70dda29")
 	)
-	(polyline
-		(pts
-			(xy 250.19 91.44) (xy 250.19 12.7)
-		)
-		(stroke
-			(width 0)
-			(type dash)
-			(color 132 132 132 1)
-		)
-		(uuid "16b9ffb5-4300-4685-b956-4bdf9a0023fa")
-	)
 	(wire
 		(pts
 			(xy 147.32 62.23) (xy 148.59 62.23)
@@ -5378,7 +5345,17 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 36.83) (xy 204.47 36.83)
+			(xy 267.97 52.07) (xy 269.24 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fd9ad7a-5a35-496e-be18-09e49a7c2a0c")
+	)
+	(wire
+		(pts
+			(xy 207.01 36.83) (xy 208.28 36.83)
 		)
 		(stroke
 			(width 0)
@@ -5408,7 +5385,7 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 36.83) (xy 220.98 36.83)
+			(xy 223.52 36.83) (xy 224.79 36.83)
 		)
 		(stroke
 			(width 0)
@@ -5428,7 +5405,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 27.94) (xy 212.09 29.21)
+			(xy 215.9 27.94) (xy 215.9 29.21)
 		)
 		(stroke
 			(width 0)
@@ -5448,7 +5425,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 39.37) (xy 232.41 40.64)
+			(xy 236.22 39.37) (xy 236.22 40.64)
 		)
 		(stroke
 			(width 0)
@@ -5538,13 +5515,23 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 44.45) (xy 212.09 45.72)
+			(xy 215.9 44.45) (xy 215.9 45.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "37db2d5f-a34b-4709-a30e-1e8746cab4c1")
+	)
+	(wire
+		(pts
+			(xy 259.08 77.47) (xy 260.35 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a4bfff8-ddb0-4da5-861f-75ad040609ee")
 	)
 	(wire
 		(pts
@@ -5565,6 +5552,16 @@
 			(type default)
 		)
 		(uuid "3b53875e-85b3-4f3d-91f3-5c9a654849b7")
+	)
+	(wire
+		(pts
+			(xy 267.97 82.55) (xy 267.97 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b7c7f30-6dc3-4c34-9a47-86faf69921cf")
 	)
 	(wire
 		(pts
@@ -5678,7 +5675,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 49.53) (xy 269.24 49.53)
+			(xy 259.08 29.21) (xy 260.35 29.21)
 		)
 		(stroke
 			(width 0)
@@ -5705,6 +5702,16 @@
 			(type default)
 		)
 		(uuid "57961780-cd29-4e9f-ac0b-9daaea7a7fe3")
+	)
+	(wire
+		(pts
+			(xy 300.99 48.26) (xy 300.99 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58d6b2f1-3525-4774-9c89-d39b258f5a65")
 	)
 	(wire
 		(pts
@@ -5768,7 +5775,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 52.07) (xy 269.24 52.07)
+			(xy 259.08 31.75) (xy 260.35 31.75)
 		)
 		(stroke
 			(width 0)
@@ -5951,6 +5958,16 @@
 	)
 	(wire
 		(pts
+			(xy 300.99 77.47) (xy 300.99 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9757f02c-e582-4bb7-aa10-0a715d5c3ccd")
+	)
+	(wire
+		(pts
 			(xy 163.83 40.64) (xy 163.83 41.91)
 		)
 		(stroke
@@ -6011,7 +6028,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 39.37) (xy 204.47 39.37)
+			(xy 207.01 39.37) (xy 208.28 39.37)
 		)
 		(stroke
 			(width 0)
@@ -6031,6 +6048,16 @@
 	)
 	(wire
 		(pts
+			(xy 267.97 66.04) (xy 267.97 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d888e27-db38-4d4f-9151-7d485bf4e05a")
+	)
+	(wire
+		(pts
 			(xy 40.64 77.47) (xy 40.64 78.74)
 		)
 		(stroke
@@ -6038,6 +6065,16 @@
 			(type default)
 		)
 		(uuid "9db6aab3-daf1-4348-a2b8-a948ffbbec4b")
+	)
+	(wire
+		(pts
+			(xy 300.99 54.61) (xy 300.99 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e1fc45d-5fcc-46a3-87ce-90321ecda579")
 	)
 	(wire
 		(pts
@@ -6153,7 +6190,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 33.02) (xy 232.41 34.29)
+			(xy 236.22 33.02) (xy 236.22 34.29)
 		)
 		(stroke
 			(width 0)
@@ -6245,7 +6282,7 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 49.53) (xy 285.75 49.53)
+			(xy 275.59 29.21) (xy 276.86 29.21)
 		)
 		(stroke
 			(width 0)
@@ -6275,7 +6312,7 @@
 	)
 	(wire
 		(pts
-			(xy 300.99 52.07) (xy 300.99 53.34)
+			(xy 300.99 31.75) (xy 300.99 33.02)
 		)
 		(stroke
 			(width 0)
@@ -6345,6 +6382,16 @@
 	)
 	(wire
 		(pts
+			(xy 276.86 59.69) (xy 276.86 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdf4d22c-57a1-42e7-b39b-99624250b1e0")
+	)
+	(wire
+		(pts
 			(xy 370.84 67.31) (xy 373.38 67.31)
 		)
 		(stroke
@@ -6355,7 +6402,17 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 57.15) (xy 276.86 58.42)
+			(xy 284.48 52.07) (xy 285.75 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d63b1774-3a16-4f4a-b0eb-7069fa7140c4")
+	)
+	(wire
+		(pts
+			(xy 267.97 36.83) (xy 267.97 38.1)
 		)
 		(stroke
 			(width 0)
@@ -6365,7 +6422,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 40.64) (xy 276.86 41.91)
+			(xy 267.97 20.32) (xy 267.97 21.59)
 		)
 		(stroke
 			(width 0)
@@ -6382,6 +6439,16 @@
 			(type default)
 		)
 		(uuid "db7646f4-85e5-4f4d-b1c9-7352ec7ef894")
+	)
+	(wire
+		(pts
+			(xy 276.86 43.18) (xy 276.86 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd6bbe08-9e0e-4f21-a0f4-c85417699824")
 	)
 	(wire
 		(pts
@@ -6415,6 +6482,16 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 74.93) (xy 260.35 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e237ca01-4cfb-4e21-bd99-81f2bd95101b")
+	)
+	(wire
+		(pts
 			(xy 344.17 29.21) (xy 345.44 29.21)
 		)
 		(stroke
@@ -6432,6 +6509,26 @@
 			(type default)
 		)
 		(uuid "e44c65bd-03da-4c64-ab31-aeb703af8dc5")
+	)
+	(wire
+		(pts
+			(xy 300.99 71.12) (xy 300.99 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5fd6ee2-ed9d-4770-a626-15b399bf5394")
+	)
+	(wire
+		(pts
+			(xy 275.59 74.93) (xy 276.86 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6ce348a-cfb9-4ce7-858b-b47ad335cdd0")
 	)
 	(wire
 		(pts
@@ -6465,7 +6562,17 @@
 	)
 	(wire
 		(pts
-			(xy 300.99 45.72) (xy 300.99 46.99)
+			(xy 267.97 54.61) (xy 269.24 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef81a681-2733-4a78-99a0-a2567a7da964")
+	)
+	(wire
+		(pts
+			(xy 300.99 25.4) (xy 300.99 26.67)
 		)
 		(stroke
 			(width 0)
@@ -6759,7 +6866,7 @@
 	)
 	(global_label "RB_ISO"
 		(shape input)
-		(at 267.97 52.07 180)
+		(at 259.08 31.75 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6769,7 +6876,7 @@
 		)
 		(uuid "29306bc9-8a30-4773-baff-fa293b116d5c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 258.3324 52.07 0)
+			(at 249.4424 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7021,6 +7128,30 @@
 			)
 		)
 	)
+	(global_label "RB_ISO"
+		(shape input)
+		(at 267.97 54.61 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "67f98dbd-9efc-4b80-b327-b4318d4cc68d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 258.3324 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "RIGHT"
 		(shape input)
 		(at 54.61 41.91 0)
@@ -7095,7 +7226,7 @@
 	)
 	(global_label "RB_RXDO"
 		(shape input)
-		(at 203.2 36.83 180)
+		(at 207.01 36.83 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7105,7 +7236,7 @@
 		)
 		(uuid "74525ed0-d543-42e7-86bd-c2ca3d7054fc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 191.6272 36.83 0)
+			(at 195.4372 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7130,6 +7261,30 @@
 		(uuid "83044fdb-d175-4959-a7f3-5c42a3726ea6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.6428 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "NET_AVAIL"
+		(shape output)
+		(at 285.75 52.07 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "88bda5d3-08fc-4cac-ba89-782d82b1216d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 298.0486 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7189,6 +7344,30 @@
 			)
 		)
 	)
+	(global_label "RI"
+		(shape output)
+		(at 276.86 74.93 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8ed39cb2-0389-4b2c-8588-84cd9120e88b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 281.72 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "ADC"
 		(shape output)
 		(at 87.63 110.49 180)
@@ -7215,7 +7394,7 @@
 	)
 	(global_label "RB_TXDI"
 		(shape output)
-		(at 285.75 49.53 0)
+		(at 276.86 29.21 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7225,7 +7404,7 @@
 		)
 		(uuid "a213d80d-bee7-404e-8043-ad6dcef85632")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 295.6899 49.53 0)
+			(at 286.7999 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7239,7 +7418,7 @@
 	)
 	(global_label "TXD1"
 		(shape input)
-		(at 267.97 49.53 180)
+		(at 259.08 29.21 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7249,7 +7428,7 @@
 		)
 		(uuid "a5eddd6f-c5de-45ce-b1f1-3b2974f2ef87")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 260.3282 49.53 0)
+			(at 251.4382 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7306,6 +7485,54 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "RB_NET_AVAIL"
+		(shape input)
+		(at 267.97 52.07 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ac23b252-ff48-4742-981a-9a01c04003a9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 252.1638 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "RB_RI"
+		(shape input)
+		(at 259.08 74.93 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ad9ef7c8-7177-47f7-a38d-6ef0be18a616")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 250.7124 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -7407,7 +7634,7 @@
 	)
 	(global_label "RB_ISO"
 		(shape input)
-		(at 203.2 39.37 180)
+		(at 207.01 39.37 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7417,7 +7644,7 @@
 		)
 		(uuid "c6c22763-a556-4ba4-a7d4-0d9c31ff0a0c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.5624 39.37 0)
+			(at 197.3724 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7466,6 +7693,30 @@
 		(uuid "cb0afaad-2704-4b90-b489-93b96c77e7c0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 82.9515 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "RB_ISO"
+		(shape input)
+		(at 259.08 77.47 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cf5a208c-961a-4b7d-959b-6af027a5070b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 249.4424 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7551,7 +7802,7 @@
 	)
 	(global_label "RXD1"
 		(shape output)
-		(at 220.98 36.83 0)
+		(at 224.79 36.83 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7561,7 +7812,7 @@
 		)
 		(uuid "d9b2dbc3-240b-4620-9e0e-a25353e6e882")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 228.9242 36.83 0)
+			(at 232.7342 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7647,7 +7898,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:3.3V_A")
-		(at 232.41 33.02 0)
+		(at 236.22 33.02 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -7659,7 +7910,7 @@
 		(fields_autoplaced yes)
 		(uuid "018fd1bc-6cb6-4088-8b41-7d2cb8cb1b3c")
 		(property "Reference" "#PWR0180"
-			(at 232.41 36.83 0)
+			(at 236.22 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7670,7 +7921,7 @@
 			)
 		)
 		(property "Value" "3.3V_A"
-			(at 232.41 29.21 0)
+			(at 236.22 29.21 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -7680,7 +7931,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 232.41 33.02 0)
+			(at 236.22 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7691,7 +7942,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 232.41 33.02 0)
+			(at 236.22 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7702,7 +7953,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
-			(at 232.41 39.37 0)
+			(at 236.22 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7719,6 +7970,84 @@
 			(project "SparkFun_RockBLOCK_9604_Shield"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
 					(reference "#PWR0180")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V_A")
+		(at 300.99 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0265f6f3-5436-4ddd-b1b2-2c3f94e6e037")
+		(property "Reference" "#PWR0184"
+			(at 300.99 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_A"
+			(at 300.99 44.45 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
+			(at 300.99 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3e852f6c-e700-4032-aec4-a37b58b3bc45")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0184")
 					(unit 1)
 				)
 			)
@@ -8000,7 +8329,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 300.99 53.34 0)
+		(at 300.99 33.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8011,7 +8340,7 @@
 		(fields_autoplaced yes)
 		(uuid "06d2c55a-c142-4c63-82d4-d8d453baeca2")
 		(property "Reference" "#PWR0130"
-			(at 300.99 59.69 0)
+			(at 300.99 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8022,7 +8351,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 300.99 57.15 0)
+			(at 300.99 36.83 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -8032,7 +8361,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 300.99 53.34 0)
+			(at 300.99 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8043,7 +8372,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 300.99 53.34 0)
+			(at 300.99 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8054,7 +8383,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 300.99 62.23 0)
+			(at 300.99 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8447,6 +8776,84 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
+		(at 300.99 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1e9b47f3-31bc-42ec-832a-503805739088")
+		(property "Reference" "#PWR0185"
+			(at 300.99 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 300.99 59.69 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 300.99 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bb825ffc-acd9-44de-8698-81d04586f4b6")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0185")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:GND")
 		(at 104.14 121.92 0)
 		(unit 1)
 		(body_style 1)
@@ -8602,6 +9009,120 @@
 		)
 	)
 	(symbol
+		(lib_id "SparkFun-Capacitor:1.0uF_0603_16V_10%")
+		(at 300.99 74.93 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2ea8a9d3-32c2-45d7-ab5b-a3cba38588e7")
+		(property "Reference" "C58"
+			(at 303.53 71.1135 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1.0uF"
+			(at 303.53 73.6535 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+			(at 300.99 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
+			(at 300.99 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 300.99 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "CAP-13930"
+			(at 302.26 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 303.53 76.1935 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 303.53 78.7335 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "1"
+			(uuid "2f6da4b5-3574-496d-9c96-a4bee6c91f00")
+		)
+		(pin "2"
+			(uuid "5c45d9df-d5ab-4025-8958-3ada407dce90")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "C58")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SparkFun-DiscreteSemi:D_TVS_ESD_4_HS_3.3V")
 		(at 97.79 123.19 0)
 		(mirror y)
@@ -8717,7 +9238,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 232.41 40.64 0)
+		(at 236.22 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8728,7 +9249,7 @@
 		(fields_autoplaced yes)
 		(uuid "43dbd607-689f-4739-b6f6-160432bee536")
 		(property "Reference" "#PWR0128"
-			(at 232.41 46.99 0)
+			(at 236.22 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8739,7 +9260,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 232.41 44.45 0)
+			(at 236.22 44.45 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -8749,7 +9270,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 232.41 40.64 0)
+			(at 236.22 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8760,7 +9281,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 232.41 40.64 0)
+			(at 236.22 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8771,7 +9292,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 232.41 49.53 0)
+			(at 236.22 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8795,7 +9316,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-Capacitor:1.0uF_0603_16V_10%")
-		(at 232.41 36.83 180)
+		(at 236.22 36.83 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8805,7 +9326,7 @@
 		(dnp no)
 		(uuid "45287201-4b5c-47bf-99cd-209f432892c9")
 		(property "Reference" "C42"
-			(at 234.95 33.0135 0)
+			(at 238.76 33.0135 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8816,7 +9337,7 @@
 			)
 		)
 		(property "Value" "1.0uF"
-			(at 234.95 35.5535 0)
+			(at 238.76 35.5535 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8827,7 +9348,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
-			(at 232.41 25.4 0)
+			(at 236.22 25.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8838,7 +9359,7 @@
 			)
 		)
 		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
-			(at 232.41 22.86 0)
+			(at 236.22 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8849,7 +9370,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 232.41 17.78 0)
+			(at 236.22 17.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8860,7 +9381,7 @@
 			)
 		)
 		(property "PROD_ID" "CAP-13930"
-			(at 233.68 20.32 0)
+			(at 237.49 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8871,7 +9392,7 @@
 			)
 		)
 		(property "Voltage" "16V"
-			(at 234.95 38.0935 0)
+			(at 238.76 38.0935 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8882,7 +9403,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 234.95 40.6335 0)
+			(at 238.76 40.6335 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9249,7 +9770,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-Capacitor:1.0uF_0603_16V_10%")
-		(at 300.99 49.53 180)
+		(at 300.99 29.21 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9259,7 +9780,7 @@
 		(dnp no)
 		(uuid "59434c16-e543-4f00-8104-5eb75959dcde")
 		(property "Reference" "C44"
-			(at 303.53 45.7135 0)
+			(at 303.53 25.3935 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9270,7 +9791,7 @@
 			)
 		)
 		(property "Value" "1.0uF"
-			(at 303.53 48.2535 0)
+			(at 303.53 27.9335 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9281,7 +9802,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
-			(at 300.99 38.1 0)
+			(at 300.99 17.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9292,7 +9813,7 @@
 			)
 		)
 		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
-			(at 300.99 35.56 0)
+			(at 300.99 15.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9303,7 +9824,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 300.99 30.48 0)
+			(at 300.99 10.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9314,7 +9835,7 @@
 			)
 		)
 		(property "PROD_ID" "CAP-13930"
-			(at 302.26 33.02 0)
+			(at 302.26 12.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9325,7 +9846,7 @@
 			)
 		)
 		(property "Voltage" "16V"
-			(at 303.53 50.7935 0)
+			(at 303.53 30.4735 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9336,7 +9857,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 303.53 53.3335 0)
+			(at 303.53 33.0135 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9524,6 +10045,172 @@
 			(project "SparkFun_RockBLOCK_9604_Shield"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
 					(reference "R34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun_RockBLOCK_9604_Shield:74CBTLV1G125")
+		(at 276.86 52.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6c4a26b2-df44-42f9-a271-c5f5fcdddf39")
+		(property "Reference" "U14"
+			(at 272.796 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74CBTLV1G125"
+			(at 284.988 58.674 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Semiconductor-Standard:SOT-353_SC-70-5"
+			(at 276.86 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/SN74CBTLV1G125"
+			(at 276.86 73.406 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Single FET Bus Switch"
+			(at 276.86 70.866 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "3ee90f40-fa24-4908-8a7c-376b7a3abf64")
+		)
+		(pin "4"
+			(uuid "e5ae286d-4564-4c12-83d5-f8ccb206ec1b")
+		)
+		(pin "1"
+			(uuid "32853f34-cda8-4f35-98c8-c7c799664e40")
+		)
+		(pin "2"
+			(uuid "e3340769-8192-404d-b9ab-a806588b6f09")
+		)
+		(pin "3"
+			(uuid "331569be-b335-40ce-a857-4bed82c266fa")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "U14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:GND")
+		(at 300.99 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "75b8db7a-90c3-4158-8ee1-98ce10f738b2")
+		(property "Reference" "#PWR0189"
+			(at 300.99 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 300.99 82.55 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 300.99 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "49fb3b67-0aed-4383-9846-e1c94120fdb4")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0189")
 					(unit 1)
 				)
 			)
@@ -9830,7 +10517,7 @@
 		(fields_autoplaced yes)
 		(uuid "84e38517-e585-4209-a275-897cd492a8a8")
 		(property "Reference" "SW4"
-			(at 347.98 35.5599 90)
+			(at 347.98 34.2899 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9840,16 +10527,15 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Momentary Tactile Button - Biege"
-			(at 342.9 36.8299 90)
-			(hide yes)
+		(property "Value" "PWR"
+			(at 347.98 36.8299 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" "SparkFun-Switch:Push_SMD_4.2x3.2mm_h2.5mm_Beige"
@@ -10191,6 +10877,84 @@
 			(project "SparkFun_RockBLOCK_9604_Shield"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
 					(reference "R37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V_A")
+		(at 276.86 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8d4d0a95-4939-4ad0-b8f8-88df44091dc5")
+		(property "Reference" "#PWR0182"
+			(at 276.86 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_A"
+			(at 276.86 39.37 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 276.86 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
+			(at 276.86 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f16e6933-987e-4af5-b2a1-0b3f8f75fa6b")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0182")
 					(unit 1)
 				)
 			)
@@ -10580,8 +11344,9 @@
 				)
 			)
 		)
-		(property "Value" "1.0mm"
+		(property "Value" "RB_PWR"
 			(at 341.376 22.86 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10794,7 +11559,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun_RockBLOCK_9604_Shield:74CBTLV1G125")
-		(at 276.86 49.53 0)
+		(at 267.97 29.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10804,7 +11569,7 @@
 		(dnp no)
 		(uuid "aebeaff8-baae-49d1-9388-91ba7772a1d5")
 		(property "Reference" "U2"
-			(at 272.796 43.18 0)
+			(at 263.906 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10814,7 +11579,7 @@
 			)
 		)
 		(property "Value" "74CBTLV1G125"
-			(at 284.988 56.134 0)
+			(at 276.098 35.814 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10824,7 +11589,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Semiconductor-Standard:SOT-353_SC-70-5"
-			(at 276.86 49.53 0)
+			(at 267.97 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10835,7 +11600,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/SN74CBTLV1G125"
-			(at 276.86 70.866 0)
+			(at 267.97 50.546 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10846,7 +11611,7 @@
 			)
 		)
 		(property "Description" "Single FET Bus Switch"
-			(at 276.86 68.326 0)
+			(at 267.97 48.006 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10985,6 +11750,172 @@
 			(project "SparkFun_RockBLOCK_9604_Shield"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
 					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V_A")
+		(at 300.99 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b3ad8b51-08d5-4d7d-990b-957fc1e1919d")
+		(property "Reference" "#PWR0188"
+			(at 300.99 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_A"
+			(at 300.99 67.31 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
+			(at 300.99 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7fde254d-78d7-4847-b629-75d7876dee72")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0188")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun_RockBLOCK_9604_Shield:74CBTLV1G125")
+		(at 267.97 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b67fc2e0-40c8-4c66-b39c-3f2988a62a84")
+		(property "Reference" "U18"
+			(at 263.906 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74CBTLV1G125"
+			(at 276.098 81.534 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Semiconductor-Standard:SOT-353_SC-70-5"
+			(at 267.97 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/SN74CBTLV1G125"
+			(at 267.97 96.266 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Single FET Bus Switch"
+			(at 267.97 93.726 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "0915aa4a-a90b-4d60-afd4-4425c76e2f0d")
+		)
+		(pin "4"
+			(uuid "28f0e3be-3f01-4296-9868-6d64a6631028")
+		)
+		(pin "1"
+			(uuid "1cfb3e82-4868-4486-b90f-d2df3734d34f")
+		)
+		(pin "2"
+			(uuid "7a60086c-c7cb-4342-b4a6-b17a20752119")
+		)
+		(pin "3"
+			(uuid "1ed11876-0c91-45c1-a44b-20d62b858685")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "U18")
 					(unit 1)
 				)
 			)
@@ -11304,7 +12235,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:3.3V_A")
-		(at 276.86 40.64 0)
+		(at 267.97 20.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11315,7 +12246,7 @@
 		(fields_autoplaced yes)
 		(uuid "c0c3281a-c41a-42e4-b7e9-f630b6946771")
 		(property "Reference" "#PWR0125"
-			(at 276.86 44.45 0)
+			(at 267.97 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11326,7 +12257,7 @@
 			)
 		)
 		(property "Value" "3.3V_A"
-			(at 276.86 36.83 0)
+			(at 267.97 16.51 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -11336,7 +12267,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 276.86 40.64 0)
+			(at 267.97 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11347,7 +12278,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 276.86 40.64 0)
+			(at 267.97 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11358,7 +12289,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
-			(at 276.86 46.99 0)
+			(at 267.97 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11460,7 +12391,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 276.86 58.42 0)
+		(at 267.97 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11471,7 +12402,7 @@
 		(fields_autoplaced yes)
 		(uuid "c539c2ae-162f-420b-b661-4d691db435aa")
 		(property "Reference" "#PWR058"
-			(at 276.86 64.77 0)
+			(at 267.97 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11482,7 +12413,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 276.86 62.23 0)
+			(at 267.97 41.91 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -11492,7 +12423,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 276.86 58.42 0)
+			(at 267.97 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11503,7 +12434,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 276.86 58.42 0)
+			(at 267.97 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11514,7 +12445,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 276.86 67.31 0)
+			(at 267.97 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11538,7 +12469,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:3.3V_A")
-		(at 212.09 27.94 0)
+		(at 215.9 27.94 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -11550,7 +12481,7 @@
 		(fields_autoplaced yes)
 		(uuid "c5d845e8-092f-4ed6-8d60-3af79646ae91")
 		(property "Reference" "#PWR0181"
-			(at 212.09 31.75 0)
+			(at 215.9 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11561,7 +12492,7 @@
 			)
 		)
 		(property "Value" "3.3V_A"
-			(at 212.09 24.13 0)
+			(at 215.9 24.13 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -11571,7 +12502,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 212.09 27.94 0)
+			(at 215.9 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11582,7 +12513,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 212.09 27.94 0)
+			(at 215.9 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11593,7 +12524,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
-			(at 212.09 34.29 0)
+			(at 215.9 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11616,8 +12547,8 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-PowerSymbol:3.3V_A")
-		(at 300.99 45.72 0)
+		(lib_id "SparkFun-PowerSymbol:GND")
+		(at 267.97 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11626,9 +12557,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c756b230-c2a6-4a85-a18a-40a222c5d4f7")
-		(property "Reference" "#PWR0127"
-			(at 300.99 49.53 0)
+		(uuid "c70891d1-42b5-4621-b941-abfa3cf766d8")
+		(property "Reference" "#PWR0187"
+			(at 267.97 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11638,8 +12569,8 @@
 				)
 			)
 		)
-		(property "Value" "3.3V_A"
-			(at 300.99 41.91 0)
+		(property "Value" "GND"
+			(at 267.97 87.63 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -11649,7 +12580,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 300.99 45.72 0)
+			(at 267.97 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11660,7 +12591,85 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 300.99 45.72 0)
+			(at 267.97 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 267.97 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ec9e1159-d6ea-48d5-8e96-a1eda06aa13c")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0187")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V_A")
+		(at 300.99 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c756b230-c2a6-4a85-a18a-40a222c5d4f7")
+		(property "Reference" "#PWR0127"
+			(at 300.99 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_A"
+			(at 300.99 21.59 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 25.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11671,7 +12680,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
-			(at 300.99 52.07 0)
+			(at 300.99 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11982,6 +12991,162 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
+		(at 276.86 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d6459303-c9dc-4610-b4e0-27c933a99cc4")
+		(property "Reference" "#PWR0183"
+			(at 276.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 276.86 64.77 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 276.86 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 276.86 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ca7130cd-9f1f-45a9-932f-f25a3dddef50")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0183")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V_A")
+		(at 267.97 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d6d2e4a6-0f15-4537-9e55-6367c5beb000")
+		(property "Reference" "#PWR0186"
+			(at 267.97 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_A"
+			(at 267.97 62.23 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 267.97 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 267.97 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"3.3V_A\""
+			(at 267.97 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "47719e72-5d1c-4040-bbfe-33f2afa4c031")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "#PWR0186")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:GND")
 		(at 236.22 69.85 0)
 		(unit 1)
 		(body_style 1)
@@ -12053,6 +13218,120 @@
 			(project "SparkFun_RockBLOCK_9604_Shield"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
 					(reference "#PWR0129")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Capacitor:1.0uF_0603_16V_10%")
+		(at 300.99 52.07 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dd397610-9557-46ee-bd40-fbb1dc06fd7a")
+		(property "Reference" "C57"
+			(at 303.53 48.2535 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1.0uF"
+			(at 303.53 50.7935 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+			(at 300.99 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://cdn.sparkfun.com/assets/8/a/4/a/5/Kemet_Capacitor_Datasheet.pdf"
+			(at 300.99 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 300.99 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "CAP-13930"
+			(at 302.26 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 303.53 53.3335 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 303.53 55.8735 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "1"
+			(uuid "d8e83aaa-bd49-49f4-b31c-e488fe0e64ac")
+		)
+		(pin "2"
+			(uuid "7172d8b3-4808-415c-9f67-6a97f43a747d")
+		)
+		(instances
+			(project "SparkFun_RockBLOCK_9604_Shield"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/bd88ff15-e782-4269-8fb1-26ff8496ec91"
+					(reference "C57")
 					(unit 1)
 				)
 			)
@@ -12412,7 +13691,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 212.09 45.72 0)
+		(at 215.9 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12422,7 +13701,7 @@
 		(dnp no)
 		(uuid "f22a337a-815e-4d83-9ef4-c1f033ee1c08")
 		(property "Reference" "#PWR0126"
-			(at 212.09 52.07 0)
+			(at 215.9 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12433,7 +13712,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 212.09 49.53 0)
+			(at 215.9 49.53 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -12443,7 +13722,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 212.09 45.72 0)
+			(at 215.9 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12454,7 +13733,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 212.09 45.72 0)
+			(at 215.9 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12465,7 +13744,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 212.09 54.61 0)
+			(at 215.9 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12567,7 +13846,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun_RockBLOCK_9604_Shield:74CBTLV1G125")
-		(at 212.09 36.83 0)
+		(at 215.9 36.83 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12577,7 +13856,7 @@
 		(dnp no)
 		(uuid "f7c5d253-3246-4060-ad3c-e41cde363669")
 		(property "Reference" "U16"
-			(at 215.138 30.48 0)
+			(at 218.948 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12587,7 +13866,7 @@
 			)
 		)
 		(property "Value" "74CBTLV1G125"
-			(at 219.964 43.434 0)
+			(at 223.774 43.434 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12597,7 +13876,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Semiconductor-Standard:SOT-353_SC-70-5"
-			(at 212.09 36.83 0)
+			(at 215.9 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12608,7 +13887,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/SN74CBTLV1G125"
-			(at 212.09 58.166 0)
+			(at 215.9 58.166 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12619,7 +13898,7 @@
 			)
 		)
 		(property "Description" "Single FET Bus Switch"
-			(at 212.09 55.626 0)
+			(at 215.9 55.626 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
