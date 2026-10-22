@@ -6,7 +6,7 @@
 	(paper "USLedger")
 	(title_block
 		(title "SparkFun RockBLOCK 9604 Shield")
-		(date "2026-10-21")
+		(date "2026-10-22")
 		(rev "v0.1")
 		(company "SparkFun Electronics")
 		(comment 1 "Designed by: P.C.")
@@ -8011,6 +8011,493 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "SparkFun-IC-Microcontroller:STM32G030F6P6"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.414 70.866 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "STM32G030F6P6"
+				(at 1.778 31.75 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "SparkFun-Semiconductor-Standard:TSSOP-20_4.4x6.5mm_P0.65mm"
+				(at 0 26.416 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32g030c6.pdf"
+				(at 0 28.702 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "STM32 32-bit MCU"
+				(at -0.508 24.13 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PROD_ID" "IC"
+				(at -0.254 21.844 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "SparkFun Arm Cortex-M0+ STM32G030"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LQFP*14x14mm*P0.5mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "STM32G030F6P6_0_1"
+				(rectangle
+					(start -10.16 69.85)
+					(end 10.16 34.29)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "STM32G030F6P6_1_1"
+				(pin bidirectional line
+					(at 12.7 36.83 180)
+					(length 2.54)
+					(name "PB7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PB8" bidirectional line)
+				)
+				(pin passive line
+					(at -12.7 46.99 0)
+					(length 2.54)
+					(name "OSC_IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PB9" bidirectional line)
+					(alternate "PC14" bidirectional line)
+				)
+				(pin passive line
+					(at -12.7 41.91 0)
+					(length 2.54)
+					(name "OSC_OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PC15" bidirectional line)
+				)
+				(pin power_in line
+					(at 0 72.39 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 31.75 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 67.31 0)
+					(length 2.54)
+					(name "NRST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 67.31 180)
+					(length 2.54)
+					(name "PA0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 64.77 180)
+					(length 2.54)
+					(name "PA1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 62.23 180)
+					(length 2.54)
+					(name "PA2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 59.69 180)
+					(length 2.54)
+					(name "PA3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 57.15 180)
+					(length 2.54)
+					(name "PA4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 54.61 180)
+					(length 2.54)
+					(name "PA5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 52.07 180)
+					(length 2.54)
+					(name "PA6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 49.53 180)
+					(length 2.54)
+					(name "PA7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 41.91 180)
+					(length 2.54)
+					(name "PB0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PA8" bidirectional line)
+					(alternate "PB1" bidirectional line)
+					(alternate "PB2" bidirectional line)
+				)
+				(pin bidirectional line
+					(at 12.7 46.99 180)
+					(length 2.54)
+					(name "PA11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PA9" bidirectional line)
+				)
+				(pin bidirectional line
+					(at 12.7 44.45 180)
+					(length 2.54)
+					(name "PA12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PA10" bidirectional line)
+				)
+				(pin input line
+					(at -12.7 54.61 0)
+					(length 2.54)
+					(name "SWDIO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PA13" bidirectional line)
+				)
+				(pin input line
+					(at -12.7 57.15 0)
+					(length 2.54)
+					(name "SWCLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "BOOT0" input line)
+					(alternate "PA14" bidirectional line)
+					(alternate "PA15" bidirectional line)
+				)
+				(pin bidirectional line
+					(at 12.7 39.37 180)
+					(length 2.54)
+					(name "PB3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "PB4" bidirectional line)
+					(alternate "PB5" bidirectional line)
+					(alternate "PB6" bidirectional line)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "SparkFun-IC-Power:AP63357DV-7"
 			(pin_names
 				(offset 1.016)
@@ -14811,7 +15298,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "CONN"
+			(property "PROD_ID" "CONN-29533"
 				(at -1.016 -31.242 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -15441,7 +15928,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "CONN-"
+			(property "PROD_ID" "CONN-29534"
 				(at 0.254 -26.162 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -16025,7 +16512,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "IC-"
+			(property "PROD_ID" "DIO-29536"
 				(at 0 -11.684 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -16207,7 +16694,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "IC-"
+			(property "PROD_ID" "IC-29537"
 				(at 0 -57.15 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17247,7 +17734,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "RES-"
+			(property "PROD_ID" "RES-29538"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17345,7 +17832,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "SparkFun_RockBLOCK_9604_Shield:MAX809TTRG"
+		(symbol "SparkFun_RockBLOCK_9604_Shield:MCP809T-315I/TT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -17362,7 +17849,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "MAX809TTRG"
+			(property "Value" "MCP809T-315I/TT"
 				(at 1.524 -9.398 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17384,7 +17871,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.farnell.com/datasheets/89200.pdf"
+			(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/11194c.pdf"
 				(at -1.016 -24.384 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17395,7 +17882,7 @@
 					)
 				)
 			)
-			(property "Description" "The MAX809 and MAX810 are cost−effective system supervisor circuits designed to monitor VCC in digital systems and provide a reset signal to the host processor when necessary. No external components are required."
+			(property "Description" "Supervisor Push-Pull, Totem Pole 1 Channel SOT-23-3"
 				(at 0.762 -21.59 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17406,7 +17893,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "IC-"
+			(property "PROD_ID" "IC-29542"
 				(at 0 -31.75 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17428,7 +17915,7 @@
 					)
 				)
 			)
-			(symbol "MAX809TTRG_1_0"
+			(symbol "MCP809T-315I/TT_1_0"
 				(pin input line
 					(at 0 -10.16 90)
 					(length 2.54)
@@ -17484,7 +17971,7 @@
 					)
 				)
 			)
-			(symbol "MAX809TTRG_1_1"
+			(symbol "MCP809T-315I/TT_1_1"
 				(rectangle
 					(start -3.81 7.62)
 					(end 3.81 -7.62)
@@ -17687,493 +18174,6 @@
 							)
 						)
 					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "SparkFun_RockBLOCK_9604_Shield:STM32G030F6P6"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U1"
-				(at -10.414 71.12 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "STM32G030F6P6"
-				(at 1.016 32.512 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "SparkFun-Semiconductor-Standard:TSSOP-20_4.4x6.5mm_P0.65mm"
-				(at 0 26.416 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32g030c6.pdf"
-				(at 0 28.702 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "STM32 32-bit MCU"
-				(at -0.508 24.13 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "PROD_ID" "IC"
-				(at -0.254 21.844 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "SparkFun Arm Cortex-M0+ STM32G030"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "LQFP*14x14mm*P0.5mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "STM32G030F6P6_0_1"
-				(rectangle
-					(start -10.16 69.85)
-					(end 10.16 34.29)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "STM32G030F6P6_1_1"
-				(pin bidirectional line
-					(at 12.7 36.83 180)
-					(length 2.54)
-					(name "PB7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PB8" bidirectional line)
-				)
-				(pin passive line
-					(at -12.7 46.99 0)
-					(length 2.54)
-					(name "OSC_IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PB9" bidirectional line)
-					(alternate "PC14" bidirectional line)
-				)
-				(pin passive line
-					(at -12.7 41.91 0)
-					(length 2.54)
-					(name "OSC_OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PC15" bidirectional line)
-				)
-				(pin power_in line
-					(at 0 72.39 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 31.75 90)
-					(length 2.54)
-					(name "VSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 67.31 0)
-					(length 2.54)
-					(name "NRST"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 67.31 180)
-					(length 2.54)
-					(name "PA0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 64.77 180)
-					(length 2.54)
-					(name "PA1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 62.23 180)
-					(length 2.54)
-					(name "PA2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 59.69 180)
-					(length 2.54)
-					(name "PA3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 57.15 180)
-					(length 2.54)
-					(name "PA4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 54.61 180)
-					(length 2.54)
-					(name "PA5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 52.07 180)
-					(length 2.54)
-					(name "PA6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 49.53 180)
-					(length 2.54)
-					(name "PA7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 41.91 180)
-					(length 2.54)
-					(name "PB0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PA8" bidirectional line)
-					(alternate "PB1" bidirectional line)
-					(alternate "PB2" bidirectional line)
-				)
-				(pin bidirectional line
-					(at 12.7 46.99 180)
-					(length 2.54)
-					(name "PA11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PA9" bidirectional line)
-				)
-				(pin bidirectional line
-					(at 12.7 44.45 180)
-					(length 2.54)
-					(name "PA12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PA10" bidirectional line)
-				)
-				(pin input line
-					(at -12.7 54.61 0)
-					(length 2.54)
-					(name "SWDIO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PA13" bidirectional line)
-				)
-				(pin input line
-					(at -12.7 57.15 0)
-					(length 2.54)
-					(name "SWCLK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "BOOT0" input line)
-					(alternate "PA14" bidirectional line)
-					(alternate "PA15" bidirectional line)
-				)
-				(pin bidirectional line
-					(at 12.7 39.37 180)
-					(length 2.54)
-					(name "PB3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "PB4" bidirectional line)
-					(alternate "PB5" bidirectional line)
-					(alternate "PB6" bidirectional line)
 				)
 			)
 			(embedded_fonts no)
@@ -18773,7 +18773,7 @@
 	)
 	(text "SUP"
 		(exclude_from_sim no)
-		(at 406.908 49.022 0)
+		(at 413.512 49.022 0)
 		(effects
 			(font
 				(size 1 1)
@@ -19483,10 +19483,6 @@
 		(uuid "1f42c8b8-d999-47ff-830e-3f37afb2d4bb")
 	)
 	(no_connect
-		(at 398.78 52.07)
-		(uuid "2d7df402-7492-4c3d-b3d9-4fefa31df046")
-	)
-	(no_connect
 		(at 57.15 46.99)
 		(uuid "333ace03-4373-4c21-89ba-7e45ccda0c55")
 	)
@@ -19847,7 +19843,7 @@
 	)
 	(wire
 		(pts
-			(xy 398.78 46.99) (xy 401.32 46.99)
+			(xy 398.78 46.99) (xy 402.59 46.99)
 		)
 		(stroke
 			(width 0)
@@ -19897,7 +19893,7 @@
 	)
 	(wire
 		(pts
-			(xy 406.4 46.99) (xy 408.94 46.99)
+			(xy 407.67 46.99) (xy 410.21 46.99)
 		)
 		(stroke
 			(width 0)
@@ -21132,7 +21128,7 @@
 	)
 	(wire
 		(pts
-			(xy 408.94 46.99) (xy 408.94 48.26)
+			(xy 410.21 46.99) (xy 410.21 48.26)
 		)
 		(stroke
 			(width 0)
@@ -22148,6 +22144,16 @@
 	)
 	(wire
 		(pts
+			(xy 398.78 52.07) (xy 400.05 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73a10439-4af8-4786-8f53-9f5b4a7828c7")
+	)
+	(wire
+		(pts
 			(xy 182.88 189.23) (xy 187.96 189.23)
 		)
 		(stroke
@@ -22300,7 +22306,7 @@
 	)
 	(wire
 		(pts
-			(xy 408.94 53.34) (xy 408.94 54.61)
+			(xy 410.21 53.34) (xy 410.21 54.61)
 		)
 		(stroke
 			(width 0)
@@ -27359,6 +27365,30 @@
 			)
 		)
 	)
+	(global_label "MIC"
+		(shape input)
+		(at 400.05 52.07 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b7b76f70-7e45-4b28-934e-83243ca32501")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 406.3614 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "eP_D{slash}~{C}"
 		(shape input)
 		(at 265.43 185.42 180)
@@ -28476,7 +28506,7 @@
 				)
 			)
 		)
-		(property "PROD_ID" "IC-"
+		(property "PROD_ID" "IC-29537"
 			(at 46.99 254 0)
 			(hide yes)
 			(show_name no)
@@ -34557,7 +34587,7 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun_RockBLOCK_9604_Shield:STM32G030F6P6")
+		(lib_id "SparkFun-IC-Microcontroller:STM32G030F6P6")
 		(at 386.08 101.6 0)
 		(unit 1)
 		(body_style 1)
@@ -46910,7 +46940,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-LED:LED_Yellow_0603")
-		(at 408.94 50.8 90)
+		(at 410.21 50.8 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -46918,10 +46948,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b1902f4b-5599-4050-8d32-b229bedb88cf")
 		(property "Reference" "D6"
-			(at 411.48 49.4664 90)
+			(at 412.242 50.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46932,7 +46961,7 @@
 			)
 		)
 		(property "Value" "Yellow"
-			(at 411.48 52.0064 90)
+			(at 410.718 52.832 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46943,7 +46972,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-LED:LED_0603_1608Metric_Yellow"
-			(at 414.02 50.8 0)
+			(at 415.29 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46954,7 +46983,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SYCK.pdf"
-			(at 419.1 50.8 0)
+			(at 420.37 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46965,7 +46994,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 421.64 50.8 0)
+			(at 422.91 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46976,7 +47005,7 @@
 			)
 		)
 		(property "PROD_ID" "DIO-09003"
-			(at 416.56 50.8 0)
+			(at 417.83 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -47643,7 +47672,7 @@
 				)
 			)
 		)
-		(property "PROD_ID" "IC-"
+		(property "PROD_ID" "DIO-29536"
 			(at 128.27 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -48533,7 +48562,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-Resistor:2.2k_0603")
-		(at 403.86 46.99 0)
+		(at 405.13 46.99 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -48542,10 +48571,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "bddbc33b-dc26-4e2b-8f3b-b43cf862dedb")
 		(property "Reference" "R3"
-			(at 403.86 50.8 0)
+			(at 407.416 48.514 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -48555,7 +48583,7 @@
 			)
 		)
 		(property "Value" "2.2k"
-			(at 403.86 53.34 0)
+			(at 401.828 48.514 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -48565,7 +48593,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Resistor:R_0603_1608Metric"
-			(at 403.86 51.308 0)
+			(at 405.13 51.308 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48576,7 +48604,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
-			(at 403.86 55.88 0)
+			(at 405.13 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48587,7 +48615,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 403.86 58.42 0)
+			(at 405.13 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48598,7 +48626,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-08272"
-			(at 403.86 53.848 0)
+			(at 405.13 53.848 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52080,7 +52108,7 @@
 				)
 			)
 		)
-		(property "PROD_ID" "CONN"
+		(property "PROD_ID" "CONN-29533"
 			(at 270.764 159.258 0)
 			(hide yes)
 			(show_name no)
@@ -53522,7 +53550,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 408.94 54.61 0)
+		(at 410.21 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -53533,7 +53561,7 @@
 		(fields_autoplaced yes)
 		(uuid "ef111f7b-ecc5-4654-8ae7-d82c953dd840")
 		(property "Reference" "#PWR019"
-			(at 408.94 60.96 0)
+			(at 410.21 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53544,7 +53572,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 408.94 58.42 0)
+			(at 410.21 58.42 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -53554,7 +53582,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 408.94 54.61 0)
+			(at 410.21 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53565,7 +53593,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 408.94 54.61 0)
+			(at 410.21 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53576,7 +53604,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 408.94 63.5 0)
+			(at 410.21 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54185,7 +54213,7 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun_RockBLOCK_9604_Shield:MAX809TTRG")
+		(lib_id "SparkFun_RockBLOCK_9604_Shield:MCP809T-315I/TT")
 		(at 339.09 33.02 0)
 		(unit 1)
 		(body_style 1)
@@ -54206,15 +54234,15 @@
 				(justify right)
 			)
 		)
-		(property "Value" "MAX809TTRG"
-			(at 351.79 42.164 0)
+		(property "Value" "MCP809T-315I/TT"
+			(at 334.264 41.402 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left bottom)
 			)
 		)
 		(property "Footprint" "SparkFun-Semiconductor-Standard:SOT23-3"
@@ -54228,7 +54256,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.farnell.com/datasheets/89200.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/11194c.pdf"
 			(at 338.074 57.404 0)
 			(hide yes)
 			(show_name no)
@@ -54239,7 +54267,7 @@
 				)
 			)
 		)
-		(property "Description" "The MAX809 and MAX810 are cost−effective system supervisor circuits designed to monitor VCC in digital systems and provide a reset signal to the host processor when necessary. No external components are required."
+		(property "Description" "Supervisor Push-Pull, Totem Pole 1 Channel SOT-23-3"
 			(at 339.852 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -54250,7 +54278,7 @@
 				)
 			)
 		)
-		(property "PROD_ID" "IC-"
+		(property "PROD_ID" "IC-29542"
 			(at 339.09 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -54785,7 +54813,7 @@
 				)
 			)
 		)
-		(property "PROD_ID" "CONN-"
+		(property "PROD_ID" "CONN-29534"
 			(at 52.324 73.152 0)
 			(hide yes)
 			(show_name no)
@@ -55024,7 +55052,7 @@
 				)
 			)
 		)
-		(property "PROD_ID" "RES-"
+		(property "PROD_ID" "RES-29538"
 			(at 128.27 41.91 0)
 			(hide yes)
 			(show_name no)
