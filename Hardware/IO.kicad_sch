@@ -5,7 +5,7 @@
 	(uuid "a46af2ff-95b9-4d7d-b745-b3193aae42aa")
 	(paper "USLedger")
 	(title_block
-		(date "2026-10-22")
+		(date "2026-10-23")
 		(rev "v0.1")
 	)
 	(lib_symbols

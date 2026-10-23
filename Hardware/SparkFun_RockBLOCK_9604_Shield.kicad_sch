@@ -6,7 +6,7 @@
 	(paper "USLedger")
 	(title_block
 		(title "SparkFun RockBLOCK 9604 Shield")
-		(date "2026-10-22")
+		(date "2026-10-23")
 		(rev "v0.1")
 		(company "SparkFun Electronics")
 		(comment 1 "Designed by: P.C.")
@@ -18324,7 +18324,7 @@
 		)
 		(uuid "2b7aa8e4-6ae5-4353-8d26-c88a1e031a72")
 	)
-	(text "RockBLOCK 9603"
+	(text "RockBLOCK 9604"
 		(exclude_from_sim no)
 		(at 51.054 19.304 0)
 		(effects
@@ -18825,7 +18825,7 @@
 		)
 		(uuid "c5ac1f47-d5a8-4963-959f-4c1ec5970b38")
 	)
-	(text "POWER ZONE: SUPERVISOR\nSTM32 Power Supervisor can disconnect power when instructed to sleep by ESP32 over I²C.\nCan be woken early via Wake (Reset) button.\nCan be configured to wake on motion - via IMU interrupt.\nWill disconnect power and go into deep sleep when low voltage is detected.\nBootloader: I²C address 0x56 (unshifted); system memory 0x1FFF0000. See ST AN2606 and AN4221."
+	(text "POWER ZONE: SUPERVISOR\nSTM32 Power Supervisor can disconnect power when instructed to sleep by ESP32 over I²C.\nCan be woken early via Wake (Reset) button.\nCan be configured to wake on motion - via IMU interrupt - or wake on sound from the MEMS mic.\nWill disconnect power and go into deep sleep when low voltage is detected.\nBootloader: I²C address 0x56 (unshifted); system memory 0x1FFF0000. See ST AN2606 and AN4221."
 		(exclude_from_sim no)
 		(at 317.754 80.772 0)
 		(effects
@@ -19317,7 +19317,7 @@
 		(uuid "a3f66a5f-feea-4a48-8dbf-45ff8590858d")
 	)
 	(junction
-		(at 184.15 186.69)
+		(at 185.42 186.69)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a4b66ed4-62e1-47cc-9f99-f3bf7033c00f")
@@ -22154,7 +22154,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 189.23) (xy 187.96 189.23)
+			(xy 184.15 189.23) (xy 187.96 189.23)
 		)
 		(stroke
 			(width 0)
@@ -23461,7 +23461,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 186.69) (xy 184.15 186.69)
+			(xy 184.15 186.69) (xy 189.23 186.69)
 		)
 		(stroke
 			(width 0)
@@ -24588,7 +24588,7 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 185.42) (xy 184.15 186.69)
+			(xy 185.42 185.42) (xy 185.42 186.69)
 		)
 		(stroke
 			(width 0)
@@ -24766,16 +24766,6 @@
 			(type default)
 		)
 		(uuid "e850ad56-ebc4-46ba-ba10-7d11eccd3775")
-	)
-	(wire
-		(pts
-			(xy 184.15 186.69) (xy 189.23 186.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9286120-ee8f-4465-acb4-e71ba0556a90")
 	)
 	(wire
 		(pts
@@ -26383,7 +26373,7 @@
 	)
 	(global_label "SDA"
 		(shape bidirectional)
-		(at 182.88 189.23 180)
+		(at 184.15 189.23 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -26393,7 +26383,7 @@
 		)
 		(uuid "62e379bd-abb9-41b0-900c-d739433646c0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 175.2154 189.23 0)
+			(at 176.4854 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27847,7 +27837,7 @@
 	)
 	(global_label "SCL"
 		(shape input)
-		(at 182.88 186.69 180)
+		(at 184.15 186.69 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -27857,7 +27847,7 @@
 		)
 		(uuid "edc30a07-f3d6-4427-9a03-482a92a9711b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.3872 186.69 0)
+			(at 177.6572 186.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31052,7 +31042,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-Connector:TestPoint_1.0mm")
-		(at 184.15 185.42 0)
+		(at 185.42 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31062,7 +31052,7 @@
 		(dnp no)
 		(uuid "2344277a-081b-4503-8a68-0e934d263f04")
 		(property "Reference" "TP14"
-			(at 184.15 180.34 0)
+			(at 185.42 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -31073,7 +31063,7 @@
 			)
 		)
 		(property "Value" "SCL"
-			(at 182.372 180.34 0)
+			(at 183.642 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31085,7 +31075,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Connector:TestPoint-1.0mm"
-			(at 184.15 191.77 0)
+			(at 185.42 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31096,7 +31086,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 184.15 193.04 0)
+			(at 185.42 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31107,7 +31097,7 @@
 			)
 		)
 		(property "Description" "Test Point"
-			(at 184.15 195.58 0)
+			(at 185.42 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54759,8 +54749,7 @@
 		(dnp no)
 		(uuid "f964ae91-fb91-464b-9212-2a2fa6d42d2b")
 		(property "Reference" "J4"
-			(at 54.2641 71.12 0)
-			(hide yes)
+			(at 50.8 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
