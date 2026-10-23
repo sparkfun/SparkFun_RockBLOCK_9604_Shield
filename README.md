@@ -25,6 +25,7 @@ A multi-purpose shield for your RockBLOCK 9604, featuring:
 
 * [**/Hardware**](./Hardware/) - KiCad design files, schematic, etc..
     * [**Schematic**](./Hardware/SparkFun_RockBLOCK_9604_Shield.pdf) - pdf schematic with datasheet links etc.
+    * [**Dimensions**](./Hardware/SparkFun_RockBLOCK_9604_Shield_Dimensions.png) - PCB dimensions in png format
 * [**/docs**](./docs/) - documentation.
     * [**Connectivity diagram**](./docs/SparkFun_RockBLOCK_9604_Shield_Connectivity_Diagram.png) - easy-to-read connectivity block diagram
     * [**Power diagram**](./docs/SparkFun_RockBLOCK_9604_Shield_Power_Block_Diagram.png) - easy-to-read power block diagram
