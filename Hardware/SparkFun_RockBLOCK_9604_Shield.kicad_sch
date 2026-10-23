@@ -18773,7 +18773,7 @@
 	)
 	(text "SUP"
 		(exclude_from_sim no)
-		(at 413.512 49.022 0)
+		(at 413.258 53.34 0)
 		(effects
 			(font
 				(size 1 1)
@@ -19515,10 +19515,6 @@
 		(uuid "6ff48a14-4b97-4d01-afd8-320c5aa5a165")
 	)
 	(no_connect
-		(at 398.78 54.61)
-		(uuid "71fe2c17-9ac8-4ab1-b182-ee5570f8bb5d")
-	)
-	(no_connect
 		(at 71.12 102.87)
 		(uuid "78e30aa5-f1a5-4621-baa9-736557f0939f")
 	)
@@ -19843,7 +19839,7 @@
 	)
 	(wire
 		(pts
-			(xy 398.78 46.99) (xy 402.59 46.99)
+			(xy 398.78 46.99) (xy 403.86 46.99)
 		)
 		(stroke
 			(width 0)
@@ -19893,7 +19889,7 @@
 	)
 	(wire
 		(pts
-			(xy 407.67 46.99) (xy 410.21 46.99)
+			(xy 408.94 46.99) (xy 415.29 46.99)
 		)
 		(stroke
 			(width 0)
@@ -21128,7 +21124,7 @@
 	)
 	(wire
 		(pts
-			(xy 410.21 46.99) (xy 410.21 48.26)
+			(xy 415.29 46.99) (xy 415.29 48.26)
 		)
 		(stroke
 			(width 0)
@@ -22306,7 +22302,7 @@
 	)
 	(wire
 		(pts
-			(xy 410.21 53.34) (xy 410.21 54.61)
+			(xy 415.29 53.34) (xy 415.29 54.61)
 		)
 		(stroke
 			(width 0)
@@ -23206,6 +23202,16 @@
 			(color 132 132 132 1)
 		)
 		(uuid "a2770f44-7148-4f99-96c9-1f547d647632")
+	)
+	(wire
+		(pts
+			(xy 398.78 54.61) (xy 400.05 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2a2b53a-29e9-418f-a700-0aad3b9c5218")
 	)
 	(wire
 		(pts
@@ -26528,6 +26534,30 @@
 		(uuid "73ab7f31-054e-4c4f-b280-fe8729bd64bf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 225.9837 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "MIC_PWR"
+		(shape output)
+		(at 400.05 54.61 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7462d37b-63cd-40e3-8e92-ca767a9ec984")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 411.3204 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46930,7 +46960,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-LED:LED_Yellow_0603")
-		(at 410.21 50.8 90)
+		(at 415.29 50.8 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -46940,7 +46970,7 @@
 		(dnp no)
 		(uuid "b1902f4b-5599-4050-8d32-b229bedb88cf")
 		(property "Reference" "D6"
-			(at 412.242 50.8 90)
+			(at 411.988 48.768 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46951,7 +46981,7 @@
 			)
 		)
 		(property "Value" "Yellow"
-			(at 410.718 52.832 90)
+			(at 407.162 50.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46962,17 +46992,6 @@
 			)
 		)
 		(property "Footprint" "SparkFun-LED:LED_0603_1608Metric_Yellow"
-			(at 415.29 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SYCK.pdf"
 			(at 420.37 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -46983,8 +47002,19 @@
 				)
 			)
 		)
+		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SYCK.pdf"
+			(at 425.45 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" "Light emitting diode"
-			(at 422.91 50.8 0)
+			(at 427.99 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46995,7 +47025,7 @@
 			)
 		)
 		(property "PROD_ID" "DIO-09003"
-			(at 417.83 50.8 0)
+			(at 422.91 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48552,7 +48582,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-Resistor:2.2k_0603")
-		(at 405.13 46.99 0)
+		(at 406.4 46.99 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -48563,7 +48593,7 @@
 		(dnp no)
 		(uuid "bddbc33b-dc26-4e2b-8f3b-b43cf862dedb")
 		(property "Reference" "R3"
-			(at 407.416 48.514 0)
+			(at 408.686 48.514 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -48573,7 +48603,7 @@
 			)
 		)
 		(property "Value" "2.2k"
-			(at 401.828 48.514 0)
+			(at 403.098 48.514 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -48583,7 +48613,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Resistor:R_0603_1608Metric"
-			(at 405.13 51.308 0)
+			(at 406.4 51.308 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48594,7 +48624,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
-			(at 405.13 55.88 0)
+			(at 406.4 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48605,7 +48635,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 405.13 58.42 0)
+			(at 406.4 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48616,7 +48646,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-08272"
-			(at 405.13 53.848 0)
+			(at 406.4 53.848 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53540,7 +53570,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 410.21 54.61 0)
+		(at 415.29 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -53551,7 +53581,7 @@
 		(fields_autoplaced yes)
 		(uuid "ef111f7b-ecc5-4654-8ae7-d82c953dd840")
 		(property "Reference" "#PWR019"
-			(at 410.21 60.96 0)
+			(at 415.29 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53562,7 +53592,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 410.21 58.42 0)
+			(at 415.29 58.42 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -53572,7 +53602,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 410.21 54.61 0)
+			(at 415.29 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53583,7 +53613,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 410.21 54.61 0)
+			(at 415.29 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53594,7 +53624,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 410.21 63.5 0)
+			(at 415.29 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
