@@ -118,9 +118,6 @@ Firmware states:
     * See ST Application Notes AN2606 and AN4221 for more details
     * During the update, the STM32G030's I2C Address will be 0x56 (unshifted), not 0x49
 
-Written to support the SparkFun SSD168x I2C Interface Library:
-https://github.com/sparkfun/SparkFun_SSD168x_I2C_Interface_Library
-
 SparkFun code, firmware, and software is released under the MIT License(http://opensource.org/licenses/MIT).
 
 SPDX-License-Identifier: MIT
