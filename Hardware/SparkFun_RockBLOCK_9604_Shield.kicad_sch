@@ -6,7 +6,7 @@
 	(paper "USLedger")
 	(title_block
 		(title "SparkFun RockBLOCK 9604 Shield")
-		(date "2026-10-23")
+		(date "2026-11-11")
 		(rev "v0.1")
 		(company "SparkFun Electronics")
 		(comment 1 "Designed by: P.C.")
@@ -4252,10 +4252,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "SparkFun-Connector:Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "SparkFun-Connector:Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge_ReverseNumbering"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -4275,7 +4272,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x18_FPC_0.5mm"
+			(property "Value" "Conn_01x18_FPC_0.5mm_ReverseNumbering"
 				(at 0 -21.336 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4285,7 +4282,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SparkFun-Connector:FPC_1x18_P0.5mm_Horizontal_BottomContact_Hinge"
+			(property "Footprint" "SparkFun-Connector:FPC_1x18_P0.5mm_Horizontal_BottomContact_Hinge_ReverseNumbering"
 				(at 0 -23.876 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4307,7 +4304,7 @@
 					)
 				)
 			)
-			(property "Description" "FPC connector with hinged (easy on) lever"
+			(property "Description" "FPC connector with hinged (easy on) lever. Reverse numbering to match ePaper displays."
 				(at 0 -28.956 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4329,7 +4326,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "SparkFun connector"
+			(property "ki_keywords" "SparkFun connector FPC Reverse ePaper e-paper"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4351,7 +4348,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge_1_1"
+			(symbol "Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge_ReverseNumbering_1_1"
 				(rectangle
 					(start -1.27 26.67)
 					(end 1.27 -19.05)
@@ -4915,7 +4912,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SparkFun-Connector:Conn_02x13_P2.54mm_SMD_Pass_Through_Top_Mount"
+			(property "Footprint" "SparkFun-Connector:2x13_P2.54mm_SMD_Pass_Through_Top_Mount"
 				(at -0.381 -23.622 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -18387,17 +18384,6 @@
 			(justify right)
 		)
 		(uuid "4679848e-f16b-4572-9e7f-5b3dba03cb9c")
-	)
-	(text "Pin 1\nThis End"
-		(exclude_from_sim no)
-		(at 272.034 167.64 0)
-		(effects
-			(font
-				(size 1.905 1.905)
-				(color 132 132 132 1)
-			)
-		)
-		(uuid "48aa8b38-c662-4dd0-a072-6198a66f9808")
 	)
 	(text "e-Paper Voltage Generation"
 		(exclude_from_sim no)
@@ -52061,9 +52047,8 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-Connector:Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge")
-		(at 271.78 190.5 0)
-		(mirror x)
+		(lib_id "SparkFun-Connector:Conn_01x18_FPC_P0.5mm_Horizontal_BottomContact_Hinge_ReverseNumbering")
+		(at 271.78 198.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -52073,7 +52058,7 @@
 		(dnp no)
 		(uuid "dddd6cac-e6b2-4675-b35b-035555aa37ef")
 		(property "Reference" "J1"
-			(at 270.764 218.694 0)
+			(at 270.764 169.926 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -52083,19 +52068,18 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x18_FPC_0.5mm"
-			(at 274.828 182.626 90)
+		(property "Value" "Conn_01x18_FPC_0.5mm_ReverseNumbering"
+			(at 274.828 194.056 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Connector:FPC_1x18_P0.5mm_Horizontal_BottomContact_Hinge"
-			(at 271.78 166.624 0)
+		(property "Footprint" "SparkFun-Connector:FPC_1x18_P0.5mm_Horizontal_BottomContact_Hinge_ReverseNumbering"
+			(at 271.78 221.996 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52106,7 +52090,7 @@
 			)
 		)
 		(property "Datasheet" "http://4uconnector.com/online/object/4udrawing/06656.pdf"
-			(at 271.78 164.084 0)
+			(at 271.78 224.536 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52116,8 +52100,8 @@
 				)
 			)
 		)
-		(property "Description" "FPC connector with hinged (easy on) lever"
-			(at 271.78 161.544 0)
+		(property "Description" "FPC connector with hinged (easy on) lever. Reverse numbering to match ePaper displays."
+			(at 271.78 227.076 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52128,7 +52112,7 @@
 			)
 		)
 		(property "PROD_ID" "CONN-29533"
-			(at 270.764 159.258 0)
+			(at 270.764 229.362 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54798,7 +54782,7 @@
 				)
 			)
 		)
-		(property "Footprint" "SparkFun-Connector:Conn_02x13_P2.54mm_SMD_Pass_Through_Top_Mount"
+		(property "Footprint" "SparkFun-Connector:2x13_P2.54mm_SMD_Pass_Through_Top_Mount"
 			(at 51.689 70.612 0)
 			(hide yes)
 			(show_name no)
