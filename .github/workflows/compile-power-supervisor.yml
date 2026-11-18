@@ -1,0 +1,58 @@
+name: Compile STM32G030 Power Supervisor Firmware
+
+on:
+  push:
+    paths:
+      - 'Firmware/STM32G030_Power_Supervisor/**.ino'
+      - '.github/workflows/compile-power-supervisor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  BRANCH: ${{ github.ref_name }}
+  SKETCH_DIR: Firmware/STM32G030_Power_Supervisor
+  SKETCH_NAME: STM32G030_Power_Supervisor
+  FQBN: STMicroelectronics:stm32:GenG0:pnum=GENERIC_G030F6PX,xserial=disabled
+  STM32_INDEX_URL: https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install STM32duino board package
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls ${{ env.STM32_INDEX_URL }}
+          arduino-cli core update-index
+          arduino-cli core install STMicroelectronics:stm32
+
+      # Generic STM32G0 series, board part number Generic G030F6Px, U(S)ART support Disabled
+      - name: Compile firmware
+        run: |
+          arduino-cli compile --fqbn ${{ env.FQBN }} --output-dir ${{ runner.temp }}/build ${{ env.SKETCH_DIR }}
+          cp ${{ runner.temp }}/build/${{ env.SKETCH_NAME }}.ino.bin ${{ env.SKETCH_DIR }}/${{ env.SKETCH_NAME }}.ino.GENERIC_G030F6PX.bin
+
+      - name: Commit and push the updated binary
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ${{ env.SKETCH_DIR }}/${{ env.SKETCH_NAME }}.ino.GENERIC_G030F6PX.bin
+          if git diff --cached --quiet; then
+            echo "Binary is unchanged - nothing to commit"
+          else
+            git commit -m "Update ${{ env.SKETCH_NAME }} binary"
+            git push origin ${{ env.BRANCH }}
+          fi
