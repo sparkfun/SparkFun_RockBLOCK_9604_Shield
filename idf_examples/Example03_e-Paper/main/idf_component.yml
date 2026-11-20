@@ -1,0 +1,5 @@
+dependencies:
+  # The SparkFun SSD168x component needs ESP-IDF v5.3 or later
+  idf: ">=5.3"
+  sparkfun/sparkfun_ssd168x_library: "^1.0.0"
+  espressif/esp_io_expander_tca95xx_16bit: "^2.0.2"

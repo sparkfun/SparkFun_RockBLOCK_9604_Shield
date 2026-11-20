@@ -12,6 +12,7 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
     * Flash Size: **16MB**, PSRAM: **OPI PSRAM** (ESP32-S3-WROOM-1U-N16R8)
 * Libraries:
     * [SparkFun I2C Expander Arduino Library](https://github.com/sparkfun/SparkFun_I2C_Expander_Arduino_Library) **v1.0.3 or later** - adds 16-bit PCA9555 / TCA9555 support
+    * [SparkFun SSD168x Library](https://github.com/sparkfun/SparkFun_SSD168x_Library) - e-Paper display (Example03 onwards)
 
 ## Examples
 
@@ -19,6 +20,8 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | :--- | :--- |
 | [Example01_Blink](./Example01_Blink) | Disables peripheral power and cycles the RGB LED through Off-Red-Green-Blue-Yellow-Magenta-Cyan-White via the TCA9555 port expander, one second per color |
 | [Example02_Beep](./Example02_Beep) | Enables peripheral power and bit-bangs the passive buzzer via the TCA9555 port expander to play a Doh-Ray-Me tune every 5 seconds, printing the I2C write timing and achieved note frequencies |
+| [Example03_e-Paper](./Example03_e-Paper) | Displays four lines of "Lorem ipsum" text on the e-Paper display with the 10x20 font, then puts the display into deep sleep. Includes `EPaperText.h`: a four-line text terminal with `printf`, scrolling and `clearScreen` |
+| [Example04_microSD](./Example04_microSD) | Checks SD_DET, then lists the microSD root folder file names and the used / free space on the e-Paper display, 1 line per second, using partial updates and deep sleep between lines |
 
 ## Shield Pin Map (used by the examples)
 
@@ -29,9 +32,18 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | EXT_CS_1 | 1 | JST SPI connector chip select 1 - active low |
 | EXT_CS_2 | 2 | JST SPI connector chip select 2 - active low |
 | VP_EN | 4 | High enables the 3.3V_P peripheral power zone (10k pull-down) |
+| EP_BUSY | 5 | e-Paper BUSY |
+| EP_RES | 6 | e-Paper RES# (reset) |
+| EP_DC | 7 | e-Paper D/C# (data / command) |
 | SDA | 8 | Main I2C bus data |
 | SCL | 9 | Main I2C bus clock |
+| SD_CS | 10 | microSD chip select - active low |
+| SPI_PICO | 11 | Shared SPI bus PICO (MOSI) |
+| SPI_SCLK | 12 | Shared SPI bus SCLK |
+| SPI_POCI | 13 | Shared SPI bus POCI (MISO) - used by the microSD card |
+| EP_CS | 15 | e-Paper CS# (chip select) |
 | GPIO_INT | 39 | TCA9555 interrupt - active low |
+| SD_DET | 42 | microSD card detect - high when a card is inserted (10k pull-down) |
 
 ### TCA9555 Port Expander (I2C address 0x20)
 
@@ -56,3 +68,4 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 
 The TCA9555, the RGB LED and the main I2C bus devices are powered by the always-on 3.3V_A rail.
 The buzzer is a passive (magnetic) buzzer powered by the 3.3V_P peripheral rail (VP_EN). It must be driven with a square wave at the note frequency.
+The e-Paper display and the microSD card are also powered by the 3.3V_P peripheral rail, and share the SPI bus.

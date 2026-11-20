@@ -1,0 +1,12 @@
+# SparkFun RockBLOCK 9604 Shield - ESP32-S3-WROOM-1U-N16R8
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# Console on the native USB port (USB-C connector)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# 1000Hz FreeRTOS tick: lets the SSD168x library's short delays (1ms) be true sleeps. Recommended
+CONFIG_FREERTOS_HZ=1000
+# Allow plenty of stack for app_main (the 184x88 rotated display clears its RAM using a 2024 byte buffer on the stack)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# FAT long file name support, so the full file names can be listed
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
