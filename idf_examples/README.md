@@ -35,6 +35,7 @@ idf.py build flash monitor
 | [Example09_SerialGNSS](./Example09_SerialGNSS) | Tests UART0 / Serial1 (4-way JST connector J12) with a u-blox GNSS: prints the NAV-PVT time, date, latitude, longitude and altitude to the console and the e-Paper display (partial updates) |
 | [Example10_SPIGNSS](./Example10_SPIGNSS) | Tests the SPI bus and the 7-way JST SPI connector (J13) with a u-blox GNSS (chip select EXT_CS_1 or EXT_CS_2): prints the NAV-PVT time, date, latitude, longitude and altitude to the console and the e-Paper display (partial updates) |
 | [Example11_PHT](./Example11_PHT) | Once per second, reads the pressure, humidity and temperature from the MS8607 PHT sensor, and prints them to the console and the e-Paper display (partial updates) |
+| [Example12_PowerSupervisor_Sleep](./Example12_PowerSupervisor_Sleep) | Sets the STM32G030 power supervisor sleep duration to 10 seconds, reads the MIC ADC once per second for 10 seconds, then tells the supervisor to sleep: the ESP32-S3 is powered off for 10 seconds |
 
 ## Shield Pin Map (used by the examples)
 
