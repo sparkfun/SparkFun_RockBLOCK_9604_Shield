@@ -22,6 +22,7 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | [Example02_Beep](./Example02_Beep) | Enables peripheral power and bit-bangs the passive buzzer via the TCA9555 port expander to play a Doh-Ray-Me tune every 5 seconds, printing the I2C write timing and achieved note frequencies |
 | [Example03_e-Paper](./Example03_e-Paper) | Displays four lines of "Lorem ipsum" text on the e-Paper display with the 10x20 font, then puts the display into deep sleep. Includes `EPaperText.h`: a four-line text terminal with `printf`, scrolling and `clearScreen` |
 | [Example04_microSD](./Example04_microSD) | Checks SD_DET, then lists the microSD root folder file names and the used / free space on the e-Paper display, 1 line per second, using partial updates and deep sleep between lines |
+| [Example05_NavSwitch](./Example05_NavSwitch) | Reads the five button Nav Switch through the TCA9555 (and its INT output) and draws an arrow or circle outline on the e-Paper display for each pressed button, erasing it on release, using partial updates |
 
 ## Shield Pin Map (used by the examples)
 
