@@ -1,0 +1,5 @@
+# SparkFun RockBLOCK 9604 Shield - ESP32-S3-WROOM-1U-N16R8
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# Console on the native USB port (USB-C connector) - this example reads its receive FIFO directly and writes to stdout
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

@@ -28,7 +28,7 @@
 #include "SparkFun_SSD168x_Library.h"
 #include "res/qw_ep_fnt_10x20.h"
 
-#if defined(SFE_ESP_IDF)
+#if !defined(ARDUINO) // Native ESP-IDF
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_timer.h"
@@ -171,7 +171,7 @@ class EPaperText
         return true;
     }
 
-#if defined(SFE_ARDUINO)
+#if defined(ARDUINO)
     static unsigned long nowMillis(void)
     {
         return millis();

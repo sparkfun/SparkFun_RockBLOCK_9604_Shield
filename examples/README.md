@@ -23,6 +23,9 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | [Example03_e-Paper](./Example03_e-Paper) | Displays four lines of "Lorem ipsum" text on the e-Paper display with the 10x20 font, then puts the display into deep sleep. Includes `EPaperText.h`: a four-line text terminal with `printf`, scrolling and `clearScreen` |
 | [Example04_microSD](./Example04_microSD) | Checks SD_DET, then lists the microSD root folder file names and the used / free space on the e-Paper display, 1 line per second, using partial updates and deep sleep between lines |
 | [Example05_NavSwitch](./Example05_NavSwitch) | Reads the five button Nav Switch through the TCA9555 (and its INT output) and draws an arrow or circle outline on the e-Paper display for each pressed button, erasing it on release, using partial updates |
+| [Example06_Serial1Loopback](./Example06_Serial1Loopback) | Echoes everything between the USB port and Serial1 (TXD0 / RXD0 on the 4-way JST connector). With RX connected to TX, anything you type is echoed back: a loopback test of the connector |
+| [Example07_IO](./Example07_IO) | Once per second, reads the IO connections (6-way JST: IO14 / ADC, IO6, IO7, IO17) and the GPIO header (IO47, IO48), and prints H / L to the console and the e-Paper display (partial updates) |
+| [Example08_QwiicGNSS](./Example08_QwiicGNSS) | Tests the Qwiic I2C bus and connectors with a u-blox GNSS: prints the NAV-PVT time, date, latitude, longitude and altitude to the console and the e-Paper display (partial updates) |
 
 ## Shield Pin Map (used by the examples)
 
@@ -42,9 +45,14 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | SPI_PICO | 11 | Shared SPI bus PICO (MOSI) |
 | SPI_SCLK | 12 | Shared SPI bus SCLK |
 | SPI_POCI | 13 | Shared SPI bus POCI (MISO) - used by the microSD card |
+| IO14 | 14 | ADC - 6-way JST IO connector (J2) pin 2 |
 | EP_CS | 15 | e-Paper CS# (chip select) |
 | GPIO_INT | 39 | TCA9555 interrupt - active low |
 | SD_DET | 42 | microSD card detect - high when a card is inserted (10k pull-down) |
+| TXD0 | 43 | Serial1 TX - 4-way JST connector (J12) pin 2 |
+| RXD0 | 44 | Serial1 RX - 4-way JST connector (J12) pin 3 |
+| IO47 | 47 | GPIO header |
+| IO48 | 48 | GPIO header |
 
 ### TCA9555 Port Expander (I2C address 0x20)
 
