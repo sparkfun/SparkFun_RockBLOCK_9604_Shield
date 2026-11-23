@@ -27,6 +27,8 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | [Example07_IO](./Example07_IO) | Once per second, reads the IO connections (6-way JST: IO14 / ADC, IO6, IO7, IO17) and the GPIO header (IO47, IO48), and prints H / L to the console and the e-Paper display (partial updates) |
 | [Example08_QwiicGNSS](./Example08_QwiicGNSS) | Tests the Qwiic I2C bus and connectors with a u-blox GNSS: prints the NAV-PVT time, date, latitude, longitude and altitude to the console and the e-Paper display (partial updates) |
 | [Example09_SerialGNSS](./Example09_SerialGNSS) | Tests UART0 / Serial1 (4-way JST connector J12) with a u-blox GNSS: prints the NAV-PVT time, date, latitude, longitude and altitude to the console and the e-Paper display (partial updates) |
+| [Example10_SPIGNSS](./Example10_SPIGNSS) | Tests the SPI bus and the 7-way JST SPI connector (J13) with a u-blox GNSS (chip select EXT_CS_1 or EXT_CS_2): prints the NAV-PVT time, date, latitude, longitude and altitude to the console and the e-Paper display (partial updates) |
+| [Example11_PHT](./Example11_PHT) | Once per second, reads the pressure, humidity and temperature from the MS8607 PHT sensor, and prints them to the console and the e-Paper display (partial updates) |
 
 ## Shield Pin Map (used by the examples)
 
