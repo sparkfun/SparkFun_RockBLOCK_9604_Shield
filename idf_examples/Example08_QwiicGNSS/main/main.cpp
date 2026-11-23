@@ -29,7 +29,8 @@
   where 's' is the sign: ' ' or '-'. The altitude is the height above mean sea level (hMSL), in metres.
   The time, date and year are zero-padded. The latitude, longitude and altitude are not.
   Note: NAV-PVT latitude and longitude have a resolution of 1e-7 degrees, so the 8th decimal place is always 0.
-  Before the GNSS has a fix, the date, time and position are zero.
+  Before the GNSS has a fix, the latitude and longitude are zero, the altitude is a small fixed value
+  (e.g. -17.000), and the time and date are not valid until the GNSS has received them from the satellites.
 
   The e-Paper display uses the four-line text buffer from Example03 and Example04 (EPaperText.h),
   with the 10x20 font: four lines of up to 18 characters. The display is cleared with a full update first.

@@ -16,7 +16,7 @@ Lon sDDD.DDDDDDDD
 Alt sMMMM.MMM
 ```
 
-`s` is the sign (space or `-`). The altitude is the height above mean sea level, in metres. The time and date are zero-padded; the latitude, longitude and altitude are not. NAV-PVT latitude and longitude have a resolution of 1e-7 degrees, so the 8th decimal place is always 0. Until the GNSS has a fix, the time, date and position are zero.
+`s` is the sign (space or `-`). The altitude is the height above mean sea level, in metres. The time and date are zero-padded; the latitude, longitude and altitude are not. NAV-PVT latitude and longitude have a resolution of 1e-7 degrees, so the 8th decimal place is always 0. Until the GNSS has a fix, the latitude and longitude are zero, the altitude is a small fixed value (for example `-17.000`), and the time and date are not valid: they start from the GNSS default (for example `00:00:05 26/08/23`) and correct themselves once the GNSS has received the time from the satellites.
 
 If the GNSS is not detected, it prints "u-blox GNSS not detected at default I2C address. Retrying..." every second.
 
