@@ -36,6 +36,7 @@ Written values are stored in a small page of flash memory and are preserved betw
 * Register 0x04 : 16-bit (big-endian) limited to 12 bits : read-only : instantaneous MIC ADC reading. Not present in flash memory.
 * Register 0x05 : 8-bit : write-only : writing 0x55 to this register places the supervisor into "State: SLEEP". Not present in flash memory. All other values are ignored.
 * Register 0x06 : 8-bit : write-only : writing 0x66 to this register places the supervisor into "State: UPDATE". Not present in flash memory. All other values are ignored.
+* Register 0x07 : 16-bit (big-endian) : read only : the FIRMWARE_VERSION (MSB is the major version, LSB is the minor version).
 
 Register values in flash memory:
 * The register values are stored in a small page of flash memory
@@ -195,6 +196,9 @@ Implementation notes:
       before the main loop enters "State: SLEEP"
 */
 
+// Firmware version
+const uint16_t FIRMWARE_VERSION = 0x0100; // Version 1.0
+
 #include <Wire.h>
 
 // I2C address
@@ -221,6 +225,7 @@ const uint8_t REG_MIC_THRESHOLD = 0x03;
 const uint8_t REG_MIC_READING = 0x04;
 const uint8_t REG_SLEEP = 0x05;
 const uint8_t REG_UPDATE = 0x06;
+const uint8_t REG_FIRMWARE_VERSION = 0x07;
 
 const uint8_t SLEEP_MAGIC = 0x55;
 const uint8_t UPDATE_MAGIC = 0x66;
@@ -410,7 +415,7 @@ void receiveEvent(int howMany)
     if (buf[1] == UPDATE_MAGIC)
       updateRequested = true;
     break;
-  default: // REG_MIC_READING is read-only. Unknown registers are ignored
+  default: // REG_MIC_READING and REG_FIRMWARE_VERSION are read-only. Unknown registers are ignored
     break;
   }
 }
@@ -446,6 +451,11 @@ void requestEvent()
     val = micReading;
     buf[0] = val >> 8;
     buf[1] = val & 0xFF;
+    len = 2;
+    break;
+  case REG_FIRMWARE_VERSION:
+    buf[0] = FIRMWARE_VERSION >> 8;   // Major
+    buf[1] = FIRMWARE_VERSION & 0xFF; // Minor
     len = 2;
     break;
   default: // Write-only and unknown registers return 0x00
