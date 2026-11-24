@@ -62,9 +62,12 @@ Wake-on-sound:
 Firmware states:
 * "State: WAKING"
     * After waking from the low power sleep state or after a processor reset / power on, the code :
+        * Sets the processor clock to run at reduced clock speed (2MHz)
         * Configures LOW as an input with pull-up
         * Configures IMU_INT1 as an input with pull-up
         * Configures MIC as an analog input
+        * Waits for 750ms (greater than MCP809 tRPU 700ms Max)
+        * Sets the processor clock to run at full speed (64MHz)
         * Reads the MCP809T-315 power monitor LOW signal
             * If the voltage is low, the code enters "State: SLEEP"
             * If the voltage is OK, the code enters "State: FLASH"
@@ -155,7 +158,9 @@ Implementation notes:
     * Standby mode is not used: it does not retain the GPIO output states (BUCK_EN, PWR_EN, etc.) and cannot be woken by the ADC
     * All wake sources are polled with interrupts masked (PRIMASK) before and after WFI, so a wake event can not be missed
       and the RTC and ADC interrupt handlers are never actually executed
-    * After every wake, the system clock is restored (SystemClock_Config) and the code enters "State: WAKING"
+    * After every wake (and after reset), the code enters "State: WAKING" running at low clock speed (2MHz, Low-power run
+      mode). The processor sleeps (WFI) between SysTick interrupts during the 750ms wait, then switches to the full
+      speed 64MHz PLL clock (SystemClock_Config) before reading LOW
 
 * Flash memory:
     * The register values are stored in the last 2kB page of the 32kB flash (0x08007800). The firmware must be smaller than
@@ -232,6 +237,7 @@ const uint16_t MIC_THRESHOLD_MAX = 0x0FFF;
 // Timing
 const uint32_t POWER_UP_DELAY_MS = 100; // Delay after BUCK_EN and after PWR_EN
 const uint32_t MIC_SETTLE_MS = 100;     // Delay after powering the MIC before arming the Analog Watchdog
+const uint32_t LOW_SETTLE_MS = 750;     // Delay in State: WAKING before reading LOW. Greater than MCP809 tRPU (700ms max)
 
 // Flash storage - the last 2kB page of the 32kB flash
 const uint32_t CONFIG_FLASH_SIZE = 32 * 1024;
@@ -733,7 +739,9 @@ static void adcStopWatchdog()
 // ------------------------------------------------------------------------------------------------
 // Clocks
 
-// Switch SYSCLK from PLL (64MHz) to HSI16 / 8 (2MHz) and stop the PLL, ready for low-power sleep
+// Switch SYSCLK to HSI16 / 8 (2MHz) and stop the PLL. Used for low-power sleep (wake-on-sound)
+// and for the LOW_SETTLE_MS wait in "State: WAKING". The SysTick is re-configured for 2MHz, so
+// millis() and delay() remain correct
 static void enterLowSpeedClock()
 {
   RCC_ClkInitTypeDef clk = {};
@@ -750,6 +758,14 @@ static void enterLowSpeedClock()
 
   __HAL_RCC_HSI_CONFIG(RCC_HSI_DIV8);
   SystemCoreClockUpdate();
+  HAL_InitTick(uwTickPrio);
+}
+
+// Return to the full speed 64MHz PLL clock (and the main regulator)
+static void enterFullSpeedClock()
+{
+  HAL_PWREx_DisableLowPowerRunMode(); // Main regulator, before the clock frequency is increased
+  SystemClock_Config();
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -760,7 +776,14 @@ static supervisorState_e doWaking()
   pinMode(LOW_PIN, INPUT_PULLUP);
   pinMode(IMU_INT1_PIN, INPUT_PULLUP);
   pinMode(MIC_PIN, INPUT_ANALOG);
-  delay(1); // Let the pull-ups settle
+
+  // Wait for the MCP809 reset timeout (tRPU) - and let the pull-ups settle.
+  // The processor is in Low-power run mode (2MHz) during the wait, and sleeps (WFI) between SysTick interrupts
+  uint32_t start = millis();
+  while ((millis() - start) < LOW_SETTLE_MS)
+    __WFI();
+
+  enterFullSpeedClock();
 
   if (digitalRead(LOW_PIN) == LOW)
     return STATE_SLEEP;
@@ -973,11 +996,12 @@ static supervisorState_e doSleep()
 
   __enable_irq();
 
-  // Restore the clocks: SysTick and 64MHz PLL
+  // Restore the SysTick. Stay at low clock speed (2MHz) in Low-power run mode for the LOW_SETTLE_MS wait
+  // in "State: WAKING". (After Stop 1, the clock is HSI16. If wake-on-sound was enabled, it is already 2MHz)
   HAL_ResumeTick();
-  if (sound)
-    HAL_PWREx_DisableLowPowerRunMode(); // Main regulator, before the clock frequency is increased
-  SystemClock_Config();
+  if (!sound)
+    enterLowSpeedClock();
+  HAL_PWREx_EnableLowPowerRunMode();
 
   return STATE_WAKING;
 }
@@ -1039,6 +1063,10 @@ void setup()
   PWR->CR1 |= PWR_CR1_FPD_STOP | PWR_CR1_FPD_LPSLP;
 
   rtcInit();
+
+  // Run at low clock speed for the LOW_SETTLE_MS wait in "State: WAKING"
+  enterLowSpeedClock();
+  HAL_PWREx_EnableLowPowerRunMode();
 
   state = STATE_WAKING;
 }
