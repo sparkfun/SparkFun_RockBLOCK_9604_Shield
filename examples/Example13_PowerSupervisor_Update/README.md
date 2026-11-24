@@ -50,7 +50,7 @@ The update follows ST application notes [AN2606](https://www.st.com/resource/en/
 | Read Memory | 0x11 | Read the firmware back, to verify it |
 | Go | 0x21 | Start the new firmware (jump to its reset handler) |
 
-The STM32G030 flash is 32kB: 16 pages of 2kB. The last page (0x08007800) holds the supervisor register values (sleep duration etc.). **Only the pages needed for the firmware are erased** (14 pages for v1.0), so the register values are kept. The STM32G0 programs flash in 8-byte double-words, so the firmware is padded with 0xFF to a multiple of 8 bytes, and each write is 8-byte aligned.
+The STM32G030 flash is 32kB: 16 pages of 2kB. The last page (0x08007800) holds the supervisor register values (sleep duration etc.). **Only the pages needed for the firmware are erased** (14 pages for v1.0 and v1.1), so the register values are kept. The STM32G0 programs flash in 8-byte double-words, so the firmware is padded with 0xFF to a multiple of 8 bytes, and each write is 8-byte aligned.
 
 ## After the update
 
