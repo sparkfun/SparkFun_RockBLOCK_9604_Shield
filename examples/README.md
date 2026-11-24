@@ -31,6 +31,7 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | [Example11_PHT](./Example11_PHT) | Once per second, reads the pressure, humidity and temperature from the MS8607 PHT sensor, and prints them to the console and the e-Paper display (partial updates) |
 | [Example12_PowerSupervisor_Sleep](./Example12_PowerSupervisor_Sleep) | Sets the STM32G030 power supervisor sleep duration to 10 seconds, reads the MIC ADC once per second for 10 seconds, then tells the supervisor to sleep: the ESP32-S3 is powered off for 10 seconds |
 | [Example13_PowerSupervisor_Update](./Example13_PowerSupervisor_Update) | Reads the STM32G030 power supervisor firmware version, then (after confirmation on the console) updates the supervisor firmware over I2C using the STM32 bootloader (AN2606 / AN4221) |
+| [Example14_PowerSupervisor_WakeOnSound](./Example14_PowerSupervisor_WakeOnSound) | Samples the MIC through the STM32G030 power supervisor at 10Hz, printing the level plus the 10-second average and peak. On a key press, sets the MIC threshold from them, enables wake-on-sound, sets a 60 second sleep and tells the supervisor to sleep: a noise wakes the Shield |
 
 ## Shield Pin Map (used by the examples)
 
