@@ -181,6 +181,8 @@ Implementation notes:
     * Registers 0x00 and 0x03 require both bytes. Values outside the allowed range are clamped to the min / max
     * Registers 0x01 and 0x02 ignore values other than 0x00 and 0x01
     * Reading a write-only or unknown register returns 0x00
+    * Every read reply is padded with 0x00 to 4 bytes. The I2C slave uses clock stretching, so reading more bytes than
+      the supervisor provides would hold SCL low and hang the bus. The padding means an over-read returns 0x00 instead
     * Pending register writes are saved to flash before entering "State: SLEEP" or "State: UPDATE" on request
     * Register 0x04 returns the most recent MIC reading. The MIC is sampled continuously in the "State: AWAKE" loop
 
@@ -420,11 +422,16 @@ void receiveEvent(int howMany)
   }
 }
 
-// Executes whenever data is requested by the controller. Returns the register selected by registerPointer
+// Executes whenever data is requested by the controller. Returns the register selected by registerPointer.
+// The reply is always padded with 0x00 to REQUEST_REPLY_LEN bytes. The I2C slave uses clock stretching: if the
+// controller reads more bytes than were written here, the I2C peripheral holds SCL low while it waits for more
+// data - which never comes - and the whole bus is stuck. Padding the reply means a controller can read an 8-bit
+// register as 16 bits, or read an unknown register, without hanging the bus. If the controller reads fewer bytes,
+// it NACKs the last byte it wants and the remaining bytes are discarded
+const uint8_t REQUEST_REPLY_LEN = 4;
 void requestEvent()
 {
-  uint8_t buf[2] = {0, 0};
-  uint8_t len = 1;
+  uint8_t buf[REQUEST_REPLY_LEN] = {0, 0, 0, 0};
   uint16_t val;
 
   switch (registerPointer)
@@ -433,7 +440,6 @@ void requestEvent()
     val = regSleepDuration;
     buf[0] = val >> 8;
     buf[1] = val & 0xFF;
-    len = 2;
     break;
   case REG_WAKE_ON_MOTION:
     buf[0] = regWakeOnMotion;
@@ -445,24 +451,21 @@ void requestEvent()
     val = regMicThreshold;
     buf[0] = val >> 8;
     buf[1] = val & 0xFF;
-    len = 2;
     break;
   case REG_MIC_READING:
     val = micReading;
     buf[0] = val >> 8;
     buf[1] = val & 0xFF;
-    len = 2;
     break;
   case REG_FIRMWARE_VERSION:
     buf[0] = FIRMWARE_VERSION >> 8;   // Major
     buf[1] = FIRMWARE_VERSION & 0xFF; // Minor
-    len = 2;
     break;
   default: // Write-only and unknown registers return 0x00
     break;
   }
 
-  Wire.write(buf, len);
+  Wire.write(buf, REQUEST_REPLY_LEN); // Always padded - see above
 }
 
 static void startI2C()
