@@ -76,7 +76,8 @@ static const char *TAG = "Example12";
 // STM32G030 power supervisor
 #define SUPERVISOR_ADDRESS 0x49
 #define SUPERVISOR_I2C_HZ 100000 // 100kHz
-#define SUPERVISOR_TIMEOUT_MS 100
+#define SUPERVISOR_TIMEOUT_MS 1000 // Allow for clock stretching while the supervisor saves a register to flash
+#define FLASH_SAVE_MS 100          // Time for the supervisor to save a changed register to flash
 #define SUP_REG_SLEEP_DURATION 0x00 // 16-bit: sleep duration in seconds
 #define SUP_REG_MIC_READING 0x04    // 16-bit: instantaneous MIC ADC reading
 #define SUP_REG_SLEEP 0x05          // 8-bit: write SUP_SLEEP_MAGIC to sleep
@@ -93,18 +94,27 @@ static void delay_ms(uint32_t ms)
     vTaskDelay(ticks > 0 ? ticks : 1);
 }
 
-// Write a 16-bit value (MSB first) to a supervisor register
+// When registers 0x00 - 0x03 are changed, the supervisor saves them to flash straight away. The flash page erase
+// takes about 20 - 40ms, and the supervisor cannot service I2C while the flash is busy: it holds SCL low (clock
+// stretching) until it has finished. So, after a write, wait FLASH_SAVE_MS before the next I2C transaction.
+// (The TCA9555 shares the bus, so this applies to it too)
+
+// Write a 16-bit value (MSB first) to a supervisor register. Then wait for the flash save
 static esp_err_t supervisor_write16(uint8_t reg, uint16_t value)
 {
     uint8_t buf[3] = {reg, (uint8_t)(value >> 8), (uint8_t)(value & 0xFF)};
-    return i2c_master_transmit(supervisor, buf, sizeof(buf), SUPERVISOR_TIMEOUT_MS);
+    esp_err_t err = i2c_master_transmit(supervisor, buf, sizeof(buf), SUPERVISOR_TIMEOUT_MS);
+    delay_ms(FLASH_SAVE_MS);
+    return err;
 }
 
-// Write an 8-bit value to a supervisor register
+// Write an 8-bit value to a supervisor register. Then wait for the flash save
 static esp_err_t supervisor_write8(uint8_t reg, uint8_t value)
 {
     uint8_t buf[2] = {reg, value};
-    return i2c_master_transmit(supervisor, buf, sizeof(buf), SUPERVISOR_TIMEOUT_MS);
+    esp_err_t err = i2c_master_transmit(supervisor, buf, sizeof(buf), SUPERVISOR_TIMEOUT_MS);
+    delay_ms(FLASH_SAVE_MS);
+    return err;
 }
 
 // Read a 16-bit value (MSB first) from a supervisor register: register write, repeated start, 2-byte read

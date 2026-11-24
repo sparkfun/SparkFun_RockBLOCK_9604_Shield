@@ -41,7 +41,7 @@ Going to sleep...
 
 Then the RGB LED, the SUP LED and the other power LEDs turn off, and the USB serial port disappears because the ESP32-S3 is powered off. After 10 seconds the Shield powers up again and the example runs again from the start: the RGB LED turns White again. Restart the monitor (`idf.py -p PORT monitor`) to see the output.
 
-The sleep duration is saved in the supervisor's flash memory, so it is kept after the sleep and after a power cycle.
+The sleep duration is saved in the supervisor's flash memory, so it is kept after the sleep and after a power cycle. When the value changes, the supervisor saves it to flash straight away. It cannot service I2C while the flash is busy (about 20 - 40ms), so the example waits 100ms after each write before the next I2C transaction.
 
 ### Notes
 

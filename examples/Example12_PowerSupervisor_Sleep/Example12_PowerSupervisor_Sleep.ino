@@ -82,26 +82,38 @@ const uint8_t SUP_SLEEP_MAGIC = 0x55;
 
 const uint16_t SLEEP_DURATION_SECONDS = 10; // 0x000A
 const int MIC_READINGS = 10;                // Read the MIC once per second for 10 seconds
+const unsigned long FLASH_SAVE_MS = 100;    // Time for the supervisor to save a changed register to flash
 
 SFE_PCA95XX io(PCA95XX_PCA9555); // The TCA9555 is register-compatible with the PCA9555
 
-// Write a 16-bit value (MSB first) to a supervisor register. Returns true if the supervisor acknowledged
+// When registers 0x00 - 0x03 are changed, the supervisor saves them to flash straight away. The flash page erase
+// takes about 20 - 40ms, and the supervisor cannot service I2C while the flash is busy: it holds SCL low (clock
+// stretching) until it has finished. So, after a write, wait FLASH_SAVE_MS before the next I2C transaction.
+// (The TCA9555 shares the bus, so this applies to it too)
+
+// Write a 16-bit value (MSB first) to a supervisor register. Then wait for the flash save.
+// Returns true if the supervisor acknowledged
 bool supervisorWrite16(uint8_t reg, uint16_t value)
 {
   Wire.beginTransmission(SUPERVISOR_ADDRESS);
   Wire.write(reg);
   Wire.write((uint8_t)(value >> 8));
   Wire.write((uint8_t)(value & 0xFF));
-  return (Wire.endTransmission() == 0);
+  bool ok = (Wire.endTransmission() == 0);
+  delay(FLASH_SAVE_MS);
+  return ok;
 }
 
-// Write an 8-bit value to a supervisor register. Returns true if the supervisor acknowledged
+// Write an 8-bit value to a supervisor register. Then wait for the flash save.
+// Returns true if the supervisor acknowledged
 bool supervisorWrite8(uint8_t reg, uint8_t value)
 {
   Wire.beginTransmission(SUPERVISOR_ADDRESS);
   Wire.write(reg);
   Wire.write(value);
-  return (Wire.endTransmission() == 0);
+  bool ok = (Wire.endTransmission() == 0);
+  delay(FLASH_SAVE_MS);
+  return ok;
 }
 
 // Read a 16-bit value (MSB first) from a supervisor register. Returns true on success
@@ -139,6 +151,7 @@ void setup()
 
   // TCA9555: RGB_R, RGB_G and RGB_B outputs, driven high - the RGB LED is White. BUZZER output, driven low
   Wire.begin(I2C_SDA, I2C_SCL);
+  Wire.setTimeOut(1000); // Allow for clock stretching while the supervisor saves a register to flash
   if (io.begin(TCA9555_ADDRESS, Wire) == false)
   {
     Serial.println("TCA9555 not detected. Please check the I2C connections. Freezing...");
