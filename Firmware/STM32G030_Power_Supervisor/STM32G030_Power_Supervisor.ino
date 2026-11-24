@@ -121,6 +121,11 @@ Firmware states:
     * The code vectors to system memory address 0x1FFF0000
     * See ST Application Notes AN2606 and AN4221 for more details
     * During the update, the STM32G030's I2C Address will be 0x56 (unshifted), not 0x49
+    * Before the jump, the peripherals used by this code (I2C1, ADC, PWR, SYSCFG) are returned to their reset state,
+      so the bootloader starts much as it would after a reset
+    * The bootloader releases the GPIO pins: BUCK_EN, PWR_EN, I2C_ISO and SUP_LED are no longer driven. Their levels
+      are set by the external resistors only. The main power stays on during the update only if BUCK_EN is pulled
+      up and PWR_EN is pulled down. (I2C_ISO is pulled up on the PCA9306 EN pin, so the I2C connection stays enabled)
 
 SparkFun code, firmware, and software is released under the MIT License(http://opensource.org/licenses/MIT).
 
@@ -1025,6 +1030,14 @@ static void jumpToBootloader()
 {
   detachInterrupt(digitalPinToInterrupt(LOW_PIN));
   stopI2C();
+
+  // Return the peripherals used by this code to their reset state, so the bootloader starts with clean peripherals.
+  // Wire.end() disables I2C1, but leaves its other registers (own address, timing) configured.
+  // The GPIO ports are not reset: the bootloader releases the pins anyway (see "State: UPDATE" above)
+  RCC->APBRSTR1 |= RCC_APBRSTR1_I2C1RST | RCC_APBRSTR1_PWRRST;
+  RCC->APBRSTR1 &= ~(RCC_APBRSTR1_I2C1RST | RCC_APBRSTR1_PWRRST);
+  RCC->APBRSTR2 |= RCC_APBRSTR2_ADCRST | RCC_APBRSTR2_SYSCFGRST;
+  RCC->APBRSTR2 &= ~(RCC_APBRSTR2_ADCRST | RCC_APBRSTR2_SYSCFGRST);
 
   HAL_RCC_DeInit(); // HSI16, PLL off
 
