@@ -29,7 +29,7 @@ When the supervisor vectors to the STM32 system memory bootloader, the bootloade
 | PWR_EN (U5 pin 8) | Low: LM66200 power switch on | R23 100k to 3.3V: **off** |
 | I2C_ISO (U5 pin 9) | High: I2C connected | R6 200k pull-up on the PCA9306 EN: connected |
 
-On the v0.1 shield, the main power turns off as soon as the supervisor enters its bootloader, so the ESP32-S3 loses power and the update cannot work. BUCK_EN must be pulled up to 3.3V and PWR_EN pulled down to GND. On a v0.1 shield, 3.3k resistors from U5 pin 7 to 3.3V and from U5 pin 8 to GND override R27 and R23. The supervisor firmware drives these pins whenever it is running, so the resistors only matter while the STM32 is in its bootloader (or in reset).
+On the v0.1 shield, the main power turns off as soon as the supervisor enters its bootloader, so the ESP32-S3 loses power and the update cannot work. BUCK_EN must be pulled up to 3.3V and PWR_EN pulled down to GND. On a v0.1 shield, replace R27 with 1M from BUCK_EN (U5 pin 7) to 3.3V, and R23 with 1M from PWR_EN (U5 pin 8) to GND. The next board revision uses these 1M resistors. The supervisor firmware drives these pins whenever it is running, so the resistors only matter while the STM32 is in its bootloader (or in reset). Do not use low values: the firmware drives BUCK_EN low and PWR_EN high during sleep, against the resistors. 1M costs about 3.3uA each; 3.3k would cost about 1mA each.
 
 ## Reading the version
 
