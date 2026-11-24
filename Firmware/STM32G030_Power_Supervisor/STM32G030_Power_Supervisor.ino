@@ -65,7 +65,7 @@ Firmware states:
     * After waking from the low power sleep state or after a processor reset / power on, the code :
         * Sets the processor clock to run at reduced clock speed (2MHz)
         * Configures LOW as an input with pull-up
-        * Configures IMU_INT1 as an input with pull-up
+        * Configures IMU_INT1 as an input with no pull-up (see "IMU_INT1" below)
         * Configures MIC as an analog input
         * Waits for 750ms (greater than MCP809 tRPU 700ms Max)
         * Sets the processor clock to run at full speed (64MHz)
@@ -199,12 +199,17 @@ Implementation notes:
       threshold (0x0FFF) the watchdog can never fire. The external microcontroller must write a lower threshold
     * IMU_INT1 wake is on the falling edge. If IMU_INT1 is already low (latched) when entering sleep, no edge will occur and
       the supervisor will wake only on the timer (or sound)
+    * IMU_INT1 is an input with no pull-up. The LSM6DSOX samples its INT1 pin during power-on: INT1 must be low (or
+      unconnected) then if I2C is used. If INT1 is high at power-on, only I3C is active and the IMU does not answer on I2C.
+      The IMU and the supervisor power up together, so a supervisor pull-up could hold INT1 high while the IMU boots.
+      INT1 has an internal pull-down in the IMU until it is configured. For wake-on-motion, the external microcontroller
+      must configure INT1 as active-low (H_LACTIVE = 1) and push-pull (PP_OD = 0), so the IMU drives INT1 high when inactive
     * The LOW interrupt service routine isolates the I2C bus and disables the power mux switch and buck regulator immediately,
       before the main loop enters "State: SLEEP"
 */
 
 // Firmware version
-const uint16_t FIRMWARE_VERSION = 0x0100; // Version 1.0
+const uint16_t FIRMWARE_VERSION = 0x0101; // Version 1.1
 
 #include <Wire.h>
 
@@ -792,10 +797,10 @@ static void enterFullSpeedClock()
 static supervisorState_e doWaking()
 {
   pinMode(LOW_PIN, INPUT_PULLUP);
-  pinMode(IMU_INT1_PIN, INPUT_PULLUP);
+  pinMode(IMU_INT1_PIN, INPUT); // No pull-up: INT1 must not be high while the LSM6DSOX powers on (see above)
   pinMode(MIC_PIN, INPUT_ANALOG);
 
-  // Wait for the MCP809 reset timeout (tRPU) - and let the pull-ups settle.
+  // Wait for the MCP809 reset timeout (tRPU) - and let the LOW pull-up settle.
   // The processor is in Low-power run mode (2MHz) during the wait, and sleeps (WFI) between SysTick interrupts
   uint32_t start = millis();
   while ((millis() - start) < LOW_SETTLE_MS)
