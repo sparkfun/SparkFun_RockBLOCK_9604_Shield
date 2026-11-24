@@ -38,6 +38,7 @@ idf.py build flash monitor
 | [Example12_PowerSupervisor_Sleep](./Example12_PowerSupervisor_Sleep) | Sets the STM32G030 power supervisor sleep duration to 10 seconds, reads the MIC ADC once per second for 10 seconds, then tells the supervisor to sleep: the ESP32-S3 is powered off for 10 seconds |
 | [Example13_PowerSupervisor_Update](./Example13_PowerSupervisor_Update) | Reads the STM32G030 power supervisor firmware version, then (after confirmation on the console) updates the supervisor firmware over I2C using the STM32 bootloader (AN2606 / AN4221) |
 | [Example14_PowerSupervisor_WakeOnSound](./Example14_PowerSupervisor_WakeOnSound) | Samples the MIC through the STM32G030 power supervisor at 10Hz, printing the level plus the 10-second average and peak. On a key press, sets the MIC threshold from them, enables wake-on-sound, sets a 60 second sleep and tells the supervisor to sleep: a noise wakes the Shield |
+| [Example15_PowerSupervisor_WakeOnMotion](./Example15_PowerSupervisor_WakeOnMotion) | Configures the LSM6DSOX IMU wake-up (motion) interrupt on INT1, enables supervisor wake-on-motion, sets a 60 second sleep and tells the supervisor to sleep: moving the Shield wakes it |
 
 ## Shield Pin Map (used by the examples)
 
