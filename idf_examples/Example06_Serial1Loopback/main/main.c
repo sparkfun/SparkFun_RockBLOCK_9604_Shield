@@ -108,6 +108,8 @@ void app_main(void)
     ESP_ERROR_CHECK(uart_param_config(SERIAL1_UART, &uart_cfg));
     ESP_ERROR_CHECK(uart_set_pin(SERIAL1_UART, PIN_SERIAL1_TX, PIN_SERIAL1_RX, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
 
+    // Give the native USB serial port time to (re)connect, so the console does not miss the first messages
+    vTaskDelay(pdMS_TO_TICKS(1000));
     ESP_LOGI(TAG, "SparkFun RockBLOCK 9604 Shield - Example06_Serial1Loopback");
     ESP_LOGI(TAG, "Connect RX to TX at the 4-way JST connector. Anything you type should be echoed back");
 

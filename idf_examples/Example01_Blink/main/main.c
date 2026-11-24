@@ -83,6 +83,8 @@ static esp_err_t set_rgb(esp_io_expander_handle_t expander, bool red, bool green
 
 void app_main(void)
 {
+    // Give the native USB serial port time to (re)connect, so the console does not miss the first messages
+    vTaskDelay(pdMS_TO_TICKS(1000));
     ESP_LOGI(TAG, "SparkFun RockBLOCK 9604 Shield - Example01_Blink");
 
     // Deselect the external SPI devices and disable peripheral power.

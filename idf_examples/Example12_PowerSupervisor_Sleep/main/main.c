@@ -133,6 +133,8 @@ void app_main(void)
     gpio_set_direction(PIN_VP_EN, GPIO_MODE_OUTPUT);
     gpio_set_level(PIN_VP_EN, 0);
 
+    // Give the native USB serial port time to (re)connect, so the console does not miss the first messages
+    delay_ms(1000);
     printf("SparkFun RockBLOCK 9604 Shield - Example12_PowerSupervisor_Sleep\n");
 
     // Create the I2C master bus

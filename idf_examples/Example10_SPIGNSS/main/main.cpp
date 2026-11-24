@@ -161,6 +161,8 @@ static void split_degrees(int32_t degreesE7, char *sign, unsigned long *whole, u
 
 extern "C" void app_main(void)
 {
+    // Give the native USB serial port time to (re)connect, so the console does not miss the first messages
+    delay_ms(1000);
     ESP_LOGI(TAG, "SparkFun RockBLOCK 9604 Shield - Example10_SPIGNSS");
 
     // Deselect all of the devices on the shared SPI bus

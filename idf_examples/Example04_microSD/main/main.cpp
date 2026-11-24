@@ -274,6 +274,8 @@ static bool get_next_line(char *line, size_t line_size)
 
 extern "C" void app_main(void)
 {
+    // Give the native USB serial port time to (re)connect, so the console does not miss the first messages
+    delay_ms(1000);
     ESP_LOGI(TAG, "SparkFun RockBLOCK 9604 Shield - Example04_microSD");
 
     // Deselect all of the devices on the shared SPI bus
