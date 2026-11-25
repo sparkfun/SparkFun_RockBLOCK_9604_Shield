@@ -24,12 +24,18 @@
   To write: START, 0x49 + W, register, data bytes (MSB first), STOP
   To read : START, 0x49 + W, register, repeated START, 0x49 + R, read 1 or 2 bytes (MSB first), STOP
 
+  The LSM6DSOX IMU is powered from the supervisor's 3.3V rail, so it stays powered while the Shield sleeps. It is on
+  the supervisor's I2C bus, and the ESP32-S3 reaches it at address 0x6B through the PCA9306 (U7). This example puts
+  it into its lowest power state, so it draws as little current as possible during the sleep.
+
   This example:
     * Drives VP_EN low to disable the 3.3V_P peripheral power (it is not needed)
     * Configures the TCA9555 port expander so that RGB_R, RGB_G and RGB_B are outputs: the RGB LED is Cyan.
       (BUZZER is also an output, driven low, to keep the buzzer quiet)
     * Reads the supervisor firmware version from register 0x07
     * Disables wake-on-sound (register 0x02 = 0x00), in case it is still enabled from a previous run. Reads it back
+    * Puts the LSM6DSOX IMU into its lowest power state: the accelerometer and gyroscope are powered down, and its
+      interrupts are disabled and cleared. Prints its WHO_AM_I value
     * At about 10Hz, reads the MIC level from register 0x04. Prints the instantaneous level, plus the average and
       peak levels over the previous 100 samples (about 10 seconds). Keeps sampling until you type any key
     * Then:
@@ -48,6 +54,9 @@
   been woken by sound), and only enables it again just before it sleeps.
 
   Requires:
+    * SparkFun Qwiic 6DoF LSM6DSO Arduino Library (the LSM6DSOX has the same register map). It is used for the I2C
+      register access to the LSM6DSOX IMU
+      http://librarymanager/All#SparkFun_Qwiic_6DoF_LSM6DSO
     * SparkFun I2C Expander Arduino Library v1.0.3 or later (adds 16-bit PCA9555/TCA9555 support)
       http://librarymanager/All#SparkFun_I2C_Expander_Arduino_Library
 
@@ -62,11 +71,12 @@
 */
 
 #include <Wire.h>
+#include <SparkFunLSM6DSO.h>                       // Click here to get the library: http://librarymanager/All#SparkFun_Qwiic_6DoF_LSM6DSO
 #include <SparkFun_I2C_Expander_Arduino_Library.h> // Click here to get the library: http://librarymanager/All#SparkFun_I2C_Expander_Arduino_Library
 
 // ESP32-S3 GPIO connections
 const int VP_EN = 4;   // VP_EN : High enables the 3.3V_P peripheral power zone. 10k pull-down
-const int I2C_SDA = 8; // SDA - main I2C bus (TCA9555; STM32G030 supervisor via the PCA9306 U7)
+const int I2C_SDA = 8; // SDA - main I2C bus (TCA9555; STM32G030 supervisor and LSM6DSOX via the PCA9306 U7)
 const int I2C_SCL = 9; // SCL - main I2C bus
 
 // TCA9555 port expander - A2, A1 and A0 are tied to GND
@@ -95,7 +105,14 @@ const int NUM_SAMPLES = 100;                // The average and peak are over the
 const unsigned long SAMPLE_INTERVAL_MS = 100; // 10Hz: 100 samples is about 10 seconds
 const uint32_t THRESHOLD_MULTIPLIER = 10;     // MIC threshold = average + (THRESHOLD_MULTIPLIER x (peak - average))
 
+// LSM6DSOX IMU - SDO/SA0 is pulled up: address 0x6B. (The register names are defined by the SparkFun library)
+const uint8_t IMU_ADDRESS = 0x6B;
+const uint8_t IMU_WHO_AM_I_VALUE = 0x6C; // LSM6DSO and LSM6DSOX
+const uint8_t IMU_MD2_CFG = 0x5F;        // MD2_CFG (5Fh): the INT2 routing register
+const uint8_t IMU_CTRL3_C_VALUE = 0x64;  // BDU = 1, H_LACTIVE = 1 (interrupts active low), PP_OD = 0 (push-pull), IF_INC = 1
+
 SFE_PCA95XX io(PCA95XX_PCA9555); // The TCA9555 is register-compatible with the PCA9555
+LSM6DSO imu;
 
 // The result of reading the firmware version.
 // Declared before the first function: the Arduino IDE inserts its function prototypes there, and the prototype of
@@ -129,7 +146,7 @@ void setRGB(bool red, bool green, bool blue)
 // When registers 0x00 - 0x03 are changed, the supervisor saves them to flash straight away. The flash page erase
 // takes about 20 - 40ms, and the supervisor cannot service I2C while the flash is busy: it holds SCL low (clock
 // stretching) until it has finished. So, after a write, wait FLASH_SAVE_MS before the next I2C transaction.
-// (The TCA9555 shares the bus, so this applies to it too)
+// (The TCA9555 and the LSM6DSOX share the bus, so this applies to them too)
 
 // Write a 16-bit value (MSB first) to a supervisor register. Then wait for the flash save.
 // Returns true if the supervisor acknowledged
@@ -241,6 +258,50 @@ uint16_t samplePeak()
 
 // ------------------------------------------------------------------------------------------------
 
+// ------------------------------------------------------------------------------------------------
+// LSM6DSOX IMU (address 0x6B)
+
+// Write an IMU register. Returns true on success
+bool imuWrite(uint8_t reg, uint8_t value)
+{
+  return (imu.writeRegister(reg, value) == IMU_SUCCESS);
+}
+
+// Read an IMU register. Returns true on success
+bool imuRead(uint8_t reg, uint8_t *value)
+{
+  return (imu.readRegister(value, reg) == IMU_SUCCESS);
+}
+
+// Put the LSM6DSOX IMU into its lowest power state. The IMU is powered from the supervisor's 3.3V rail, so it stays
+// powered while the Shield sleeps:
+//   * The accelerometer and the gyroscope are powered down (ODR = 0). In power-down mode, the LSM6DSOX draws about
+//     3uA (typical)
+//   * No interrupts are routed to INT1 or INT2, the basic interrupts are disabled, and any latched interrupt is cleared
+//   * INT1 is active-low and push-pull (H_LACTIVE = 1, PP_OD = 0), so the IMU drives INT1 high: inactive for the
+//     supervisor's wake-on-motion input. (With the default active-high setting, INT1 would be driven low when
+//     inactive, and current would flow through any pull-up on the supervisor's IMU_INT1 input)
+//   * The embedded functions, the FIFO and the timestamp counter are not used: they are off at power-on
+// This is the same as the interrupt disable in Example15_PowerSupervisor_WakeOnMotion, plus MD2_CFG.
+// Returns true on success
+bool imuLowPower()
+{
+  bool ok = true;
+  ok &= imuWrite(MD1_CFG, 0x00);              // Nothing routed to INT1
+  ok &= imuWrite(IMU_MD2_CFG, 0x00);          // Nothing routed to INT2
+  ok &= imuWrite(TAP_CFG2, 0x00);             // INTERRUPTS_ENABLE = 0
+  ok &= imuWrite(TAP_CFG0, 0x00);             // LIR = 0: not latched
+  ok &= imuWrite(CTRL3_C, IMU_CTRL3_C_VALUE); // INT1 active-low, push-pull
+  ok &= imuWrite(CTRL1_XL, 0x00);             // Accelerometer power-down
+  ok &= imuWrite(CTRL2_G, 0x00);              // Gyroscope power-down
+  uint8_t value;
+  ok &= imuRead(WAKE_UP_SRC, &value); // Reading the status registers clears any latched interrupt
+  ok &= imuRead(ALL_INT_SRC, &value);
+  return ok;
+}
+
+// ------------------------------------------------------------------------------------------------
+
 void setup()
 {
   // Disable peripheral power - it is not needed
@@ -294,6 +355,23 @@ void setup()
     Serial.printf("Wake-on-sound (register 0x02) is 0x%02X : %s\r\n", value8, (value8 == 0x01) ? "enabled" : "disabled");
   else
     Serial.println("Wake-on-sound read failed!");
+
+  // Put the LSM6DSOX IMU into its lowest power state, so it draws as little current as possible while the Shield sleeps
+  imu.begin(IMU_ADDRESS, Wire);
+  uint8_t whoAmI = 0;
+  if (imuRead(WHO_AM_I_REG, &whoAmI) && (whoAmI == IMU_WHO_AM_I_VALUE))
+  {
+    Serial.printf("LSM6DSOX detected (WHO_AM_I = 0x%02X)\r\n", whoAmI);
+    if (imuLowPower())
+      Serial.println("LSM6DSOX in power-down mode: accelerometer and gyroscope off, interrupts disabled");
+    else
+      Serial.println("LSM6DSOX power-down failed!");
+  }
+  else
+  {
+    Serial.printf("LSM6DSOX not detected at 0x%02X (WHO_AM_I = 0x%02X)! It may draw more current during sleep\r\n", IMU_ADDRESS, whoAmI);
+    Serial.println("(If INT1 was high when the IMU powered up, the IMU disables I2C and only I3C is active. See README.md)");
+  }
 
   // Sample the MIC at about 10Hz until the user types a key
   while (Serial.available()) // Discard anything typed earlier
