@@ -13,7 +13,8 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 * Libraries:
     * [SparkFun I2C Expander Arduino Library](https://github.com/sparkfun/SparkFun_I2C_Expander_Arduino_Library) **v1.0.3 or later** - adds 16-bit PCA9555 / TCA9555 support
     * [SparkFun SSD168x Library](https://github.com/sparkfun/SparkFun_SSD168x_Library) - e-Paper display (Example03 onwards)
-    * [SparkFun Qwiic 6DoF LSM6DSO Arduino Library](https://github.com/sparkfun/SparkFun_Qwiic_6DoF_LSM6DSO_Arduino_Library) - LSM6DSOX IMU register access (Example15)
+    * [SparkFun Qwiic 6DoF LSM6DSO Arduino Library](https://github.com/sparkfun/SparkFun_Qwiic_6DoF_LSM6DSO_Arduino_Library) - LSM6DSOX IMU register access (Example12, Example14 and Example15)
+    * [SparkFun Iridium 9604 Library](https://github.com/sparkfun/SparkFun_Iridium_9604_Library) - RockBLOCK 9604 communication (Example20)
 
 ## Examples
 
@@ -34,6 +35,7 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | [Example13_PowerSupervisor_Update](./Example13_PowerSupervisor_Update) | Reads the STM32G030 power supervisor firmware version, then (after confirmation on the console) updates the supervisor firmware over I2C using the STM32 bootloader (AN2606 / AN4221) |
 | [Example14_PowerSupervisor_WakeOnSound](./Example14_PowerSupervisor_WakeOnSound) | Puts the LSM6DSOX IMU into its lowest power state, then samples the MIC through the STM32G030 power supervisor at 10Hz, printing the level plus the 10-second average and peak. On a key press, sets the MIC threshold from them, enables wake-on-sound, sets a 60 second sleep and tells the supervisor to sleep: a noise wakes the Shield |
 | [Example15_PowerSupervisor_WakeOnMotion](./Example15_PowerSupervisor_WakeOnMotion) | Configures the LSM6DSOX IMU wake-up (motion) interrupt on INT1, enables supervisor wake-on-motion, sets a 60 second sleep and tells the supervisor to sleep: moving the Shield wakes it |
+| [Example20_9604_NMEA_RMC](./Example20_9604_NMEA_RMC) | With the Shield mounted on the RockBLOCK 9604: connects the RockBLOCK signals (RB_ISO), enables the supercapacitor charger, gives the library PWR_ON / RESET callbacks (via the TCA9555), waits 10 seconds and retries begin() until the 9604 responds. Then enables the 9604 GNSS NMEA RMC message and prints the time, date, latitude and longitude to the console and the e-Paper display (partial updates) |
 
 ## Shield Pin Map (used by the examples)
 

@@ -193,19 +193,28 @@ A 5050 RGB LED (D1) is included to provide visual feedback. Note: this contains 
 
 The two-microcontroller design is to achieve the lowest possible sleep current. The STM32G030 can disable power to the ESP32-S3, the RockBLOCK and all peripherals, and then place itself into a sleep state, to minimise current draw as much as possible. In system sleep only the SUPERVISOR zone (RT9058, MCP809T, STM32G030, LSM6DSOX) plus the shutdown currents of the AP63357 and LM66200 should draw current: an estimated 15 - 40 µA. From the next board revision, add about 6.6 µA for the R27 / R23 1M pull resistors, which the STM32 drives against during sleep (BUCK_EN low, PWR_~EN high). The microphone is unpowered unless the STM32 switches it on; periodic listening adds roughly (STM32 run current + 120 µA) × duty cycle, e.g. about 15 - 20 µA for 100 ms every 10 s.
 
-Measured sleep currents (v0.1 board modified with the next-revision R27 / R23 1M pull resistors, see "Next Board Revision"; supervisor firmware as shown; current measured at the barrel jack input):
+Measured sleep currents (v0.1 board modified with the next-revision R27 / R23 1M pull resistors, see "Next Board Revision"; supervisor firmware as shown; current measured with an ammeter in series with the USB-C or barrel jack supply):
 
-| Test | Supervisor firmware | Barrel jack 7V | Barrel jack 30V |
-| :--- | :---: | :---: | :---: |
-| Example12 sleep: IMU powered down, wake-on-motion and wake-on-sound disabled | v1.0 | 97 µA | 98 µA |
-| Example12 sleep: as above | v1.1 | - | just under 20 µA |
-| Example14 sleep: wake-on-sound enabled (microphone powered, ADC running) | v1.0 | 484 µA | 484 µA |
-| Example15 sleep: wake-on-motion enabled (IMU accelerometer at 52 Hz, low-power mode) | v1.0 | 44 µA | 45 µA |
+| Test | Supervisor firmware | USB-C 5.0V | Barrel jack 7V | Barrel jack 30V |
+| :--- | :---: | :---: | :---: | :---: |
+| Example12 sleep: IMU powered down, wake-on-motion and wake-on-sound disabled | v1.0 | - | 97 µA | 98 µA |
+| Example12 sleep: as above | v1.1 | 100 µA | 19 µA | 20 µA |
+| Example14 sleep: wake-on-sound enabled (microphone powered, ADC running) | v1.0 | - | 484 µA | 484 µA |
+| Example14 sleep: as above | v1.1 | 487 µA | 406 µA | 407 µA |
+| Example15 sleep: wake-on-motion enabled (IMU accelerometer at 52 Hz, low-power mode) | v1.0 | - | 44 µA | 45 µA |
+| Example15 sleep: as above | v1.1 | 126 µA | 44 µA | 45 µA |
 
-- With supervisor firmware v1.0, the Example12 and Example14 sleep currents include about 75 µA flowing through the IMU_INT1 line (PA4, U5 pin 11). When no interrupt is routed to INT1, the LSM6DSOX does not drive the pin: it connects an internal pull-down instead (PD_DIS_INT1 = 0 in I3C_BUS_AVB, the default). Firmware v1.0 enables the STM32 internal pull-up on PA4, so the two resistors fight and INT1 sits at about 0.62 V. Firmware v1.1 has no pull-up on PA4: INT1 is held at 0 V and no current flows. Example15 is not affected, because it routes the wake-up interrupt to INT1 and the IMU drives INT1 high. All boards should be updated to firmware v1.1 (Example13_PowerSupervisor_Update)
-- The Example14 measurement (v1.0) includes the same INT1 current, so it should be roughly 75 µA lower with v1.1 (not yet measured)
+- With supervisor firmware v1.0, the Example12 and Example14 sleep currents include about 75 - 80 µA flowing through the IMU_INT1 line (PA4, U5 pin 11). When no interrupt is routed to INT1, the LSM6DSOX does not drive the pin: it connects an internal pull-down instead (PD_DIS_INT1 = 0 in I3C_BUS_AVB, the default). Firmware v1.0 enables the STM32 internal pull-up on PA4, so the two resistors fight and INT1 sits at about 0.62 V. Firmware v1.1 has no pull-up on PA4: INT1 is held at 0 V and no current flows. Updating from v1.0 to v1.1 reduced the barrel jack sleep current by 78 µA for both Example12 and Example14. Example15 is not affected (44 - 45 µA with both versions), because it routes the wake-up interrupt to INT1 and the IMU drives INT1 high. All boards should be updated to firmware v1.1 (Example13_PowerSupervisor_Update)
 - The Example15 current is mostly the IMU accelerometer running for wake-on-motion (about 26 µA in low-power mode at 52 Hz)
-- Input voltage (7V or 30V) makes almost no difference: in sleep, everything is powered by the RT9058 linear regulator, whose input current is its output current plus its 2 µA quiescent current, whatever the input voltage
+- Barrel jack: the input voltage (7V or 30V) makes almost no difference. In sleep, everything is powered by the RT9058 linear regulator, whose input current is its output current plus its 2 µA quiescent current, whatever the input voltage
+- USB-C: the sleep current is about 80 - 81 µA higher than with the barrel jack, in all three tests, so it is a fixed load on VUSB which does not depend on the sleep mode. Investigation so far (not yet resolved):
+    - The current at JP3 "MEAS" (the supervisor regulator input) is 18 µA during the USB-C sleep, the same as with the barrel jack. So the extra current is drawn from VUSB upstream of JP3, not by the supervisor zone
+    - It is not the USB-C CC pull-downs: there is no voltage across the 5.1k CC resistors. Disconnecting the USB data lines makes no difference
+    - It scales with the voltage (100 µA total at 5.0 V, 92 µA at 4.5 V): about 61k from VUSB to GND. A TVS or ESD diode leakage would change much more steeply with the voltage
+    - 61.5k is measured from VUSB to GND with the board unpowered
+    - Only J3 (VBUS), TP11, D3 pin 5 (DT1042-04SO), D5 and U11 pin 3 (LM66200 VIN1) are on the VUSB net. There is no resistor on it, so the leak is inside one of these parts or is an unintended path (e.g. flux residue)
+    - Next steps: confirm the reading in both meter polarities with JP3 open; clean around J3, D3 and U11 and re-measure; measure from VUSB to the neighbouring nets (CC1, CC2, D+, D-, J3 shield); then remove D3, then lift U11 pin 3
+- USB-C: the voltage drop across the ammeter (its burden voltage) can make VUSB dip below about 4V when the ESP32-S3 draws more current (for example when the ESP32-S3 is reset to upload code). The supervisor then sees LOW from the MCP809 and powers everything down. When measuring the USB-C current, use a low-burden range, or short the ammeter while the ESP32-S3 is awake
 
 The RockBLOCK has on-board supercapacitors (see its data sheet), so it can keep running for a while after the Shield removes 5V. Before requesting sleep, the ESP32 should switch the 9604 off (PWR_ON_IN pulse or AT command) and wait for it to shut down, then set RB_ISO high. After a long sleep, allow time for the RockBLOCK's supercapacitors to recharge (its input current is limited to 470 mA) before using the 9604.
 
