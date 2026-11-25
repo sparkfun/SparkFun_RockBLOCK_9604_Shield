@@ -40,7 +40,7 @@ The SparkFun RockBLOCK 9604 Shield carries two microcontrollers:
     - The STM32G030 acts as a power supervisor
     - It will be programmed with simple code developed in STM32CubeIDE
     - The code will be uploaded via SWD using the 2x5-way 1.27 mm Cortex "Debug" header (J6)
-    - It controls the power to the other parts via: BUCK_EN (PA0) which enables the main AP63357 Buck regulator; and PWR_~EN (PA1) which drives the active-low ~ON input of the LM66200 power multiplexer and switch (PWR_~EN low = 5V output on). R27 (100k) pulls BUCK_EN low and R23 (100k) pulls PWR_~EN high to the supervisor 3.3V rail. While the STM32 is in reset, being programmed or in Standby, the buck is therefore off and the 5V output is off
+    - It controls the power to the other parts via: BUCK_EN (PA0) which enables the main AP63357 Buck regulator; and PWR_~EN (PA1) which drives the active-low ~ON input of the LM66200 power multiplexer and switch (PWR_~EN low = 5V output on). R27 (1M) pulls BUCK_EN up to the supervisor 3.3V rail and R23 (1M) pulls PWR_~EN down to GND. While the STM32 is in reset, being programmed or running its system-memory bootloader (its GPIOs are not driven), the buck and the 5V output therefore stay on, so the ESP32-S3 keeps its power and can update the STM32 firmware over I²C. To turn the power off (sleep, or ~LOW asserted), the STM32 firmware actively drives BUCK_EN low and PWR_~EN high, against the resistors; the high values keep the extra current small (about 3.3 µA each). (Shield v0.1 had R27 100k to GND and R23 100k to 3.3V, which turned the power off whenever the STM32 pins were not driven, so a firmware update over I²C was not possible. v0.1 boards can be modified: replace R27 with 1M from BUCK_EN (U5 pin 7) to 3.3V, and R23 with 1M from PWR_~EN (U5 pin 8) to GND.)
     - From a cold start, the STM32G030 will enable BUCK_EN, then pull PWR_~EN low, to provide power to the other parts
     - The MCP809T-315 reset supervisor (U3, push-pull active-low output, 3.15 V typical threshold) monitors the STM32G030's own 3.3V rail and drives ~LOW (PA3) low when that rail falls below approximately 3.15 V. When ~LOW is asserted, the STM32G030 will disable BUCK_EN, drive PWR_~EN high, and then wait to be reset or for the voltage to recover. If the voltage recovers, the STM32G030 will re-enable power for the other parts. (Note: because the monitored rail is the regulated 3.3V supervisor rail, this only trips when the input supply has fallen to roughly 4 V.)
     - I2C_ISO (PA2) enables the PCA9306 (U7) which connects the supervisor I²C bus to the ESP32-S3 I²C bus
@@ -49,8 +49,8 @@ The SparkFun RockBLOCK 9604 Shield carries two microcontrollers:
     - PB6 / PB7 are SCL_ISO / SDA_ISO (supervisor I²C bus, shared with the IMU)
     - PA7 (ADC input) receives the analog output of the MEMS microphone (U19) for wake-on-sound
     - PA11 (pin 16, MIC_PWR) powers the MEMS microphone. Drive it high to switch the microphone on; low (or high-impedance) to switch it off. Pin 16 is shared with PA9 on this package: keep the default PA11 mapping (SYSCFG PA11_RMP = 0)
-    - The STM32G030 system-memory bootloader can be used over I²C1 (PB6 / PB7) at address 0x56 (7-bit), system memory 0x1FFF0000 (ST AN2606 / AN4221), so the ESP32-S3 can update the STM32 firmware. The ESP32 can only reach the STM32 while the MAIN zone is powered (PA0 high, PA1 low) and I2C_ISO (PA2) is high, so the STM32 application must jump to the bootloader without a reset and without changing those pins. A blank or corrupted STM32 must be programmed over SWD (J6)
-    - The WAKE button (SW3) is connected to NRST: pressing it resets the STM32G030, causing a cold start (power-up). If pressed while the system is awake, R23 / R27 remove MAIN-zone power for the duration of the reset, without an orderly 9604 shutdown
+    - The STM32G030 system-memory bootloader can be used over I²C1 (PB6 / PB7) at address 0x56 (7-bit), system memory 0x1FFF0000 (ST AN2606 / AN4221), so the ESP32-S3 can update the STM32 firmware. The ESP32 can only reach the STM32 while the MAIN zone is powered (PA0 high, PA1 low) and I2C_ISO (PA2) is high. The bootloader does not drive these pins, so R27, R23 and R6 (the PCA9306 EN pull-up) hold them at those levels during the update. The STM32 application jumps to the bootloader when 0x66 is written to its register 0x06. Example13_PowerSupervisor_Update performs the update. A blank or corrupted STM32 must be programmed over SWD (J6)
+    - The WAKE button (SW3) is connected to NRST: pressing it resets the STM32G030, causing a cold start (power-up). If pressed while the system is awake, R23 / R27 keep the MAIN-zone power on while NRST is held low, but the firmware startup then turns the MAIN-zone power off and back on (about 750 ms later), so the ESP32-S3 and the 9604 are power-cycled without an orderly 9604 shutdown
     - Unused: PA6, PB0, PA12 and the OSC_IN / OSC_OUT pins (no crystal is fitted; the RTC must run from the internal LSI oscillator)
 - ESP32-S3 (U13, ESP32-S3-WROOM-1U-N16R8: 16 MB flash, 8 MB PSRAM)
     - The ESP32-S3 is the main microcontroller
@@ -93,7 +93,7 @@ The TCA9555 is powered from 3.3V_A (MAIN zone). Its interrupt output (GPIO_~INT)
 
 | Pin | Signal | Function |
 |---|---|---|
-| P00 - P04 | LEFT / DOWN / CENTER / RIGHT / UP | 5-way navigation switch SW5 (switches to GND) |
+| P00 - P04 | LEFT / DOWN / CENTER / RIGHT / UP | 5-way navigation switch SW5 (switches to GND). Five individual push switches in the next board revision |
 | P05 | RB_PWR | "PWR" push button SW4 (to GND) |
 | P06 | IO6 | IO connector J2 pin 3 |
 | P07 | IO7 | IO connector J2 pin 4 |
@@ -167,6 +167,8 @@ A beeper / buzzer (BZ1, 9 mm SMD) is included to (e.g.) alert the user when a ne
 
 A 5-way navigation switch (SW5) is included for user interaction. It is connected to the TCA9555 port expander (P00 - P04). A separate "PWR" push button (SW4) is connected to TCA9555 P05.
 
+In the next board revision, the 5-way navigation switch will be implemented as five individual push switches (LEFT, DOWN, CENTER, RIGHT and UP), still connected to TCA9555 P00 - P04 and switching to GND, so the software does not change.
+
 ### Peripheral Connections
 
 Two SparkFun "Qwiic" I²C connectors (J7, J11, JST-SH 1.0 mm 4-way) are provided for external peripherals. Power comes from the switched peripheral regulator (3.3V_P). The Qwiic bus (SCL_QWIIC / SDA_QWIIC) is connected to the main I²C bus via a PCA9306 (U15), enabled by VP_EN. It has its own 2.2k pull-ups (R13 / R14) which can be removed by cutting JP6 "I2C_PER".
@@ -189,7 +191,7 @@ A 5050 RGB LED (D1) is included to provide visual feedback. Note: this contains 
 
 ### Sleep Current
 
-The two-microcontroller design is to achieve the lowest possible sleep current. The STM32G030 can disable power to the ESP32-S3, the RockBLOCK and all peripherals, and then place itself into a sleep state, to minimise current draw as much as possible. In system sleep only the SUPERVISOR zone (RT9058, MCP809T, STM32G030, LSM6DSOX) plus the shutdown currents of the AP63357 and LM66200 should draw current: an estimated 15 - 40 µA. The microphone is unpowered unless the STM32 switches it on; periodic listening adds roughly (STM32 run current + 120 µA) × duty cycle, e.g. about 15 - 20 µA for 100 ms every 10 s.
+The two-microcontroller design is to achieve the lowest possible sleep current. The STM32G030 can disable power to the ESP32-S3, the RockBLOCK and all peripherals, and then place itself into a sleep state, to minimise current draw as much as possible. In system sleep only the SUPERVISOR zone (RT9058, MCP809T, STM32G030, LSM6DSOX) plus the shutdown currents of the AP63357 and LM66200 should draw current: an estimated 15 - 40 µA. From the next board revision, add about 6.6 µA for the R27 / R23 1M pull resistors, which the STM32 drives against during sleep (BUCK_EN low, PWR_~EN high). The microphone is unpowered unless the STM32 switches it on; periodic listening adds roughly (STM32 run current + 120 µA) × duty cycle, e.g. about 15 - 20 µA for 100 ms every 10 s.
 
 The RockBLOCK has on-board supercapacitors (see its data sheet), so it can keep running for a while after the Shield removes 5V. Before requesting sleep, the ESP32 should switch the 9604 off (PWR_ON_IN pulse or AT command) and wait for it to shut down, then set RB_ISO high. After a long sleep, allow time for the RockBLOCK's supercapacitors to recharge (its input current is limited to 470 mA) before using the 9604.
 
@@ -250,6 +252,15 @@ The RockBLOCK 9604 includes a manual reset signal input (J4 pin 4). If the manua
 | JP7 VOL | Closed | Buzzer volume - open and fit a resistor to reduce volume |
 | JP8 VU | 3.3V_A | J12 UART connector power: 3.3V_A or 5V |
 | JP9 VS | 3.3V_P | J13 SPI connector power: 3.3V_P or 5V |
+
+### Next Board Revision
+
+Changes planned for the next board revision (after v0.1):
+
+- R27: 1M pull-up from BUCK_EN to the supervisor 3.3V rail (was 100k to GND)
+- R23: 1M pull-down from PWR_~EN to GND (was 100k to 3.3V)
+    - Together, these keep the MAIN-zone power on while the STM32G030 is in reset or running its system-memory bootloader, so the ESP32-S3 can update the STM32 firmware over I²C (see the STM32G030 notes above). Tested on a modified v0.1 board: the update worked every time with both the Arduino and the ESP-IDF Example13_PowerSupervisor_Update
+- The 5-way navigation switch (SW5) will be replaced by five individual push switches, on the same TCA9555 pins (P00 - P04)
 
 ### PCB
 
