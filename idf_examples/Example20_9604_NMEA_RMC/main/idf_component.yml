@@ -1,6 +1,16 @@
 dependencies:
-  # The SparkFun SSD168x and Iridium 9604 components need ESP-IDF v5.3 or later
+  # The SparkFun SSD168x component needs ESP-IDF v5.3 or later
   idf: ">=5.3"
-  sparkfun/sparkfun_iridium_9604: "^1.0.0"
-  sparkfun/sparkfun_ssd168x_library: "^1.0.0"
+  sparkfun/sparkfun_u-blox_gnss_v4:
+    version: "^4.1.0"
+    # Local testing only - remove before committing
+    override_path: "C:/Users/pc235/Documents/Arduino/libraries/sparkfun_u-blox_gnss_v4"
+  sparkfun/sparkfun_ssd168x_library:
+    version: "^1.0.0"
+    # Local testing only - remove before committing
+    override_path: "C:/Users/pc235/Documents/Arduino/libraries/sparkfun_ssd168x_library"
+  sparkfun/sparkfun_iridium_9604_library:
+    version: "^1.0.0"
+    # Local testing only - remove before committing
+    override_path: "C:/Users/pc235/Documents/Arduino/libraries/sparkfun_iridium_9604_library"
   espressif/esp_io_expander_tca95xx_16bit: "^2.0.2"

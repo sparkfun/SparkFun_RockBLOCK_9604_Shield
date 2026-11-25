@@ -16,16 +16,24 @@
 
   The RockBLOCK 9604 is powered from the Shield's 5V, through its own supercapacitor charger. The charger is
   enabled by RB_~CHG_EN (GPIO21) being low. The 9604 does not respond until the supercapacitors are charged,
-  so this example waits 10 seconds, then tries to begin communication until the 9604 responds.
+  so this example waits 10 seconds before it turns the 9604 on.
+
+  The 9604 does not always turn itself on when it is powered: e.g. if it was powered down with AT+CPWROFF
+  (modulePowerOff(), as in the library's Satellite_Example5_Sleep) and the RockBLOCK supercapacitors kept it powered,
+  it stays off until its PWR_ON pin is pulsed low. So, like Satellite_Example5_Sleep, this example calls
+  modulePowerOn() to pulse PWR_ON, then waits 5 seconds for the 9604 to start, before it tries to begin
+  communication. The library holds PWR_ON low for 200ms to turn the 9604 on. (Turning it off needs PWR_ON held
+  low for 3.2s - powerOff().)
 
   The 9604 PWR_ON and RESET signals are driven through the TCA9555 port expander, not by ESP32-S3 GPIO pins.
   The library is given two callbacks (setPowerOnPinWriteCallback and setResetPinWriteCallback) which drive
   RB_PWR_ON_IN and RB_RESET. Driving either expander pin high asserts the 9604 signal (pulls it low, through a FET),
-  so the callbacks invert the level the library asks for. This example does not ask the library to toggle the
-  power or reset the 9604, but the callbacks let you use modulePowerOn(), powerOff() and hwReset() if you need to.
+  so the callbacks invert the level the library asks for. This example uses modulePowerOn(). The callbacks also let
+  you use powerOff() and hwReset() if you need to.
 
   This example:
     * Drives RB_~CHG_EN (GPIO21) high to disable the RockBLOCK supercapacitor charger
+    * Starts the 9604 UART (Serial1) straight away, so TXD1 (RB_TXDI) idles high from the start
     * Drives VP_EN high to enable the peripheral power (for the e-Paper display)
     * Waits 1 second, then prints a welcome message
     * Clears the e-Paper display with a full update. All later updates are partial updates
@@ -38,8 +46,10 @@
     * Drives RB_~CHG_EN low to enable the RockBLOCK supercapacitor charger
     * Passes the PWR_ON and RESET pin write callbacks to the library
     * Prints "Waiting 10 secs" (e-Paper display and console), and waits 10 seconds for the supercapacitors to charge
+    * Prints "Power on 9604" (e-Paper display and console), calls modulePowerOn() to pulse PWR_ON, and waits 5 seconds
     * Prints "Begin 9604 comms" (e-Paper display and console)
-    * Tries to begin communication with the 9604 until it responds. (It responds once the supercapacitors are charged)
+    * Tries to begin communication with the 9604 until it responds. After every 10 failed attempts, it calls
+      modulePowerOn() again and waits 5 seconds - in case the supercapacitors were not charged at the first pulse
     * Turns the 9604 GNSS on, enables the NMEA RMC message as a URC, and registers the RMC callback
     * Each time an RMC message arrives, prints its status, then the time, date, latitude and longitude, on the
       Serial Monitor and on the e-Paper display, in this form:
@@ -106,8 +116,14 @@ const unsigned long MODULE_BAUD = 115200;
 // Wait for the supercapacitors to charge before the first begin attempt
 const unsigned long CHARGE_WAIT_MS = 10000;
 
+// After modulePowerOn(), give the 9604 this long to start (as in the library's Satellite_Example5_Sleep)
+const unsigned long MODULE_START_MS = 5000;
+
 // If a begin attempt fails, wait this long before the next
 const unsigned long BEGIN_RETRY_MS = 1000;
+
+// After this many failed begin attempts, pulse PWR_ON again
+const int POWER_ON_RETRY_ATTEMPTS = 10;
 
 // Serial1 receive buffer size. The e-Paper update blocks the loop for a while: a large buffer
 // holds the 9604 data until the loop can read it
@@ -244,6 +260,14 @@ void setup()
   // Disable the RockBLOCK supercapacitor charger (RB_~CHG_EN high) until the RockBLOCK signals are configured
   pinOutputHigh(RB_CHG_EN);
 
+  // Start Serial1 on the RockBLOCK pins now, so TXD1 (RB_TXDI) idles high from the start - not low (undriven)
+  // while the example waits for the supercapacitors to charge. (On the ESP32-S3, Serial1 defaults to other pins.)
+  // setRxBufferSize must be called before begin
+  Serial1.setRxBufferSize(SERIAL1_RX_BUFFER_SIZE);
+  Serial1.begin(MODULE_BAUD, SERIAL_8N1, SERIAL1_RX, SERIAL1_TX); // baud, config, RX pin, TX pin
+  // The bus switch only passes a high level of about 2.3 - 2.5V: the internal pull-up takes RXD1 to a full 3.3V
+  gpio_pullup_en((gpio_num_t)SERIAL1_RX);
+
   // Deselect all of the devices on the shared SPI bus
   pinOutputHigh(EXT_CS_1);
   pinOutputHigh(EXT_CS_2);
@@ -317,19 +341,23 @@ void setup()
   ePaper.deepSleep();
   delay(CHARGE_WAIT_MS);
 
+  // Turn the 9604 on: pulse PWR_ON (through powerOnPinWrite), as in the library's Satellite_Example5_Sleep.
+  // The 9604 does not always turn itself on - e.g. after AT+CPWROFF it stays off until PWR_ON is pulsed
+  ePaper.printf("Power on 9604");
+  if (!ePaper.update())
+    Serial.println("Display update timed out");
+  ePaper.deepSleep();
+  myModule.modulePowerOn();
+  delay(MODULE_START_MS); // Give the 9604 time to start
+
   ePaper.printf("Begin 9604 comms");
   if (!ePaper.update())
     Serial.println("Display update timed out");
   ePaper.deepSleep();
 
-  // Start Serial1 on the RockBLOCK pins. (On the ESP32-S3, Serial1 defaults to other pins.)
-  // setRxBufferSize must be called before begin
-  Serial1.setRxBufferSize(SERIAL1_RX_BUFFER_SIZE);
-  Serial1.begin(MODULE_BAUD, SERIAL_8N1, SERIAL1_RX, SERIAL1_TX); // baud, config, RX pin, TX pin
-  // The bus switch only passes a high level of about 2.3 - 2.5V: the internal pull-up takes RXD1 to a full 3.3V
-  gpio_pullup_en((gpio_num_t)SERIAL1_RX);
-
-  // Try to begin communication with the 9604 until it responds. It responds once the supercapacitors are charged
+  // Try to begin communication with the 9604 until it responds.
+  // If the supercapacitors were not charged when PWR_ON was pulsed, the 9604 may still be off: pulse it again every
+  // POWER_ON_RETRY_ATTEMPTS failed attempts
   //myModule.enableDebugging(); // Uncomment this line to enable helpful debug messages on Serial
   int attempt = 0;
   while (true)
@@ -338,8 +366,15 @@ void setup()
     Serial.printf("Begin attempt %d: ", attempt);
     if (myModule.begin(Serial1, MODULE_BAUD))
       break;
-    Serial.println("no response from the 9604 (are the supercapacitors charged?). Retrying...");
-    delay(BEGIN_RETRY_MS);
+    Serial.println("no response from the 9604. Retrying...");
+    if ((attempt % POWER_ON_RETRY_ATTEMPTS) == 0)
+    {
+      Serial.println("Pulsing PWR_ON again to turn the 9604 on...");
+      myModule.modulePowerOn();
+      delay(MODULE_START_MS);
+    }
+    else
+      delay(BEGIN_RETRY_MS);
   }
   Serial.println("Iridium 9604 connected!");
 
