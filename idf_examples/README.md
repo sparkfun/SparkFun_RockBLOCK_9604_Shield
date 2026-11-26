@@ -9,7 +9,7 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 * Components are fetched automatically by the IDF Component Manager from each example's `main/idf_component.yml`:
     * [espressif/esp_io_expander_tca95xx_16bit](https://components.espressif.com/components/espressif/esp_io_expander_tca95xx_16bit) - TCA9555 port expander
     * [sparkfun/sparkfun_ssd168x_library](https://components.espressif.com/components/sparkfun/sparkfun_ssd168x_library) - e-Paper display (Example03 onwards). Needs ESP-IDF v5.3 or later
-    * [sparkfun/sparkfun_iridium_9604](https://components.espressif.com/components/sparkfun/sparkfun_iridium_9604) - RockBLOCK 9604 communication (Example20). Needs ESP-IDF v5.3 or later
+    * [sparkfun/sparkfun_iridium_9604_library](https://components.espressif.com/components/sparkfun/sparkfun_iridium_9604_library) - RockBLOCK 9604 communication (Example20 and Example21). Needs ESP-IDF v5.3 or later
 
 ## Building
 
@@ -41,6 +41,7 @@ idf.py build flash monitor
 | [Example14_PowerSupervisor_WakeOnSound](./Example14_PowerSupervisor_WakeOnSound) | Puts the LSM6DSOX IMU into its lowest power state, then samples the MIC through the STM32G030 power supervisor at 10Hz, printing the level plus the 10-second average and peak. On a key press, sets the MIC threshold from them, enables wake-on-sound, sets a 60 second sleep and tells the supervisor to sleep: a noise wakes the Shield |
 | [Example15_PowerSupervisor_WakeOnMotion](./Example15_PowerSupervisor_WakeOnMotion) | Configures the LSM6DSOX IMU wake-up (motion) interrupt on INT1, enables supervisor wake-on-motion, sets a 60 second sleep and tells the supervisor to sleep: moving the Shield wakes it |
 | [Example20_9604_NMEA_RMC](./Example20_9604_NMEA_RMC) | With the Shield mounted on the RockBLOCK 9604: connects the RockBLOCK signals (RB_ISO), enables the supercapacitor charger, gives the library PWR_ON / RESET callbacks (via the TCA9555), waits 10 seconds, pulses PWR_ON to turn the 9604 on, and retries begin() until the 9604 responds. Then enables the 9604 GNSS NMEA RMC message and prints the time, date, latitude and longitude to the console and the e-Paper display (partial updates) |
+| [Example21_9604_Satellite_SBD](./Example21_9604_Satellite_SBD) | With the Shield mounted on the RockBLOCK 9604: creates a WPA2 / WPA3 WiFi Access Point (SSID from the 9604 serial number, random password shown on the e-Paper) with a captive portal web page. Send and receive Iridium SBD messages from the page, which also shows the GNSS time, date and position. One page has the 'write' privileges; the others are read only. Uses Iridium credits! |
 
 ## Shield Pin Map (used by the examples)
 

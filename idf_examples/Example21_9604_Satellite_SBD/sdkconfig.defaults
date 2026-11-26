@@ -1,0 +1,21 @@
+# SparkFun RockBLOCK 9604 Shield - ESP32-S3-WROOM-1U-N16R8
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# Console on the native USB port (USB-C connector)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# 1000Hz FreeRTOS tick: lets the SSD168x and Iridium 9604 libraries' short delays (1ms) be true sleeps. Recommended
+CONFIG_FREERTOS_HZ=1000
+# Allow plenty of stack for app_main (the 184x88 rotated display clears its RAM using a 2024 byte buffer on the stack)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# WiFi, the web server and the embedded web page do not fit in the default 1MB app partition
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# WebSocket support in esp_http_server
+CONFIG_HTTPD_WS_SUPPORT=y
+# ESP-IDF v6 does not call the WebSocket handler for the handshake: use the post-handshake callback for new connections
+CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT=y
+# Browsers send long request headers
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+# Sockets for the web server (up to 12 connections), its internal sockets and the DNS server
+CONFIG_LWIP_MAX_SOCKETS=16
+# WPA3-SAE for the Access Point (WPA2 / WPA3 mixed mode)
+CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT=y

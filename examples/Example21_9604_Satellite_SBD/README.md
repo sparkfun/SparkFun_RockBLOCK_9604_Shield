@@ -1,0 +1,101 @@
+# Example21_9604_Satellite_SBD
+
+## What it tests
+
+This example is a comprehensive test of the Shield's capabilities, including the **ESP32-S3 WiFi** and **9604 SBD satellite communication**. The Shield must be mounted on the RockBLOCK 9604.
+
+The ESP32-S3 creates a WiFi Access Point. Connect a phone, tablet or computer to it, and a **captive portal** web page opens. On the page you can type a message and send it as an Iridium Short Burst Data (SBD) message, check for messages, and read the most recent message received. The page also shows the time, date and position from the 9604's GNSS.
+
+**Sending and receiving SBD messages uses Iridium credits.** Every "Send" and every "Check for messages" is an SBD session.
+
+## What it does
+
+1. Starts the 9604 exactly as [Example20_9604_NMEA_RMC](../Example20_9604_NMEA_RMC) does: RB_~CHG_EN, the early UART, the TCA9555, the PWR_ON / RESET callbacks, the 10 second charging wait, `modulePowerOn()`, then `begin()` until the 9604 responds.
+2. Selects the satellite RAT (`setRAT(IRIDIUM_9604_RAT_SATELLITE)`), turns the GNSS on and enables the NMEA RMC message, with a callback. The RMC data goes to the web page; it is not printed.
+3. Reads the 9604's satellite serial number and IMEI (`getSatelliteSerialNumber`). It **keeps retrying** until they have been read: the Access Point is never started with a default SSID or password.
+4. Reads the WiFi password from the ESP32-S3 Non-Volatile Storage (NVS). If there is no password yet - or the Nav Switch **CENTER** button is held down - it generates a new random password and stores it (see [The WiFi password](#the-wifi-password)).
+5. Starts the WiFi Access Point: SSID **`RB9604_`** followed by the serial number, **WPA2 / WPA3**, up to four stations.
+6. Shows the SSID and password on the e-Paper display, then puts the display into deep sleep:
+
+```
+SSID:
+RB9604_0003A7
+Password:
+ABCD2EFGH3JKLM4N
+```
+
+(The SSID and password above are only an illustration.)
+
+7. Starts a DNS server (every name points to the Shield, 192.168.4.1) and a web server. Phones and computers check for internet access when they join a WiFi network; those checks are redirected to the portal page, so it opens automatically. If it does not, browse to **http://192.168.4.1/**.
+8. Talks to the web page over a WebSocket, and runs the SBD sessions in the background (`setSBDCallback`), so the page keeps updating during a session.
+
+## Using the web page
+
+* **Time / Date / Lat / Lon**: from the latest NMEA RMC message. "--:--:--", "----/--/--" and "Not Available" are shown until the GNSS has the time, date and a fix.
+* **Send message**: type (or paste) a message of up to 340 characters. Only printable ASCII characters, plus new lines, can be sent: other characters are removed, with a warning. **Paste Location** inserts the position at the cursor, as `DD.DDDDDDDN,DDD.DDDDDDDE`. **Send** starts an SBD session which sends the message and receives any waiting message. An empty message is a mailbox check.
+* **Status**: "SBD started", then the result of the session, e.g. `Success - MO status 0 (...), MOMSN 12, MT status 1`.
+* **Receive Message**: "Waiting messages" is the number of messages waiting at the gateway, after the most recent session ("Unknown" before the first). The box shows the most recent received message: as text if it contains only printable ASCII characters (plus CR, LF and TAB), otherwise as ASCII-encoded hex (two characters per byte, no separators). **Check for messages** starts an SBD session which sends nothing.
+* While an SBD session is in progress, **Send** and **Check for messages** are greyed out on every page. A session can take several minutes (the library times out after 5 minutes).
+
+### Who can click the buttons?
+
+The 'write' privileges belong to a **web page connection**, not to a person or a device:
+
+* The first page to connect has the 'write' privileges: the badge says **You can send**.
+* Every other page is **Read only** - including a second page or browser tab on the same phone. Read only pages see everything, but their buttons are always greyed out.
+* When the 'write' page closes, the other open pages stay read only. The **next page to be opened** gets the 'write' privileges. (Reloading the 'write' page normally gets them back.)
+* On a phone, the captive portal window and a browser tab are two pages.
+* Up to four stations can join the Access Point, and up to eight pages can be connected at once.
+
+## The WiFi password
+
+The password is unique to each Shield and random:
+
+* On first use, the example reads 32 random bytes from the ESP32-S3 **hardware random number generator** (`esp_fill_random`). Its output is only truly random while an entropy source is running, so the internal noise source is enabled (`bootloader_random_enable()`) - WiFi has not started yet.
+* The IMEI is **mixed in**: the password is made from SHA-256(random bytes + IMEI). The IMEI is not used as a seed - it is printed on the RockBLOCK label and sent to the Iridium gateway with every message, so a password derived only from it could be guessed. The random bytes provide the randomness.
+* The hash is turned into **16 characters** from the alphabet `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` (no look-alike characters such as 0 / O and 1 / I / L): 80 bits.
+* It is stored in NVS, so it stays the same after a reset or power cycle. It is shown only on the e-Paper display - **never** printed to the Serial Monitor.
+* **Factory reset**: hold the Nav Switch **CENTER** button down while the example starts (press RESET, and keep CENTER held until "Waiting 10 secs" appears on the display). A new password is generated and stored. Devices which remember the old password will need the new one.
+
+## Security
+
+This example follows the essential cybersecurity requirements of the EU **Cyber Resilience Act** (CRA, Regulation (EU) 2024/2847, Annex I Part I), as far as an example can. (The cybersecurity requirements of the Radio Equipment Directive - Delegated Regulation (EU) 2022/30 - have been repealed by Delegated Regulation (EU) 2026/339, in favour of the CRA. The CRA Annex I requirements apply from 11 December 2027.)
+
+| CRA Annex I, Part I | How this example addresses it |
+| :--- | :--- |
+| Secure by default configuration, including the possibility to reset to the original state | A unique, random 80-bit WiFi password (no default password). WPA2 / WPA3 (no open network). No fall back to a default SSID or password if the serial number can not be read. Factory reset: Nav Switch CENTER held at start-up |
+| Protection from unauthorised access | WPA2-PSK / WPA3-SAE, with Protected Management Frames available. Only one web page connection has the 'write' privileges; it is given a random 128-bit session token, which every command must carry (compared in constant time). The ESP32-S3 enforces this itself: commands from read only pages, or with a wrong token, are rejected |
+| Confidentiality of data | The WiFi link is encrypted (WPA2 / WPA3). The password is never printed to the console. Received messages are held only in RAM |
+| Integrity of data and commands | Every command is checked on the ESP32-S3: a strict JSON reader (one flat object, ASCII only), message length (340 bytes) and characters (printable ASCII, CR, LF), WebSocket message size (1024 bytes). Only one SBD session at a time |
+| Data minimisation | Only the data needed is handled: no logging of the messages, and the stations' MAC addresses are not logged |
+| Availability; resilience against denial of service | Up to four stations and eight page connections. Commands are queued (one at a time) and carried out by the main loop. The web server, DNS server and 9604 work independently of each other |
+| Limit attack surfaces, including external interfaces | Access Point only: no station mode, no routing, no connection to the internet. Only the DNS server (port 53) and the web server (port 80) run. The web page files are embedded in the firmware: nothing is loaded from the internet. A Content-Security-Policy only allows the page's own files and its WebSocket; `X-Content-Type-Options: nosniff`; no referrer |
+| Security updates | Not covered by this example. A product would need a secure update mechanism (e.g. signed OTA updates) |
+
+**Limits** - please read these:
+
+* The web page is served over **plain HTTP**, not HTTPS. Captive portals can not use HTTPS with a self-signed certificate (the browser warns, and the portal does not open). The traffic is protected by the WPA2 / WPA3 link encryption: anyone who knows the WiFi password can see it.
+* Anyone who can see the e-Paper display can read the password.
+* An example can not make a product CRA compliant by itself. Compliance depends on the manufacturer's cybersecurity risk assessment and the whole product - including vulnerability handling (Annex I, Part II) and security updates.
+
+## Notes
+
+* **Power**: an SBD transmission draws about 1.4 W in short peaks, which the RockBLOCK supercapacitors supply. With WiFi running too, a USB supply near the 470 mA limit could brown out during a send. The barrel jack is the safer supply for this example.
+* The SBD session needs a clear view of the sky for the antenna.
+* The page is updated once per second (each RMC message), and whenever an SBD session starts or ends.
+
+## How it works
+
+* The web page source (HTML, CSS and JavaScript) is in [web_pages/Example21_9604_Satellite_SBD](../../web_pages/Example21_9604_Satellite_SBD). `generate_web_assets_h.py` gzip-compresses it into `web_assets.h` - for both this example and the ESP-IDF example, so they always serve the same page. Run the script after editing the page.
+* `SbdPortal.h` holds the code which is the same for Arduino and ESP-IDF: SHA-256 and the password, the JSON reader and writer, the message checks, the MT message formatting, the page connections (the 'write' connection and its token), the shared state and the command queue. It is identical in both examples.
+* The WebSocket events are called from the AsyncTCP task, not `loop()`. `SbdPortal.h` protects the shared state with a mutex and only queues the commands. The 9604 is only ever used from `loop()`, which calls `bufferedPoll()`, starts the queued SBD sessions, and sends the state to every page when it changes.
+* `sendReceiveSBDText()` with `setSBDCallback()` is non-blocking: it writes the message (+SBDW), starts the session (+SBDIX) and returns. `bufferedPoll()` reads any received message into the global `mtBuffer` and calls `sbdCallback()`. For a mailbox check (no message), the library clears the MO buffer first, so an old message is never sent again.
+
+**Arduino IDE settings**:
+
+* Board: **ESP32S3 Dev Module** (espressif/arduino-esp32 v3.x). **USB CDC On Boot**: **Enabled**. Flash Size: **16MB**. PSRAM: **OPI PSRAM**.
+* **Partition Scheme: 16M Flash (3MB APP/9.9MB FATFS)** - the example is too large for the default partition.
+
+Open the Serial Monitor at 115200 baud.
+
+Requires the [SparkFun Iridium 9604 Library](https://github.com/sparkfun/SparkFun_Iridium_9604_Library) v1.0.0 or later, the [SparkFun SSD168x Library](https://github.com/sparkfun/SparkFun_SSD168x_Library), the [SparkFun I2C Expander Arduino Library](https://github.com/sparkfun/SparkFun_I2C_Expander_Arduino_Library) v1.0.3 or later, and the [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) and [AsyncTCP](https://github.com/ESP32Async/AsyncTCP) libraries by ESP32Async. (The core `WebServer` serves one request at a time and does not support WebSockets.)

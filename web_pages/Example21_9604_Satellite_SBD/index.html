@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RockBLOCK 9604</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <h1 id="title">RockBLOCK 9604</h1>
+  <span id="role" class="badge badge-grey">Connecting...</span>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <div class="card-body mono">
+      <div id="timeDate">Time: --:--:--&nbsp;&nbsp;Date: ----/--/--</div>
+      <div id="lat">Lat: Not Available</div>
+      <div id="lon">Lon: Not Available</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-header">Send message:</h2>
+    <div class="card-body">
+      <textarea id="moText" class="form-control mono" rows="6" maxlength="340" spellcheck="false"
+        placeholder="Type or paste your message (printable ASCII, up to 340 characters)"></textarea>
+      <div class="row-between small">
+        <span id="moWarning" class="text-warning"></span>
+        <span id="moCount" class="text-muted">0 / 340</span>
+      </div>
+      <label for="status" class="form-label">Status:</label>
+      <input id="status" class="form-control mono" type="text" readonly value="">
+      <div class="buttons">
+        <button id="pasteLocation" class="btn btn-secondary" type="button" disabled>Paste Location</button>
+        <button id="send" class="btn btn-primary" type="button" disabled>Send</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-header">Receive Message:</h2>
+    <div class="card-body">
+      <div>Waiting messages: <span id="waiting">Unknown</span></div>
+      <label for="mtText" class="form-label">Latest message: <span id="mtFormat" class="text-muted small"></span></label>
+      <textarea id="mtText" class="form-control mono" rows="8" readonly spellcheck="false"></textarea>
+      <div class="buttons">
+        <button id="check" class="btn btn-primary" type="button" disabled>Check for messages</button>
+      </div>
+    </div>
+  </section>
+
+  <p id="note" class="small text-muted"></p>
+</main>
+</body>
+</html>

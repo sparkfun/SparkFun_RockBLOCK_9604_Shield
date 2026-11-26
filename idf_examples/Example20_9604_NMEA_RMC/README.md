@@ -111,6 +111,6 @@ The `esp_io_expander` component sets the TCA9555 output register to 0xFFFF when 
 
 The e-Paper text utilities are in `EPaperText.h`, the same file as in Example03_e-Paper (10x20 font, four lines of 18 characters). Auto-update is turned off, so the four lines are sent to the display with a single partial `update()`.
 
-Uses the [sparkfun/sparkfun_iridium_9604](https://components.espressif.com/components/sparkfun/sparkfun_iridium_9604), [sparkfun/sparkfun_ssd168x_library](https://components.espressif.com/components/sparkfun/sparkfun_ssd168x_library) (ESP-IDF v5.3 or later) and [espressif/esp_io_expander_tca95xx_16bit](https://components.espressif.com/components/espressif/esp_io_expander_tca95xx_16bit) components. To use a local copy of the Iridium 9604 library instead of the registry version, add an `override_path` to its entry in `main/idf_component.yml`.
+Uses the [sparkfun/sparkfun_iridium_9604_library](https://components.espressif.com/components/sparkfun/sparkfun_iridium_9604_library), [sparkfun/sparkfun_ssd168x_library](https://components.espressif.com/components/sparkfun/sparkfun_ssd168x_library) (ESP-IDF v5.3 or later) and [espressif/esp_io_expander_tca95xx_16bit](https://components.espressif.com/components/espressif/esp_io_expander_tca95xx_16bit) components. To use a local copy of the Iridium 9604 library instead of the registry version, add an `override_path` to its entry in `main/idf_component.yml`.
 
 Build with `idf.py set-target esp32s3`, then `idf.py build flash monitor`.

@@ -66,7 +66,7 @@
   The e-Paper display uses the four-line text buffer from Example03 and Example04 (EPaperText.h),
   with the 10x20 font: four lines of up to 18 characters. The display is placed into deep sleep after each update.
 
-  Uses the sparkfun/sparkfun_iridium_9604, sparkfun/sparkfun_ssd168x_library and
+  Uses the sparkfun/sparkfun_iridium_9604_library, sparkfun/sparkfun_ssd168x_library and
   espressif/esp_io_expander_tca95xx_16bit components (see main/idf_component.yml).
 
   License: Please see LICENSE.md in the root of this repo for details.
