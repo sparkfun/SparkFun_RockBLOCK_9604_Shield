@@ -1,7 +1,10 @@
 // SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD - web page script
 // Talks to the ESP32-S3 over a WebSocket (/ws). Messages are JSON:
 //   From the ESP32-S3: hello (this page's role, and the session token if it has the 'write' privileges),
-//                      state (the shared state: RMC, status, waiting count, latest MT message), reject, full
+//                      state (the shared state: RMC, status, waiting count, latest MT message, and whether any
+//                      page has the 'write' privileges), reject, full
+// When the 'write' page closes, the state says "writer":false. Each read only page then reconnects after a short
+// random delay: the first new connection gets the 'write' privileges, and the others stay read only
 //   To the ESP32-S3:   send (with the message), check. Both carry the session token
 // The ESP32-S3 checks everything again: the disabled buttons are only for convenience.
 'use strict';
@@ -18,6 +21,8 @@
   var localBusy = false;  // A command has been sent: waiting for the ESP32-S3 to reply
   var rmc = { lat: '', ns: '', lon: '', ew: '' };
   var retryDelay = 2000;
+  var reconnectTimer = null; // A read only page reconnects when the 'write' privileges are free
+  var reconnecting = false;  // This page closed its own connection, to reconnect straight away
 
   function setBadge(text, cls) {
     var b = $('role');
@@ -40,7 +45,7 @@
     } else {
       setBadge('Read only', 'badge-grey');
       $('note').textContent = 'Another page has the ‘write’ privileges. This page is read only. ' +
-        'The next page to be opened after that page closes will get the ‘write’ privileges.';
+        'When that page closes, one of the open pages will get the ‘write’ privileges automatically.';
     }
   }
 
@@ -78,6 +83,21 @@
     if (mt.value !== (s.mt || '')) { mt.value = s.mt || ''; }
     $('mtFormat').textContent = s.mt ? (s.mtHex ? '(ASCII-encoded hex)' : '(text)') : '';
     updateControls();
+
+    // Nobody has the 'write' privileges: reconnect after a random delay (0.2 to 2 seconds), so the read only pages
+    // do not all reconnect at once. If another page gets them first ("writer":true), stay as we are
+    if (s.writer === false && connected && !canWrite) {
+      if (!reconnectTimer) {
+        reconnectTimer = setTimeout(function () {
+          reconnectTimer = null;
+          reconnecting = true;
+          if (ws) { ws.close(); }
+        }, 200 + Math.floor(Math.random() * 1800));
+      }
+    } else if (reconnectTimer) {
+      clearTimeout(reconnectTimer);
+      reconnectTimer = null;
+    }
   }
 
   function sendCommand(cmd) {
@@ -116,8 +136,14 @@
       canWrite = false; // A new connection gets a new role
       token = '';
       localBusy = false;
+      if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
       updateControls();
-      setTimeout(connect, retryDelay);
+      if (reconnecting) {
+        reconnecting = false;
+        connect(); // To get the free 'write' privileges
+      } else {
+        setTimeout(connect, retryDelay);
+      }
     };
   }
 

@@ -19,14 +19,14 @@ The ESP32-S3 creates a WiFi Access Point. Connect a phone, tablet or computer to
 
 ```
 SSID:
-RB9604_0003A7
+RB9604_012345
 Password:
 ABCD2EFGH3JKLM4N
 ```
 
 (The SSID and password above are only an illustration.)
 
-7. Starts a DNS server (every name points to the Shield, 192.168.4.1) and a web server. Phones and computers check for internet access when they join a WiFi network; those checks are redirected to the portal page, so it opens automatically. If it does not, browse to **http://192.168.4.1/**.
+7. Starts a DNS server (every name points to the Shield, 192.168.4.1) and a web server. Phones and computers check for internet access when they join a WiFi network; those checks are redirected to the portal page, so it opens automatically. If it does not, browse to **http://192.168.4.1/**. A computer which also has a wired (Ethernet) connection usually does not open the page automatically: it looks up the check address through the wired connection, reaches the real internet check server and ends up on that server's page (e.g. msn.com on Windows). On those computers, browse to **http://192.168.4.1/** (or bookmark it).
 8. Talks to the web page over a WebSocket, and runs the SBD sessions in the background (`setSBDCallback`), so the page keeps updating during a session.
 
 ## Using the web page
@@ -43,7 +43,7 @@ The 'write' privileges belong to a **web page connection**, not to a person or a
 
 * The first page to connect has the 'write' privileges: the badge says **You can send**.
 * Every other page is **Read only** - including a second page or browser tab on the same phone. Read only pages see everything, but their buttons are always greyed out.
-* When the 'write' page closes, the other open pages stay read only. The **next page to be opened** gets the 'write' privileges. (Reloading the 'write' page normally gets them back.)
+* When the 'write' page closes, the ESP32-S3 tells the other open pages. Each read only page reconnects after a short random delay (0.2 to 2 seconds): the **first new connection** gets the 'write' privileges, and the other pages stay read only. A page opened at that moment can get them too. This matters for captive portals: phones and computers often open a hidden or automatic page first, which takes the 'write' privileges and then closes.
 * On a phone, the captive portal window and a browser tab are two pages.
 * Up to four stations can join the Access Point, and up to eight pages can be connected at once.
 
@@ -91,10 +91,11 @@ This example follows the essential cybersecurity requirements of the EU **Cyber 
 * The web server is `esp_http_server`, with WebSocket support (`CONFIG_HTTPD_WS_SUPPORT`). ESP-IDF v6 does not call the WebSocket URI handler for the handshake, so each new connection is handled by the post-handshake callback (`CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT`): it sends the page its role and the current state. Each embedded file has a URI handler; every other URL (and any other host name) is redirected to `http://192.168.4.1/`. The connection's socket number is its ID.
 * The DNS server is a small task with a UDP socket on port 53: it answers every A query with 192.168.4.1. The DHCP server offers the Access Point as the DNS server.
 * The WebSocket handler is called from the HTTP server task, not the main loop. `SbdPortal.h` protects the shared state with a mutex and only queues the commands. The 9604 is only ever used from the main loop, which calls `bufferedPoll()`, starts the queued SBD sessions, and sends the state to every page when it changes (with `httpd_queue_work` and `httpd_ws_send_frame_async`).
+* When a phone or computer leaves the Access Point (it goes out of range, or its WiFi is turned off), its web page connections are closed straight away. Otherwise they would stay open - and keep the 'write' privileges - until TCP gives up, minutes later. The example notes the IP address the DHCP server gives each station (in RAM only), and closes that address's connections when the station leaves. As a backup, a connection which fails to accept a message is closed. Each state update is queued on the HTTP server task as one work item for all of the pages (the server's work queue holds only six items), at most two updates are queued at a time, and `send_wait_timeout` is 2 seconds - so a connection which stops responding can not stall the web server.
 * `sendReceiveSBDText()` with `setSBDCallback()` is non-blocking: it writes the message (+SBDW), starts the session (+SBDIX) and returns. `bufferedPoll()` reads any received message into the global `mtBuffer` and calls `sbdCallback()`. For a mailbox check (no message), the library clears the MO buffer first, so an old message is never sent again.
 
 `sdkconfig.defaults` selects a single large app partition (`CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE` - the example is too large for the default 1MB partition), WebSocket support (with the post-handshake callback), 1024 byte request headers, 16 lwIP sockets and WPA3-SAE for the Access Point. If you built the example before these options were added, delete `sdkconfig` so they are applied.
 
-Uses the [sparkfun/sparkfun_iridium_9604_library](https://components.espressif.com/components/sparkfun/sparkfun_iridium_9604_library), [sparkfun/sparkfun_ssd168x_library](https://components.espressif.com/components/sparkfun/sparkfun_ssd168x_library) (ESP-IDF v5.3 or later) and [espressif/esp_io_expander_tca95xx_16bit](https://components.espressif.com/components/espressif/esp_io_expander_tca95xx_16bit) components. The web server, DNS server, WiFi and NVS are part of ESP-IDF.
+Uses the [sparkfun/sparkfun_iridium_9604_library](https://components.espressif.com/components/sparkfun/sparkfun_iridium_9604_library), [sparkfun/sparkfun_ssd168x_library](https://components.espressif.com/components/sparkfun/sparkfun_ssd168x_library) (ESP-IDF v5.3 or later) and [espressif/esp_io_expander_tca95xx_16bit](https://components.espressif.com/components/espressif/esp_io_expander_tca95xx_16bit) components. The web server, DNS server, WiFi and NVS are part of ESP-IDF. To use a local copy of the Iridium 9604 library instead of the registry version, add an `override_path` to its entry in `main/idf_component.yml`.
 
 Build with `idf.py set-target esp32s3`, then `idf.py build flash monitor`.

@@ -527,6 +527,7 @@ public:
                 _writer = id;
                 newToken();
                 write = true;
+                _changed = true; // Tell the read only pages that the 'write' privileges have been taken
             }
         }
         helloJson = "{\"t\":\"hello\",\"ssid\":";
@@ -539,25 +540,31 @@ public:
         return ok;
     }
 
-    // A web page connection has closed. If it was the 'write' connection, nobody has the 'write' privileges until
-    // the next connection opens: the other open connections stay read only
-    void onClose(uint32_t id)
+    // A connection has closed. Returns true if it was a web page connection (the ESP-IDF example calls this for
+    // every HTTP connection). If it was the 'write' connection, nobody has the 'write' privileges until the next
+    // connection opens. The state ("writer":false) tells the read only pages: each one then reconnects after a short
+    // random delay, and the first new connection gets the 'write' privileges
+    bool onClose(uint32_t id)
     {
+        bool found = false;
         lock();
         for (int i = 0; i < _numConnections; i++)
         {
             if (_connections[i] == id)
             {
                 _connections[i] = _connections[--_numConnections];
+                found = true;
                 break;
             }
         }
-        if (_writer == id)
+        if (found && (_writer == id))
         {
             _writer = 0;
             memset(_token, 0, sizeof(_token));
+            _changed = true; // Send the state to the other pages
         }
         unlock();
+        return found;
     }
 
     // Copy the IDs of the open connections into ids (MAX_CONNECTIONS entries). Returns how many there are.
@@ -641,6 +648,7 @@ public:
         jsonString(j, _lon);
         j += ",\"ew\":";
         jsonString(j, _ew);
+        j += (_writer != 0) ? ",\"writer\":true" : ",\"writer\":false"; // Does a page have the 'write' privileges?
         j += _busy ? ",\"busy\":true" : ",\"busy\":false";
         j += ",\"status\":";
         jsonString(j, _status);

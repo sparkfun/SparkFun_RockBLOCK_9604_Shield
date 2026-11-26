@@ -24,7 +24,7 @@ The WebSocket messages (JSON):
 | Direction | Message | Contents |
 | :--- | :--- | :--- |
 | ESP32-S3 to page | `hello` | The SSID; whether this page has the 'write' privileges; the session token (the 'write' page only) |
-| ESP32-S3 to page | `state` | Time, date, latitude / N S, longitude / E W, SBD session in progress, status text, waiting message count (-1 = unknown), latest MT message, and whether it is ASCII-encoded hex |
+| ESP32-S3 to page | `state` | Time, date, latitude / N S, longitude / E W, whether any page has the 'write' privileges (`writer`: a read only page reconnects after a random delay when it is false), SBD session in progress, status text, waiting message count (-1 = unknown), latest MT message, and whether it is ASCII-encoded hex |
 | ESP32-S3 to page | `reject` | Why a command was rejected |
 | ESP32-S3 to page | `full` | Too many pages are connected |
 | Page to ESP32-S3 | `send` | The session token and the message (an empty message is a mailbox check) |

@@ -26,7 +26,8 @@
     * Runs a DNS server (every name points to the Shield) and a web server, so the web page opens as a captive portal
     * Talks to the web page over a WebSocket: the RMC data, the SBD status and the received messages go to every
       page. The first page to connect has the 'write' privileges (and a session token); all other pages are read
-      only. The ESP32-S3 checks every command: the page's token, the message length and characters
+      only. When the 'write' page closes, the read only pages reconnect and the first one gets the 'write'
+      privileges. The ESP32-S3 checks every command: the page's token, the message length and characters
     * Runs the SBD sessions in the background (setSBDCallback), so the web page keeps updating during a session
 
   The web page (HTML, CSS and JavaScript) is in web_pages/Example21_9604_Satellite_SBD. web_assets.h is generated
@@ -130,6 +131,18 @@ AsyncWebServer server(80);
 AsyncWebSocket ws("/ws");
 
 SbdPortal::Portal portal; // The shared state, the connections and the command queue (see SbdPortal.h)
+
+// The IP address the DHCP server gave each station, so its web page connections can be closed when it leaves: they
+// would otherwise stay open (and keep the 'write' privileges) until TCP gives up, minutes later.
+// Kept in RAM only. (The station MAC and IP addresses are not printed: they are personal data)
+struct StationIp
+{
+  uint8_t mac[6];
+  uint32_t ip;
+};
+StationIp stationIps[AP_MAX_STATIONS * 2];
+uint32_t departedIps[AP_MAX_STATIONS * 2]; // Stations which have left: loop() closes their connections
+portMUX_TYPE stationMux = portMUX_INITIALIZER_UNLOCKED;
 
 // The most recent RMC fields, copied by rmcCallback()
 struct
@@ -305,6 +318,74 @@ void serveAsset(AsyncWebServerRequest *request, const WebAssets::Asset *asset)
   request->send(response);
 }
 
+// WiFi events (called from the WiFi event task)
+void onWiFiEvent(arduino_event_id_t event, arduino_event_info_t info)
+{
+  const int numSlots = sizeof(stationIps) / sizeof(stationIps[0]);
+  if (event == ARDUINO_EVENT_WIFI_AP_STAIPASSIGNED)
+  {
+    portENTER_CRITICAL(&stationMux);
+    int slot = 0;
+    for (int i = 0; i < numSlots; i++)
+    {
+      if (memcmp(stationIps[i].mac, info.wifi_ap_staipassigned.mac, 6) == 0)
+      {
+        slot = i; // This station again
+        break;
+      }
+      if (stationIps[i].ip == 0)
+        slot = i; // A free slot
+    }
+    memcpy(stationIps[slot].mac, info.wifi_ap_staipassigned.mac, 6);
+    stationIps[slot].ip = info.wifi_ap_staipassigned.ip.addr;
+    portEXIT_CRITICAL(&stationMux);
+  }
+  else if (event == ARDUINO_EVENT_WIFI_AP_STACONNECTED)
+    Serial.println("A station has connected to the Access Point");
+  else if (event == ARDUINO_EVENT_WIFI_AP_STADISCONNECTED)
+  {
+    Serial.println("A station has disconnected from the Access Point");
+    portENTER_CRITICAL(&stationMux);
+    for (int i = 0; i < numSlots; i++)
+    {
+      if ((stationIps[i].ip != 0) && (memcmp(stationIps[i].mac, info.wifi_ap_stadisconnected.mac, 6) == 0))
+      {
+        for (int j = 0; j < numSlots; j++)
+        {
+          if (departedIps[j] == 0)
+          {
+            departedIps[j] = stationIps[i].ip; // loop() closes its connections
+            break;
+          }
+        }
+        memset(&stationIps[i], 0, sizeof(stationIps[i]));
+      }
+    }
+    portEXIT_CRITICAL(&stationMux);
+  }
+}
+
+// Close the web page connections of the stations which have left the Access Point. This frees the 'write'
+// privileges if one of them had them
+void closeDepartedConnections()
+{
+  const int numSlots = sizeof(departedIps) / sizeof(departedIps[0]);
+  for (int j = 0; j < numSlots; j++)
+  {
+    portENTER_CRITICAL(&stationMux);
+    uint32_t ip = departedIps[j];
+    departedIps[j] = 0;
+    portEXIT_CRITICAL(&stationMux);
+    if (ip == 0)
+      continue;
+    for (auto &client : ws.getClients())
+    {
+      if ((client.status() == WS_CONNECTED) && ((uint32_t)client.remoteIP() == ip))
+        client.close();
+    }
+  }
+}
+
 // WebSocket events. These are called from the AsyncTCP task, not loop(): SbdPortal.h protects the shared state
 // with a mutex, and only queues the commands. The 9604 is only ever used from loop()
 void onWsEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, AwsEventType type, void *arg, uint8_t *data,
@@ -315,16 +396,21 @@ void onWsEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, AwsEventTyp
     std::string hello;
     if (!portal.onOpen(client->id(), hello))
     {
+      Serial.println("Web page rejected: too many connections");
       client->text("{\"t\":\"full\"}");
       client->close();
       return;
     }
+    bool canWrite = (hello.find("\"write\":true") != std::string::npos);
+    Serial.printf("Web page connected (client %u): %s\r\n", (unsigned)client->id(),
+                  canWrite ? "'write' privileges" : "read only");
     client->text(hello.c_str());
     client->text(portal.stateJson().c_str());
   }
   else if (type == WS_EVT_DISCONNECT)
   {
-    portal.onClose(client->id());
+    if (portal.onClose(client->id()))
+      Serial.printf("Web page disconnected (client %u)\r\n", (unsigned)client->id());
   }
   else if (type == WS_EVT_DATA)
   {
@@ -505,6 +591,7 @@ void setup()
   }
 
   WiFi.persistent(false); // Do not store the WiFi configuration in flash
+  WiFi.onEvent(onWiFiEvent); // Station connected / IP address assigned / disconnected
   WiFi.mode(WIFI_AP);     // Access Point only: no station mode
   // Address, gateway, subnet, first DHCP address, and the DNS server which DHCP offers: the Shield itself, so every
   // name leads to the portal
@@ -583,7 +670,8 @@ void loop()
   if (portal.takeChanged())
     ws.textAll(portal.stateJson().c_str());
 
-  ws.cleanupClients(); // Close the oldest connections if there are too many, and free the closed ones
+  closeDepartedConnections(); // Close the connections of stations which have left the Access Point
+  ws.cleanupClients();        // Close the oldest connections if there are too many, and free the closed ones
 
   delay(10);
 }

@@ -19,14 +19,14 @@ The ESP32-S3 creates a WiFi Access Point. Connect a phone, tablet or computer to
 
 ```
 SSID:
-RB9604_0003A7
+RB9604_012345
 Password:
 ABCD2EFGH3JKLM4N
 ```
 
 (The SSID and password above are only an illustration.)
 
-7. Starts a DNS server (every name points to the Shield, 192.168.4.1) and a web server. Phones and computers check for internet access when they join a WiFi network; those checks are redirected to the portal page, so it opens automatically. If it does not, browse to **http://192.168.4.1/**.
+7. Starts a DNS server (every name points to the Shield, 192.168.4.1) and a web server. Phones and computers check for internet access when they join a WiFi network; those checks are redirected to the portal page, so it opens automatically. If it does not, browse to **http://192.168.4.1/**. A computer which also has a wired (Ethernet) connection usually does not open the page automatically: it looks up the check address through the wired connection, reaches the real internet check server and ends up on that server's page (e.g. msn.com on Windows). On those computers, browse to **http://192.168.4.1/** (or bookmark it).
 8. Talks to the web page over a WebSocket, and runs the SBD sessions in the background (`setSBDCallback`), so the page keeps updating during a session.
 
 ## Using the web page
@@ -43,7 +43,7 @@ The 'write' privileges belong to a **web page connection**, not to a person or a
 
 * The first page to connect has the 'write' privileges: the badge says **You can send**.
 * Every other page is **Read only** - including a second page or browser tab on the same phone. Read only pages see everything, but their buttons are always greyed out.
-* When the 'write' page closes, the other open pages stay read only. The **next page to be opened** gets the 'write' privileges. (Reloading the 'write' page normally gets them back.)
+* When the 'write' page closes, the ESP32-S3 tells the other open pages. Each read only page reconnects after a short random delay (0.2 to 2 seconds): the **first new connection** gets the 'write' privileges, and the other pages stay read only. A page opened at that moment can get them too. This matters for captive portals: phones and computers often open a hidden or automatic page first, which takes the 'write' privileges and then closes.
 * On a phone, the captive portal window and a browser tab are two pages.
 * Up to four stations can join the Access Point, and up to eight pages can be connected at once.
 
@@ -89,6 +89,7 @@ This example follows the essential cybersecurity requirements of the EU **Cyber 
 * The web page source (HTML, CSS and JavaScript) is in [web_pages/Example21_9604_Satellite_SBD](../../web_pages/Example21_9604_Satellite_SBD). `generate_web_assets_h.py` gzip-compresses it into `web_assets.h` - for both this example and the ESP-IDF example, so they always serve the same page. Run the script after editing the page.
 * `SbdPortal.h` holds the code which is the same for Arduino and ESP-IDF: SHA-256 and the password, the JSON reader and writer, the message checks, the MT message formatting, the page connections (the 'write' connection and its token), the shared state and the command queue. It is identical in both examples.
 * The WebSocket events are called from the AsyncTCP task, not `loop()`. `SbdPortal.h` protects the shared state with a mutex and only queues the commands. The 9604 is only ever used from `loop()`, which calls `bufferedPoll()`, starts the queued SBD sessions, and sends the state to every page when it changes.
+* When a phone or computer leaves the Access Point (it goes out of range, or its WiFi is turned off), its web page connections are closed straight away. Otherwise they would stay open - and keep the 'write' privileges - until TCP gives up, minutes later. The example notes the IP address the DHCP server gives each station (in RAM only), and closes that address's connections when the station leaves.
 * `sendReceiveSBDText()` with `setSBDCallback()` is non-blocking: it writes the message (+SBDW), starts the session (+SBDIX) and returns. `bufferedPoll()` reads any received message into the global `mtBuffer` and calls `sbdCallback()`. For a mailbox check (no message), the library clears the MO buffer first, so an old message is never sent again.
 
 **Arduino IDE settings**:
@@ -98,4 +99,4 @@ This example follows the essential cybersecurity requirements of the EU **Cyber 
 
 Open the Serial Monitor at 115200 baud.
 
-Requires the [SparkFun Iridium 9604 Library](https://github.com/sparkfun/SparkFun_Iridium_9604_Library) v1.0.0 or later, the [SparkFun SSD168x Library](https://github.com/sparkfun/SparkFun_SSD168x_Library), the [SparkFun I2C Expander Arduino Library](https://github.com/sparkfun/SparkFun_I2C_Expander_Arduino_Library) v1.0.3 or later, and the [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) and [AsyncTCP](https://github.com/ESP32Async/AsyncTCP) libraries by ESP32Async. (The core `WebServer` serves one request at a time and does not support WebSockets.)
+Requires the [SparkFun Iridium 9604 Library](https://github.com/sparkfun/SparkFun_Iridium_9604_Library) v1.0.0 or later, the [SparkFun SSD168x Library](https://github.com/sparkfun/SparkFun_SSD168x_Library), the [SparkFun I2C Expander Arduino Library](https://github.com/sparkfun/SparkFun_I2C_Expander_Arduino_Library) v1.0.3 or later, and the [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) and [AsyncTCP](https://github.com/ESP32Async/AsyncTCP) libraries by ESP32Async (in the Library Manager: **ESP Async WebServer** and **Async TCP** by ESP32Async - not the older me-no-dev versions). Tested with ESP Async WebServer 3.12.1 and Async TCP 3.6.1. (The core `WebServer` serves one request at a time and does not support WebSockets.)

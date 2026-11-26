@@ -27,7 +27,8 @@
       as a captive portal
     * Talks to the web page over a WebSocket: the RMC data, the SBD status and the received messages go to every
       page. The first page to connect has the 'write' privileges (and a session token); all other pages are read
-      only. The ESP32-S3 checks every command: the page's token, the message length and characters
+      only. When the 'write' page closes, the read only pages reconnect and the first one gets the 'write'
+      privileges. The ESP32-S3 checks every command: the page's token, the message length and characters
     * Runs the SBD sessions in the background (setSBDCallback), so the web page keeps updating during a session
 
   The web page (HTML, CSS and JavaScript) is in web_pages/Example21_9604_Satellite_SBD. web_assets.h is generated
@@ -45,6 +46,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <string>
+#include <atomic>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/gpio.h"
@@ -511,50 +513,90 @@ static esp_err_t ws_handler(httpd_req_t *req)
 // Called when any HTTP or WebSocket connection closes
 static void on_close(httpd_handle_t hd, int sockfd)
 {
-    if (httpd_ws_get_fd_info(hd, sockfd) == HTTPD_WS_CLIENT_WEBSOCKET)
+    (void)hd;
+    if (portal.onClose((uint32_t)sockfd)) // true if it was a web page (WebSocket) connection
         ESP_LOGI(TAG, "Web page disconnected (socket %d)", sockfd);
-    portal.onClose((uint32_t)sockfd);
     close(sockfd);
 }
 
-// Send a text message to one WebSocket - queued on the HTTP server task (httpd_queue_work)
+// Send a text message to every open WebSocket connection - as one work item, queued on the HTTP server task
+// (httpd_queue_work). The server's work queue is small (CONFIG_LWIP_UDP_RECVMBOX_SIZE, 6 by default), so one item
+// per update - not one per connection
 struct WsAsyncMessage
 {
-    int fd;
     size_t len;
     char data[1]; // len bytes follow
 };
 
-static void ws_async_send(void *arg)
+// The number of updates queued and not yet sent. If a connection stops responding (e.g. a phone goes out of range),
+// each send to it can block the server task for send_wait_timeout. The state is sent every second: without this
+// limit the work queue fills up and the server stops responding. (It also leaves room in the queue for the server's
+// own work, e.g. closing connections)
+static std::atomic<int> pendingSends(0);
+#define MAX_PENDING_SENDS 2
+
+static void ws_async_send_all(void *arg)
 {
     WsAsyncMessage *msg = (WsAsyncMessage *)arg;
-    if (httpd_ws_get_fd_info(httpServer, msg->fd) == HTTPD_WS_CLIENT_WEBSOCKET)
+    uint32_t ids[SbdPortal::MAX_CONNECTIONS];
+    int n = portal.connectionIds(ids);
+    for (int i = 0; i < n; i++)
     {
+        int fd = (int)ids[i];
+        if (httpd_ws_get_fd_info(httpServer, fd) != HTTPD_WS_CLIENT_WEBSOCKET)
+            continue;
         httpd_ws_frame_t frame = {};
         frame.final = true;
         frame.type = HTTPD_WS_TYPE_TEXT;
         frame.payload = (uint8_t *)msg->data;
         frame.len = msg->len;
-        httpd_ws_send_frame_async(httpServer, msg->fd, &frame);
+        if (httpd_ws_send_frame_async(httpServer, fd, &frame) != ESP_OK)
+            httpd_sess_trigger_close(httpServer, fd); // The connection is not responding: close it
     }
     free(msg);
+    pendingSends--;
 }
 
-// Send a text message to every open WebSocket connection
 static void ws_send_all(const std::string &text)
 {
-    uint32_t ids[SbdPortal::MAX_CONNECTIONS];
-    int n = portal.connectionIds(ids);
-    for (int i = 0; i < n; i++)
+    if (pendingSends >= MAX_PENDING_SENDS)
+        return; // The server task is behind: skip this update (the state is sent again when it next changes)
+    WsAsyncMessage *msg = (WsAsyncMessage *)malloc(sizeof(WsAsyncMessage) + text.size());
+    if (msg == nullptr)
+        return;
+    msg->len = text.size();
+    memcpy(msg->data, text.data(), text.size());
+    pendingSends++;
+    if (httpd_queue_work(httpServer, ws_async_send_all, msg) != ESP_OK)
     {
-        WsAsyncMessage *msg = (WsAsyncMessage *)malloc(sizeof(WsAsyncMessage) + text.size());
-        if (msg == nullptr)
+        free(msg);
+        pendingSends--;
+    }
+}
+
+// Close all of the web server connections from one IP address. Called when a station leaves the Access Point: its
+// connections would otherwise stay open (and keep the 'write' privileges) until TCP gives up, minutes later
+static void close_connections_from(uint32_t ip)
+{
+    if ((httpServer == NULL) || (ip == 0))
+        return;
+    int fds[16];
+    size_t n = sizeof(fds) / sizeof(fds[0]);
+    if (httpd_get_client_list(httpServer, &n, fds) != ESP_OK)
+        return;
+    for (size_t i = 0; i < n; i++)
+    {
+        struct sockaddr_storage addr = {};
+        socklen_t len = sizeof(addr);
+        if (getpeername(fds[i], (struct sockaddr *)&addr, &len) != 0)
             continue;
-        msg->fd = (int)ids[i];
-        msg->len = text.size();
-        memcpy(msg->data, text.data(), text.size());
-        if (httpd_queue_work(httpServer, ws_async_send, msg) != ESP_OK)
-            free(msg);
+        uint32_t peer = 0;
+        if (addr.ss_family == AF_INET)
+            peer = ((struct sockaddr_in *)&addr)->sin_addr.s_addr;
+        else if (addr.ss_family == AF_INET6) // The server socket is dual stack: IPv4-mapped IPv6 (::ffff:a.b.c.d)
+            memcpy(&peer, &((struct sockaddr_in6 *)&addr)->sin6_addr.s6_addr[12], sizeof(peer));
+        if (peer == ip)
+            httpd_sess_trigger_close(httpServer, fds[i]);
     }
 }
 
@@ -566,6 +608,7 @@ static void start_web_server(void)
     config.lru_purge_enable = true;
     config.stack_size = 8192;
     config.close_fn = on_close;
+    config.send_wait_timeout = 2; // Seconds. A connection which is not responding blocks the server for at most this
     ESP_ERROR_CHECK(httpd_start(&httpServer, &config));
 
     for (size_t i = 0; i < WebAssets::NUM_ASSETS; i++)
@@ -587,21 +630,61 @@ static void start_web_server(void)
     httpd_register_uri_handler(httpServer, &ws);
 
     httpd_register_err_handler(httpServer, HTTPD_404_NOT_FOUND, not_found_handler);
+
+    // The captive portal checks (e.g. Windows /connecttest.txt, every 30 seconds) are redirected by
+    // not_found_handler, but esp_http_server logs a 'not found' warning for each one first. Connections reset by the
+    // phone or computer are logged as warnings too. Only log errors from these two
+    esp_log_level_set("httpd_uri", ESP_LOG_ERROR);
+    esp_log_level_set("httpd_txrx", ESP_LOG_ERROR);
 }
 
 // ------------------------------------------------------------------------------------------------
 // WiFi Access Point
 
+// The IP address the DHCP server gave each station, so its web page connections can be closed when it leaves.
+// Kept in RAM only. (The station MAC and IP addresses are not logged: they are personal data)
+static struct
+{
+    uint8_t mac[6];
+    uint32_t ip;
+} stationIps[AP_MAX_STATIONS * 2];
+
 static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, void *data)
 {
     (void)arg;
-    (void)base;
-    (void)data;
-    // (The station MAC addresses are not logged: they are personal data)
-    if (id == WIFI_EVENT_AP_STACONNECTED)
+    if ((base == IP_EVENT) && (id == IP_EVENT_ASSIGNED_IP_TO_CLIENT))
+    {
+        const ip_event_assigned_ip_to_client_t *e = (const ip_event_assigned_ip_to_client_t *)data;
+        int slot = 0;
+        for (int i = 0; i < (int)(sizeof(stationIps) / sizeof(stationIps[0])); i++)
+        {
+            if (memcmp(stationIps[i].mac, e->mac, 6) == 0)
+            {
+                slot = i; // This station again
+                break;
+            }
+            if (stationIps[i].ip == 0)
+                slot = i; // A free slot
+        }
+        memcpy(stationIps[slot].mac, e->mac, 6);
+        stationIps[slot].ip = e->ip.addr;
+    }
+    else if ((base == WIFI_EVENT) && (id == WIFI_EVENT_AP_STACONNECTED))
         ESP_LOGI(TAG, "A station has connected to the Access Point");
-    else if (id == WIFI_EVENT_AP_STADISCONNECTED)
+    else if ((base == WIFI_EVENT) && (id == WIFI_EVENT_AP_STADISCONNECTED))
+    {
         ESP_LOGI(TAG, "A station has disconnected from the Access Point");
+        // Close its web page connections now: this frees the 'write' privileges if it had them
+        const wifi_event_ap_stadisconnected_t *e = (const wifi_event_ap_stadisconnected_t *)data;
+        for (int i = 0; i < (int)(sizeof(stationIps) / sizeof(stationIps[0])); i++)
+        {
+            if ((stationIps[i].ip != 0) && (memcmp(stationIps[i].mac, e->mac, 6) == 0))
+            {
+                close_connections_from(stationIps[i].ip);
+                memset(&stationIps[i], 0, sizeof(stationIps[i]));
+            }
+        }
+    }
 }
 
 static void start_access_point(const char *ssid, const char *password)
@@ -624,6 +707,7 @@ static void start_access_point(const char *ssid, const char *password)
     ESP_ERROR_CHECK(esp_wifi_init(&init));
     ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM)); // Do not store the WiFi configuration in flash
     ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &wifi_event_handler, NULL));
+    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_ASSIGNED_IP_TO_CLIENT, &wifi_event_handler, NULL));
 
     wifi_config_t config = {};
     strlcpy((char *)config.ap.ssid, ssid, sizeof(config.ap.ssid));
