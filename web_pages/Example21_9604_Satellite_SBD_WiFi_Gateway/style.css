@@ -48,6 +48,8 @@ body {
   border-radius: .375rem;
 }
 textarea.form-control { resize: vertical; word-break: break-all; }
+/* STATUS: wraps between words, and grows to fit the whole status (set by app.js) */
+textarea.status-box { resize: none; overflow: hidden; word-break: normal; overflow-wrap: anywhere; }
 .form-control:focus { outline: 0; border-color: #86b7fe; box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .25); }
 .form-control[readonly] { background: #e9ecef; }
 .buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }

@@ -2,4 +2,4 @@
 cmake_minimum_required(VERSION 3.16)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-project(Example21_9604_Satellite_SBD)
+project(Example21_9604_Satellite_SBD_WiFi_Gateway)

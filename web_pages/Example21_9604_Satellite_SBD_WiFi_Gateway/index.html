@@ -16,6 +16,7 @@
 <main class="container">
 
   <section class="card">
+    <h2 class="card-header">NMEA RMC:</h2>
     <div class="card-body mono">
       <div id="timeDate">Time: --:--:--&nbsp;&nbsp;Date: ----/--/--</div>
       <div id="lat">Lat: Not Available</div>
@@ -24,16 +25,21 @@
   </section>
 
   <section class="card">
-    <h2 class="card-header">Send message:</h2>
+    <h2 class="card-header">STATUS:</h2>
     <div class="card-body">
-      <textarea id="moText" class="form-control mono" rows="6" maxlength="340" spellcheck="false"
-        placeholder="Type or paste your message (printable ASCII, up to 340 characters)"></textarea>
+      <textarea id="status" class="form-control mono status-box" rows="2" readonly spellcheck="false" aria-label="Status"></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-header">Send Message:</h2>
+    <div class="card-body">
+      <textarea id="moText" class="form-control mono" rows="11" maxlength="680" spellcheck="false"
+        placeholder="Type or paste your message (printable ASCII, up to 340 characters). Only pairs of HEX digits (0-9, A-F)? It is sent as binary (up to 680 digits: 340 bytes)"></textarea>
       <div class="row-between small">
         <span id="moWarning" class="text-warning"></span>
-        <span id="moCount" class="text-muted">0 / 340</span>
+        <span><span id="moFormat" class="text-muted"></span> <span id="moCount" class="text-muted">0 / 340</span></span>
       </div>
-      <label for="status" class="form-label">Status:</label>
-      <input id="status" class="form-control mono" type="text" readonly value="">
       <div class="buttons">
         <button id="pasteLocation" class="btn btn-secondary" type="button" disabled>Paste Location</button>
         <button id="send" class="btn btn-primary" type="button" disabled>Send</button>
@@ -46,7 +52,7 @@
     <div class="card-body">
       <div>Waiting messages: <span id="waiting">Unknown</span></div>
       <label for="mtText" class="form-label">Latest message: <span id="mtFormat" class="text-muted small"></span></label>
-      <textarea id="mtText" class="form-control mono" rows="8" readonly spellcheck="false"></textarea>
+      <textarea id="mtText" class="form-control mono" rows="9" readonly spellcheck="false"></textarea>
       <div class="buttons">
         <button id="check" class="btn btn-primary" type="button" disabled>Check for messages</button>
       </div>

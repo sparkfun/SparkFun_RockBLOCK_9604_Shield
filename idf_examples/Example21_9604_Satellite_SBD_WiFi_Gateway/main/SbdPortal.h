@@ -1,5 +1,5 @@
 /*
-  SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD
+  SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD_WiFi_Gateway
 
   SbdPortal.h: the parts of Example21 which are the same for Arduino and ESP-IDF:
     * SHA-256, and the random WiFi password (generated once, stored in NVS)
@@ -37,7 +37,9 @@ namespace SbdPortal
 // ------------------------------------------------------------------------------------------------
 // Limits
 
-static const size_t MO_MAX_LENGTH = 340;   // IRIDIUM_9604_SBD_MAX_MO_LENGTH: the largest message we can send
+static const size_t MO_MAX_LENGTH = 340;   // IRIDIUM_9604_SBD_MAX_MO_LENGTH: the largest message we can send (bytes)
+static const size_t MO_MAX_HEX_LENGTH = 2 * MO_MAX_LENGTH; // The longest message from the web page: 680 HEX digits
+                                          // (sent as 340 binary bytes). A text message is up to MO_MAX_LENGTH characters
 static const size_t MT_MAX_LENGTH = 270;   // IRIDIUM_9604_SBD_MAX_MT_LENGTH: the largest message we can receive
 static const size_t MAX_WS_FRAME = 1024;   // The largest WebSocket message accepted from a web page
 static const int MAX_CONNECTIONS = 8;      // The most web page connections (WebSockets) at once: two per user
@@ -253,14 +255,50 @@ inline bool loadOrCreatePassword(const char *imei, bool newPassword, char out[PA
 // Is c allowed in a message we send? Printable ASCII, CR and LF (one byte per character)
 inline bool isAllowedMOChar(char c) { return ((c >= 0x20) && (c <= 0x7E)) || (c == '\r') || (c == '\n'); }
 
-// Check a message from the web page: up to 340 bytes, printable ASCII, CR and LF only
+// Is msg (len characters) made only of pairs of HEX digits ("0"-"9", "A"-"F" - upper case, at least one pair)?
+// If it is, it is sent as binary (see hexToBinary)
+inline bool isHexPairs(const char *msg, size_t len)
+{
+    if ((msg == nullptr) || (len == 0) || ((len % 2) != 0))
+        return false;
+    for (size_t i = 0; i < len; i++)
+    {
+        char c = msg[i];
+        if (!(((c >= '0') && (c <= '9')) || ((c >= 'A') && (c <= 'F'))))
+            return false;
+    }
+    return true;
+}
+
+// Check a message from the web page: printable ASCII, CR and LF only. A text message is up to 340 characters
+// (340 bytes). A binary message (pairs of HEX digits) is up to 680 HEX digits (340 bytes)
 inline bool isValidMessage(const std::string &msg)
 {
-    if (msg.size() > MO_MAX_LENGTH)
+    if (msg.size() > MO_MAX_HEX_LENGTH)
         return false;
     for (char c : msg)
         if (!isAllowedMOChar(c))
             return false;
+    return (msg.size() <= MO_MAX_LENGTH) || isHexPairs(msg.data(), msg.size());
+}
+
+// A message made only of pairs of HEX digits ("0"-"9", "A"-"F" - upper case, at least one pair, nothing else) is sent
+// as binary: e.g. "48656C6C6F" is sent as the five bytes 0x48 0x65 0x6C 0x6C 0x6F. Returns true, and the bytes in out
+// (outLen of them), if msg is such a message. Otherwise returns false: msg is sent as text
+inline bool hexToBinary(const char *msg, uint8_t *out, size_t outSize, size_t &outLen)
+{
+    outLen = 0;
+    if (msg == nullptr)
+        return false;
+    size_t len = strlen(msg);
+    if (!isHexPairs(msg, len) || ((len / 2) > outSize))
+        return false;
+    for (size_t i = 0; i < len; i += 2)
+    {
+        uint8_t hi = (msg[i] <= '9') ? (msg[i] - '0') : (msg[i] - 'A' + 10);
+        uint8_t lo = (msg[i + 1] <= '9') ? (msg[i + 1] - '0') : (msg[i + 1] - 'A' + 10);
+        out[outLen++] = (uint8_t)((hi << 4) | lo);
+    }
     return true;
 }
 
@@ -355,7 +393,7 @@ public:
             if ((_p < _end) && (*_p == '"'))
             {
                 std::string value;
-                if (!readString(value, MO_MAX_LENGTH))
+                if (!readString(value, MO_MAX_HEX_LENGTH))
                     return false;
                 if (key == "t")
                     t = value;
@@ -489,7 +527,7 @@ enum CommandType : uint8_t
 struct Command
 {
     CommandType type;
-    char msg[MO_MAX_LENGTH + 1];
+    char msg[MO_MAX_HEX_LENGTH + 1]; // Text (up to 340 characters), or HEX digits (up to 680)
 };
 
 // ------------------------------------------------------------------------------------------------
@@ -594,7 +632,7 @@ public:
         else if ((cmd.t != "send") && (cmd.t != "check"))
             reason = "Unknown command";
         else if (cmd.hasMsg && !isValidMessage(cmd.msg))
-            reason = "The message must be up to 340 printable ASCII characters";
+            reason = "The message must be up to 340 printable ASCII characters, or up to 680 HEX digits (binary)";
 
         if (reason == nullptr)
         {

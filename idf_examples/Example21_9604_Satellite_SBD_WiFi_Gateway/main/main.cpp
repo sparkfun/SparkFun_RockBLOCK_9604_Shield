@@ -1,5 +1,5 @@
 /*
-  SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD (ESP-IDF)
+  SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD_WiFi_Gateway (ESP-IDF)
 
   Written for the ESP32-S3 on the SparkFun RockBLOCK 9604 Shield.
   SparkFun Electronics, November 2026.
@@ -30,8 +30,11 @@
       only. When the 'write' page closes, the read only pages reconnect and the first one gets the 'write'
       privileges. The ESP32-S3 checks every command: the page's token, the message length and characters
     * Runs the SBD sessions in the background (setSBDCallback), so the web page keeps updating during a session
+    * Sends a message made only of pairs of HEX digits (0-9, A-F) as binary (sendReceiveSBDBinary), any other
+      message as text. Turns the NMEA messages off during each SBD session, and back on when it is complete.
+      Prints the result of every SBD session on the console
 
-  The web page (HTML, CSS and JavaScript) is in web_pages/Example21_9604_Satellite_SBD. web_assets.h is generated
+  The web page (HTML, CSS and JavaScript) is in web_pages/Example21_9604_Satellite_SBD_WiFi_Gateway. web_assets.h is generated
   from it by generate_web_assets_h.py. SbdPortal.h holds the code which is the same for Arduino and ESP-IDF.
 
   Uses the sparkfun/sparkfun_iridium_9604_library, sparkfun/sparkfun_ssd168x_library and
@@ -75,7 +78,7 @@
 #error "Please enable CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT: delete sdkconfig and build again"
 #endif
 
-static const char *TAG = "Example21_9604_Satellite_SBD";
+static const char *TAG = "SBD_WiFi_Gateway";
 
 #define PIN_EXT_CS_1 GPIO_NUM_1    // EXT_~{CS}_1 : JST SPI connector chip select 1 - active low
 #define PIN_EXT_CS_2 GPIO_NUM_2    // EXT_~{CS}_2 : JST SPI connector chip select 2 - active low
@@ -154,6 +157,7 @@ static bool rmcReceived = false;
 static uint8_t mtBuffer[SbdPortal::MT_MAX_LENGTH];
 static size_t mtLength = 0;
 static bool sbdSessionRunning = false;
+static bool nmeaRestorePending = false; // The NMEA RMC messages are turned off during each SBD session: turn them back on
 
 static void delay_ms(uint32_t ms)
 {
@@ -262,14 +266,21 @@ static void rmc_callback(SparkFun_Iridium_9604::nmeaCallbackDataCommon_t *theDat
 // Describe the result of an SBD session, for the web page status box
 static std::string sbd_result_text(IRIDIUM_9604_error_t status, const IRIDIUM_9604_sbd_session_t *session)
 {
-    char buf[160];
+    char buf[200];
     if (session != nullptr)
     {
-        const char *result = (status == IRIDIUM_9604_SUCCESS) ? "Success" : "Failed";
-        if (status == IRIDIUM_9604_ERROR_SBD_RX_OVERFLOW)
-            result = "Message too long (truncated)";
-        snprintf(buf, sizeof(buf), "%s - MO status %d (%s), MOMSN %d, MT status %d", result, session->moStatus,
-                 myModule.getSBDErrorString(session->moStatus), session->moMSN, session->mtStatus);
+        char result[48];
+        if (status == IRIDIUM_9604_SUCCESS)
+            snprintf(result, sizeof(result), "Success");
+        else if (status == IRIDIUM_9604_ERROR_SBD_RX_OVERFLOW)
+            snprintf(result, sizeof(result), "Message too long (truncated)");
+        else if ((session->mtStatus == 1) && (status != IRIDIUM_9604_ERROR_SBD_SESSION_FAILED))
+            snprintf(result, sizeof(result), "Failed reading the MT message (error %d)", (int)status);
+        else
+            snprintf(result, sizeof(result), "Failed (error %d)", (int)status);
+        snprintf(buf, sizeof(buf), "%s - MO status %d (%s), MOMSN %d, MT status %d, MT length %d, MT queued %d",
+                      result, session->moStatus, myModule.getSBDErrorString(session->moStatus), session->moMSN,
+                      session->mtStatus, session->mtLength, session->mtQueued);
     }
     else if (status == IRIDIUM_9604_ERROR_TIMEOUT)
         snprintf(buf, sizeof(buf), "Failed - the SBD session timed out");
@@ -287,14 +298,23 @@ static std::string sbd_result_text(IRIDIUM_9604_error_t status, const IRIDIUM_96
 static void sbd_callback(IRIDIUM_9604_error_t status, const IRIDIUM_9604_sbd_session_t *session)
 {
     sbdSessionRunning = false;
+    nmeaRestorePending = true; // The main loop turns the NMEA RMC messages back on
     std::string text = sbd_result_text(status, session);
     ESP_LOGI(TAG, "SBD session complete: %s", text.c_str());
 
     bool received = (session != nullptr) && (session->mtStatus == 1) && (mtLength > 0) &&
                     ((status == IRIDIUM_9604_SUCCESS) || (status == IRIDIUM_9604_ERROR_SBD_RX_OVERFLOW));
     if (received)
-        ESP_LOGI(TAG, "MT message received: %u bytes", (unsigned)mtLength);
-    portal.setSessionResult(text, myModule.getWaitingMessageCount(), received ? mtBuffer : nullptr, mtLength);
+    {
+        std::string mt;
+        bool isHex;
+        SbdPortal::formatMT(mtBuffer, mtLength, mt, isHex);
+        ESP_LOGI(TAG, "MT message received: %u bytes (%s): %s", (unsigned)mtLength, isHex ? "ASCII-encoded hex" : "text",
+                 mt.c_str());
+    }
+    int waiting = myModule.getWaitingMessageCount();
+    ESP_LOGI(TAG, "Messages waiting at the gateway: %d", waiting);
+    portal.setSessionResult(text, waiting, received ? mtBuffer : nullptr, mtLength);
 }
 
 // Start an SBD session for a command from the web page. The session runs in the background: sbd_callback is called
@@ -303,15 +323,32 @@ static void start_sbd_session(const SbdPortal::Command &cmd)
 {
     mtLength = sizeof(mtBuffer); // In: the buffer size. The library sets it to the number of bytes received
     const char *message = (cmd.type == SbdPortal::CMD_SEND) ? cmd.msg : nullptr;
-    ESP_LOGI(TAG, "Starting an SBD session (%s)", message ? "send and receive" : "check for messages");
-    IRIDIUM_9604_error_t err = myModule.sendReceiveSBDText(message, mtBuffer, &mtLength);
+
+    // A message of only pairs of HEX digits ("0"-"9", "A"-"F") is sent as binary (see SbdPortal::hexToBinary)
+    static uint8_t binary[SbdPortal::MO_MAX_LENGTH];
+    size_t binaryLength = 0;
+    bool isBinary = SbdPortal::hexToBinary(message, binary, sizeof(binary), binaryLength);
+    if (message == nullptr)
+        ESP_LOGI(TAG, "Starting an SBD session (check for messages)");
+    else if (isBinary)
+        ESP_LOGI(TAG, "Starting an SBD session (send %u bytes as binary, and receive)", (unsigned)binaryLength);
+    else
+        ESP_LOGI(TAG, "Starting an SBD session (send %u characters as text, and receive)", (unsigned)strlen(message));
+
+    // Turn off the NMEA messages (URCs) during the session. The callback asks the main loop to turn them back on
+    if (myModule.disableAllNMEA() != IRIDIUM_9604_SUCCESS)
+        ESP_LOGW(TAG, "Unable to turn off the NMEA messages. Continuing anyway...");
+
+    IRIDIUM_9604_error_t err = isBinary ? myModule.sendReceiveSBDBinary(binary, binaryLength, mtBuffer, &mtLength)
+                                        : myModule.sendReceiveSBDText(message, mtBuffer, &mtLength);
     if (err == IRIDIUM_9604_SUCCESS)
         sbdSessionRunning = true;
     else
     {
         char buf[96];
         snprintf(buf, sizeof(buf), "Failed - the SBD session could not be started (error %d)", (int)err);
-        ESP_LOGW(TAG, "%s", buf);
+        ESP_LOGW(TAG, "SBD session complete: %s", buf);
+        nmeaRestorePending = true;
         portal.setSessionResult(std::string(buf), myModule.getWaitingMessageCount(), nullptr, 0);
     }
 }
@@ -758,7 +795,7 @@ extern "C" void app_main(void)
 
     // Let the power stabilize, and give the native USB serial port time to (re)connect
     delay_ms(1000);
-    ESP_LOGI(TAG, "SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD");
+    ESP_LOGI(TAG, "SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD_WiFi_Gateway");
 
     // NVS: needed by WiFi, and to store the WiFi password
     esp_err_t err = nvs_flash_init();
@@ -935,6 +972,14 @@ extern "C" void app_main(void)
             }
             rmcReceived = false;
             portal.setRMC(rmc.time, rmc.date, rmc.lat, rmc.NS, rmc.lon, rmc.EW);
+        }
+
+        // Turn the NMEA RMC messages back on when the SBD session is complete (they are off during the session)
+        if (nmeaRestorePending && !sbdSessionRunning)
+        {
+            nmeaRestorePending = false;
+            if (myModule.setNMEAoutput("RMC", 1, IRIDIUM_9604_NMEA_OUTPUT_URC) != IRIDIUM_9604_SUCCESS)
+                ESP_LOGW(TAG, "Unable to turn the NMEA RMC messages back on");
         }
 
         // Start an SBD session for a command from the web page. (The web page connection was checked by SbdPortal)

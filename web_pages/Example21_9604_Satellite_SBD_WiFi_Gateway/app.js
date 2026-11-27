@@ -1,4 +1,4 @@
-// SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD - web page script
+// SparkFun RockBLOCK 9604 Shield - Example21_9604_Satellite_SBD_WiFi_Gateway - web page script
 // Talks to the ESP32-S3 over a WebSocket (/ws). Messages are JSON:
 //   From the ESP32-S3: hello (this page's role, and the session token if it has the 'write' privileges),
 //                      state (the shared state: RMC, status, waiting count, latest MT message, and whether any
@@ -10,7 +10,9 @@
 'use strict';
 
 (function () {
-  var MO_MAX = 340;
+  var MO_MAX = 340;      // IRIDIUM_9604_SBD_MAX_MO_LENGTH: a text message is up to 340 characters (bytes)
+  var MO_MAX_HEX = 680;  // A binary message is up to 680 HEX digits (340 bytes)
+  var MT_MAX_HEX = 540;  // IRIDIUM_9604_SBD_MAX_MT_LENGTH (270 bytes), shown as ASCII-encoded hex
   var $ = function (id) { return document.getElementById(id); };
 
   var ws = null;
@@ -23,6 +25,7 @@
   var retryDelay = 2000;
   var reconnectTimer = null; // A read only page reconnects when the 'write' privileges are free
   var reconnecting = false;  // This page closed its own connection, to reconnect straight away
+  var moTooLong = false;     // The message is text (not HEX digits) and longer than MO_MAX: it can not be sent
 
   function setBadge(text, cls) {
     var b = $('role');
@@ -33,7 +36,7 @@
   function updateControls() {
     var write = connected && canWrite;
     var busy = serverBusy || localBusy;
-    $('send').disabled = !write || busy;
+    $('send').disabled = !write || busy || moTooLong;
     $('check').disabled = !write || busy;
     $('pasteLocation').disabled = !write || !rmc.lat || !rmc.lon;
     $('moText').readOnly = !write;
@@ -61,12 +64,62 @@
       if (pos >= 0) { box.selectionStart = box.selectionEnd = pos; }
       warning = 'Removed characters which can not be sent (only printable ASCII is allowed).';
     }
-    if (box.value.length > MO_MAX) {
-      box.value = box.value.substring(0, MO_MAX);
-      warning = 'The message has been shortened to ' + MO_MAX + ' characters.';
+    if (box.value.length > MO_MAX_HEX) {
+      box.value = box.value.substring(0, MO_MAX_HEX);
+      warning = 'The message has been shortened to ' + MO_MAX_HEX + ' characters.';
+    }
+    // A message of only pairs of HEX digits (0-9, A-F) is sent as binary by the ESP32-S3 (the same rule):
+    // up to 680 digits (340 bytes). Any other message is sent as text: up to 340 characters
+    var v = box.value;
+    var isHex = /^(?:[0-9A-F]{2})+$/.test(v);
+    moTooLong = !isHex && (v.length > MO_MAX);
+    if (moTooLong) {
+      warning = 'Too long: text can be up to ' + MO_MAX + ' characters (binary: up to ' + MO_MAX_HEX + ' HEX digits).';
     }
     if (warning) { $('moWarning').textContent = warning; }
-    $('moCount').textContent = box.value.length + ' / ' + MO_MAX;
+    $('moCount').textContent = v.length + ' / ' + (isHex ? MO_MAX_HEX : MO_MAX);
+    $('moFormat').textContent = isHex ? 'Binary: ' + (v.length / 2) + ' / ' + MO_MAX + ' bytes,' : '';
+    updateControls();
+  }
+
+  // Size a text box (rows) so it shows maxChars monospace characters without scrolling, at the current width.
+  // (Both boxes use word-break: break-all, so each line is full.) Called at start-up and when the window is resized
+  function sizeBox(id, maxChars) {
+    var box = $(id);
+    var cs = window.getComputedStyle(box);
+    var probe = document.createElement('span');
+    probe.style.fontFamily = cs.fontFamily;
+    probe.style.fontSize = cs.fontSize;
+    probe.style.position = 'absolute';
+    probe.style.visibility = 'hidden';
+    probe.style.whiteSpace = 'pre';
+    probe.textContent = new Array(101).join('0'); // 100 characters
+    document.body.appendChild(probe);
+    var charWidth = probe.getBoundingClientRect().width / 100;
+    document.body.removeChild(probe);
+    var width = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!(charWidth > 0) || !(width > 0)) { return; }
+    var perLine = Math.max(1, Math.floor(width / charWidth));
+    box.rows = Math.ceil(maxChars / perLine);
+  }
+
+  // Show the status, growing the STATUS box so the whole status is visible (it is often longer than one line)
+  function setStatus(text) {
+    var box = $('status');
+    if (box.value !== text) { box.value = text; }
+    fitStatus();
+  }
+
+  function fitStatus() {
+    var box = $('status');
+    box.style.height = 'auto';
+    box.style.height = (box.scrollHeight + box.offsetHeight - box.clientHeight) + 'px';
+  }
+
+  function sizeBoxes() {
+    sizeBox('moText', MO_MAX_HEX);
+    sizeBox('mtText', MT_MAX_HEX);
+    fitStatus();
   }
 
   function showState(s) {
@@ -77,7 +130,7 @@
     $('lon').textContent = 'Lon: ' + (rmc.lon ? rmc.lon + ' ' + rmc.ew : 'Not Available');
     serverBusy = !!s.busy;
     localBusy = false;
-    $('status').value = s.status || '';
+    setStatus(s.status || '');
     $('waiting').textContent = (typeof s.waiting === 'number' && s.waiting >= 0) ? String(s.waiting) : 'Unknown';
     var mt = $('mtText');
     if (mt.value !== (s.mt || '')) { mt.value = s.mt || ''; }
@@ -105,7 +158,7 @@
     cmd.token = token;
     ws.send(JSON.stringify(cmd));
     localBusy = true;
-    $('status').value = 'SBD started';
+    setStatus('SBD started');
     updateControls();
   }
 
@@ -149,6 +202,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     $('moText').addEventListener('input', function () { $('moWarning').textContent = ''; filterMessage(); });
+    sizeBoxes();
+    window.addEventListener('resize', sizeBoxes);
 
     $('pasteLocation').addEventListener('click', function () {
       if (!rmc.lat || !rmc.lon) { return; }
@@ -167,6 +222,7 @@
 
     $('send').addEventListener('click', function () {
       filterMessage();
+      if (moTooLong) { return; }
       sendCommand({ t: 'send', msg: $('moText').value });
     });
 

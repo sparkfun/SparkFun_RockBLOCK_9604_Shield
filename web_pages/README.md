@@ -1,8 +1,8 @@
 # Web pages
 
-## Example21_9604_Satellite_SBD
+## Example21_9604_Satellite_SBD_WiFi_Gateway
 
-The captive portal web page for [Example21_9604_Satellite_SBD](../../examples/Example21_9604_Satellite_SBD) (Arduino) and [Example21_9604_Satellite_SBD](../../idf_examples/Example21_9604_Satellite_SBD) (ESP-IDF):
+The captive portal web page for [Example21_9604_Satellite_SBD_WiFi_Gateway](../examples/Example21_9604_Satellite_SBD_WiFi_Gateway) (Arduino) and [Example21_9604_Satellite_SBD_WiFi_Gateway](../idf_examples/Example21_9604_Satellite_SBD_WiFi_Gateway) (ESP-IDF):
 
 * `index.html` - the page
 * `style.css` - a small Bootstrap-like stylesheet
@@ -17,7 +17,7 @@ After editing the page, run:
 python generate_web_assets_h.py
 ```
 
-The script writes `examples/Example21_9604_Satellite_SBD/web_assets.h` and `idf_examples/Example21_9604_Satellite_SBD/main/web_assets.h`, so the two examples always serve the same page.
+The script writes `examples/Example21_9604_Satellite_SBD_WiFi_Gateway/web_assets.h` and `idf_examples/Example21_9604_Satellite_SBD_WiFi_Gateway/main/web_assets.h`, so the two examples always serve the same page.
 
 The WebSocket messages (JSON):
 
