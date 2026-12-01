@@ -119,8 +119,9 @@ static EPaperText ePaper;
 
 static esp_io_expander_handle_t expander = NULL; // The TCA9555
 
-// The most recent Ping result, copied by process_ping_result()
-static struct
+// The Ping results, queued by process_ping_result(). The 9604 sends the four results about one second apart, but an e-Paper
+// update takes longer than that. So several results can arrive in a single bufferedPoll(): queue them all
+struct pingResult_t
 {
     int retry;     // The ping number
     int size;      // The ping size in bytes
@@ -128,9 +129,12 @@ static struct
     char ip[16];   // The remote IP address
     int ttl;       // Time To Live (hops)
     long rtt;      // Round Trip Time (ms)
-} pingResult;
+};
 
-static volatile bool pingReceived = false;
+#define PING_QUEUE_SIZE 8
+static pingResult_t pingQueue[PING_QUEUE_SIZE];
+static volatile int pingQueueHead = 0; // The next result is written here
+static volatile int pingQueueTail = 0; // The next result is read from here. The queue is empty when head == tail
 
 static void delay_ms(uint32_t ms)
 {
@@ -231,16 +235,20 @@ static void console_flush(void)
 }
 
 // Callback: process_ping_result is called by bufferedPoll when a +UUPING result URC arrives.
-// Copy the result, so it can be printed and displayed in the main loop
+// Queue the result, so it can be printed and displayed in the main loop
 static void process_ping_result(int retry, int p_size, std::string remote_hostname, SfeIPAddress ip, int ttl, long rtt)
 {
-    pingResult.retry = retry;
-    pingResult.size = p_size;
-    strlcpy(pingResult.host, remote_hostname.c_str(), sizeof(pingResult.host));
-    snprintf(pingResult.ip, sizeof(pingResult.ip), "%d.%d.%d.%d", ip[0], ip[1], ip[2], ip[3]);
-    pingResult.ttl = ttl;
-    pingResult.rtt = rtt;
-    pingReceived = true;
+    int next = (pingQueueHead + 1) % PING_QUEUE_SIZE;
+    if (next == pingQueueTail) // Queue full? Discard the result
+        return;
+    pingResult_t *r = &pingQueue[pingQueueHead];
+    r->retry = retry;
+    r->size = p_size;
+    strlcpy(r->host, remote_hostname.c_str(), sizeof(r->host));
+    snprintf(r->ip, sizeof(r->ip), "%d.%d.%d.%d", ip[0], ip[1], ip[2], ip[3]);
+    r->ttl = ttl;
+    r->rtt = rtt;
+    pingQueueHead = next;
 }
 
 // Show one line on the e-Paper display (and the console)
@@ -252,8 +260,8 @@ static void show_line(const char *line)
     ePaper.deepSleep();
 }
 
-// Print the Ping result to the console and the e-Paper display
-static void show_ping(void)
+// Print one Ping result to the console and the e-Paper display
+static void show_ping(const pingResult_t &pingResult)
 {
     printf("\nPing Result:  Retry #:%d  Ping Size (Bytes):%d  Remote Host:\"%s\"  IP Address:\"%s\"  Time To Live (hops):%d  Round Trip (ms):%ld\n",
            pingResult.retry, pingResult.size, pingResult.host, pingResult.ip, pingResult.ttl, pingResult.rtt);
@@ -475,10 +483,10 @@ extern "C" void app_main(void)
 
         myModule.bufferedPoll(); // Process the +UUPING URCs. This calls process_ping_result
 
-        if (pingReceived)
+        if (pingQueueTail != pingQueueHead) // Print and display the next queued result
         {
-            pingReceived = false;
-            show_ping();
+            show_ping(pingQueue[pingQueueTail]);
+            pingQueueTail = (pingQueueTail + 1) % PING_QUEUE_SIZE;
         }
 
         delay_ms(1);

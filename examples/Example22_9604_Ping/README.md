@@ -66,7 +66,7 @@ TTL 115
 
 ## How it works
 
-`myModule.ping(server)` sends `AT+UPING`. The results arrive later as `+UUPING` URCs: `bufferedPoll()` processes them and calls the callback set with `setPingCallback()`. The callback only copies the result; the main loop prints it and updates the display - because the e-Paper update blocks for a while. With the Arduino library, the callback is `void processPingResult(int retry, int p_size, String remote_hostname, IPAddress ip, int ttl, long rtt)`.
+`myModule.ping(server)` sends `AT+UPING`. The results arrive later as `+UUPING` URCs: `bufferedPoll()` processes them and calls the callback set with `setPingCallback()`. The callback only queues the result; the main loop prints it and updates the display - because the e-Paper update blocks for a while. The 9604 sends the four results about one second apart, and an e-Paper update takes longer than that, so several results can arrive in a single `bufferedPoll()`. The queue (8 results) makes sure none are lost: the main loop shows them one at a time. With the Arduino library, the callback is `void processPingResult(int retry, int p_size, String remote_hostname, IPAddress ip, int ttl, long rtt)`.
 
 The e-Paper text utilities are in `EPaperText.h`, the same file as in Example03_e-Paper (10x20 font, four lines of 18 characters). Auto-update is turned off, so the four lines are sent to the display with a single partial `update()`.
 

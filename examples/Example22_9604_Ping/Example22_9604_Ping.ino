@@ -125,8 +125,9 @@ SFE_PCA95XX io(PCA95XX_PCA9555); // The TCA9555 is register-compatible with the 
 
 EPaperText ePaper;
 
-// The most recent Ping result, copied by processPingResult()
-struct
+// The Ping results, queued by processPingResult(). The 9604 sends the four results about one second apart, but an e-Paper
+// update takes longer than that. So several results can arrive in a single bufferedPoll(): queue them all
+struct pingResult_t
 {
   int retry;     // The ping number
   int size;      // The ping size in bytes
@@ -134,9 +135,12 @@ struct
   char ip[16];   // The remote IP address
   int ttl;       // Time To Live (hops)
   long rtt;      // Round Trip Time (ms)
-} pingResult;
+};
 
-volatile bool pingReceived = false;
+#define PING_QUEUE_SIZE 8
+pingResult_t pingQueue[PING_QUEUE_SIZE];
+volatile int pingQueueHead = 0; // The next result is written here
+volatile int pingQueueTail = 0; // The next result is read from here. The queue is empty when head == tail
 
 String pingMe = ""; // The name of the server we are going to ping
 
@@ -175,20 +179,24 @@ void resetPinWrite(bool state)
 }
 
 // Callback: processPingResult is called by bufferedPoll when a +UUPING result URC arrives.
-// Copy the result, so it can be printed and displayed in loop()
+// Queue the result, so it can be printed and displayed in loop()
 void processPingResult(int retry, int p_size, String remote_hostname, IPAddress ip, int ttl, long rtt)
 {
-  pingResult.retry = retry;
-  pingResult.size = p_size;
-  strlcpy(pingResult.host, remote_hostname.c_str(), sizeof(pingResult.host));
-  snprintf(pingResult.ip, sizeof(pingResult.ip), "%d.%d.%d.%d", ip[0], ip[1], ip[2], ip[3]);
-  pingResult.ttl = ttl;
-  pingResult.rtt = rtt;
-  pingReceived = true;
+  int next = (pingQueueHead + 1) % PING_QUEUE_SIZE;
+  if (next == pingQueueTail) // Queue full? Discard the result
+    return;
+  pingResult_t *r = &pingQueue[pingQueueHead];
+  r->retry = retry;
+  r->size = p_size;
+  strlcpy(r->host, remote_hostname.c_str(), sizeof(r->host));
+  snprintf(r->ip, sizeof(r->ip), "%d.%d.%d.%d", ip[0], ip[1], ip[2], ip[3]);
+  r->ttl = ttl;
+  r->rtt = rtt;
+  pingQueueHead = next;
 }
 
-// Print the Ping result to the Serial Monitor and the e-Paper display
-void showPing()
+// Print one Ping result to the Serial Monitor and the e-Paper display
+void showPing(const pingResult_t &pingResult)
 {
   Serial.printf("\r\nPing Result:  Retry #:%d  Ping Size (Bytes):%d  Remote Host:\"%s\"  IP Address:\"%s\"  Time To Live (hops):%d  Round Trip (ms):%ld\r\n",
                 pingResult.retry, pingResult.size, pingResult.host, pingResult.ip, pingResult.ttl, pingResult.rtt);
@@ -424,10 +432,10 @@ void loop()
 
   myModule.bufferedPoll(); // Process the +UUPING URCs. This calls processPingResult
 
-  if (pingReceived)
+  if (pingQueueTail != pingQueueHead) // Print and display the next queued result
   {
-    pingReceived = false;
-    showPing();
+    showPing(pingQueue[pingQueueTail]);
+    pingQueueTail = (pingQueueTail + 1) % PING_QUEUE_SIZE;
   }
 
   delay(1);
