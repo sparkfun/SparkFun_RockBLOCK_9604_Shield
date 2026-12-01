@@ -11,7 +11,7 @@ The KiCad 10 design of the Shield (schematic and PCB) is in the `Hardware` folde
 - `../Hardware/SparkFun_RockBLOCK_9604_Shield.kicad_pcb` - 4-layer PCB, 72.0 mm × 72.5 mm, revision v0.1
 - `../Hardware/SparkFun_RockBLOCK_9604_Shield.pdf` - schematic PDF
 
-This folder also contains:
+The `docs` folder also contains:
 
 - `SparkFun_RockBLOCK_9604_Shield_Power_Block_Diagram.png` - power architecture diagram
 - `SparkFun_RockBLOCK_9604_Shield_Connectivity_Diagram.png` - connector / connectivity diagram
@@ -39,7 +39,7 @@ The SparkFun RockBLOCK 9604 Shield carries two microcontrollers:
 - STM32G030F6P6 (U5, TSSOP-20)
     - The STM32G030 acts as a power supervisor
     - It will be programmed with simple code developed in STM32CubeIDE
-    - The code will be uploaded via SWD using the 2x5-way 1.27 mm Cortex "Debug" header (J6)
+    - Initial code will be uploaded via SWD using the 2x5-way 1.27 mm Cortex "Debug" header (J6), thereafter updates over I2C will be possible
     - It controls the power to the other parts via: BUCK_EN (PA0) which enables the main AP63357 Buck regulator; and PWR_~EN (PA1) which drives the active-low ~ON input of the LM66200 power multiplexer and switch (PWR_~EN low = 5V output on). R27 (1M) pulls BUCK_EN up to the supervisor 3.3V rail and R23 (1M) pulls PWR_~EN down to GND. While the STM32 is in reset, being programmed or running its system-memory bootloader (its GPIOs are not driven), the buck and the 5V output therefore stay on, so the ESP32-S3 keeps its power and can update the STM32 firmware over I²C. To turn the power off (sleep, or ~LOW asserted), the STM32 firmware actively drives BUCK_EN low and PWR_~EN high, against the resistors; the high values keep the extra current small (about 3.3 µA each). (Shield v0.1 had R27 100k to GND and R23 100k to 3.3V, which turned the power off whenever the STM32 pins were not driven, so a firmware update over I²C was not possible. v0.1 boards can be modified: replace R27 with 1M from BUCK_EN (U5 pin 7) to 3.3V, and R23 with 1M from PWR_~EN (U5 pin 8) to GND.)
     - From a cold start, the STM32G030 will enable BUCK_EN, then pull PWR_~EN low, to provide power to the other parts
     - The MCP809T-315 reset supervisor (U3, push-pull active-low output, 3.15 V typical threshold) monitors the STM32G030's own 3.3V rail and drives ~LOW (PA3) low when that rail falls below approximately 3.15 V. When ~LOW is asserted, the STM32G030 will disable BUCK_EN, drive PWR_~EN high, and then wait to be reset or for the voltage to recover. If the voltage recovers, the STM32G030 will re-enable power for the other parts. (Note: because the monitored rail is the regulated 3.3V supervisor rail, this only trips when the input supply has fallen to roughly 4 V.)
@@ -106,7 +106,7 @@ The TCA9555 is powered from 3.3V_A (MAIN zone). Its interrupt output (GPIO_~INT)
 
 ## Power
 
-The Shield is designed to have a low-power "sleep" current draw of under 100 µA. This is achieved by the STM32G030 power supervisor turning off power to the ESP32-S3, the RockBLOCK and peripherals, and the STM32G030 being in a low-power sleep state.
+The Shield is designed to have a low-power "sleep" current draw of under 100 µA. This is achieved by the STM32G030 power supervisor turning off power to the ESP32-S3, the RockBLOCK and peripherals, and the STM32G030 being in a low-power sleep state. See below for the sleep currents measured on the Shield v0.1 prototype.
 
 The Shield can be powered from USB-C (5.0 VDC) or a 2.1/5.5 mm barrel jack (J5). The barrel jack input range is 7 V - 30 V (the AP63357 is rated to 32 V). The barrel jack input is protected by a resettable PTC fuse (F1: 33 V, 1.0 A hold, 1.8 A trip) followed by a 33 V-standoff unidirectional TVS diode (D16) from VIN to GND. A reversed supply forward-biases D16 until F1 trips.
 
