@@ -12,9 +12,10 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
     * Flash Size: **16MB**, PSRAM: **OPI PSRAM** (ESP32-S3-WROOM-1U-N16R8)
 * Libraries:
     * [SparkFun I2C Expander Arduino Library](https://github.com/sparkfun/SparkFun_I2C_Expander_Arduino_Library) **v1.0.3 or later** - adds 16-bit PCA9555 / TCA9555 support
+    * [SparkFun u-blox GNSS v4 Library](https://github.com/sparkfun/SparkFun_u-blox_GNSS_v4) - u-blox GNSS (Example08, Example09, Example10 and Example23)
     * [SparkFun SSD168x Library](https://github.com/sparkfun/SparkFun_SSD168x_Library) - e-Paper display (Example03 onwards)
     * [SparkFun Qwiic 6DoF LSM6DSO Arduino Library](https://github.com/sparkfun/SparkFun_Qwiic_6DoF_LSM6DSO_Arduino_Library) - LSM6DSOX IMU register access (Example12, Example14 and Example15)
-    * [SparkFun Iridium 9604 Library](https://github.com/sparkfun/SparkFun_Iridium_9604_Library) - RockBLOCK 9604 communication (Example20 and Example21)
+    * [SparkFun Iridium 9604 Library](https://github.com/sparkfun/SparkFun_Iridium_9604_Library) - RockBLOCK 9604 communication (Example20 onwards)
     * [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) and [AsyncTCP](https://github.com/ESP32Async/AsyncTCP) by ESP32Async - the Example21 web server and WebSocket
 
 ## Examples
@@ -38,6 +39,8 @@ The STM32G030 Power Supervisor should have the firmware from [Firmware/STM32G030
 | [Example15_PowerSupervisor_WakeOnMotion](./Example15_PowerSupervisor_WakeOnMotion) | Configures the LSM6DSOX IMU wake-up (motion) interrupt on INT1, enables supervisor wake-on-motion, sets a 60 second sleep and tells the supervisor to sleep: moving the Shield wakes it |
 | [Example20_9604_NMEA_RMC](./Example20_9604_NMEA_RMC) | With the Shield mounted on the RockBLOCK 9604: connects the RockBLOCK signals (RB_ISO), enables the supercapacitor charger, gives the library PWR_ON / RESET callbacks (via the TCA9555), waits 10 seconds, pulses PWR_ON to turn the 9604 on, and retries begin() until the 9604 responds. Then enables the 9604 GNSS NMEA RMC message and prints the time, date, latitude and longitude to the console and the e-Paper display (partial updates) |
 | [Example21_9604_Satellite_SBD_WiFi_Gateway](./Example21_9604_Satellite_SBD_WiFi_Gateway) | With the Shield mounted on the RockBLOCK 9604: creates a WPA2 / WPA3 WiFi Access Point (SSID from the 9604 serial number, random password shown on the e-Paper) with a captive portal web page. Send and receive Iridium SBD messages from the page, which also shows the GNSS time, date and position. One page has the 'write' privileges; the others are read only. Uses Iridium credits! |
+| [Example22_9604_Ping](./Example22_9604_Ping) | With the Shield mounted on the RockBLOCK 9604: starts the 9604 as in Example20, waits for it to register on the LTE-M network and checks the PDP context. Then pings the server you enter on the console, and prints each result (host, IP address, round trip time, TTL) to the console and the e-Paper display (partial updates). Needs a SIM with a data plan |
+| [Example23_9604_GNSS_NTRIP_Caster](./Example23_9604_GNSS_NTRIP_Caster) | With the Shield mounted on the RockBLOCK 9604 and an RTK u-blox GNSS (e.g. ZED-F9P) on Qwiic: starts the 9604 as in Example20, connects to an NTRIP Caster over LTE-M and pushes the RTCM corrections to the GNSS. Prints the NAV-PVT latitude, longitude, height (hMSL), fix type, RTK carrier solution and horizontal accuracy to the console and the e-Paper display (partial updates). Needs a SIM with a data plan |
 
 ## Shield Pin Map (used by the examples)
 

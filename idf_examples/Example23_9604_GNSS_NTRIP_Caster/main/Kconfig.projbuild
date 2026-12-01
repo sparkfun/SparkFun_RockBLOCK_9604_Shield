@@ -1,0 +1,33 @@
+menu "Example Configuration"
+
+    config EXAMPLE_CASTER_HOST
+        string "NTRIP caster host"
+        default "rtk2go.com"
+        help
+            The NTRIP caster host name. E.g. rtk2go.com, caster.emlid.com or na.skylark.swiftnav.com
+
+    config EXAMPLE_CASTER_PORT
+        int "NTRIP caster port"
+        range 1 65535
+        default 2101
+
+    config EXAMPLE_MOUNT_POINT
+        string "NTRIP mount point"
+        default "bldr_SparkFun1"
+        help
+            The mount point you want to get data from
+
+    config EXAMPLE_CASTER_USER
+        string "NTRIP caster user name (blank if not required)"
+        default ""
+        help
+            RTK2Go: you must provide your own email address as the user name.
+            The user name is never printed.
+
+    config EXAMPLE_CASTER_PASSWORD
+        string "NTRIP caster password (blank if not required)"
+        default ""
+        help
+            The password is never printed.
+
+endmenu
