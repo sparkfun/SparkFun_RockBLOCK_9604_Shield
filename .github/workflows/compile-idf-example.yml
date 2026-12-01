@@ -1,0 +1,52 @@
+name: IDF Compile Test
+
+# Test-compile an ESP-IDF example for the ESP32-S3 on the RockBLOCK 9604 Shield, using the ESP-IDF
+# command line (idf.py). The components are fetched from the IDF Component Registry (see main/idf_component.yml)
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  compile-idf-example:
+    runs-on: ubuntu-latest
+
+    # Run the job inside the official Espressif ESP-IDF Docker image
+    # https://hub.docker.com/r/espressif/idf
+    container: espressif/idf:${{ matrix.idf_version }}
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        # The ESP-IDF versions to build with
+        # release-v5.3 is the minimum version supported by the SSD168x and Iridium 9604 components
+        idf_version:
+          - release-v5.3
+          - latest
+
+        # The target chip
+        target:
+          - esp32s3
+
+        # The example to build
+        example:
+          - Example22_9604_Ping
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Branch name
+        run: echo running on branch ${GITHUB_REF##*/}
+
+      - name: Compile IDF Example
+        shell: bash
+        run: |
+          # The container runs as root but the checkout is owned by the runner. Tell git that is OK
+          git config --global --add safe.directory '*'
+          # Set up the ESP-IDF environment (the container's entrypoint does not run in a GitHub Actions job)
+          . $IDF_PATH/export.sh
+          cd idf_examples/${{ matrix.example }}
+          idf.py set-target ${{ matrix.target }}
+          idf.py build

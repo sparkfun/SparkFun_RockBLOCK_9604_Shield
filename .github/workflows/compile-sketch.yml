@@ -1,0 +1,46 @@
+name: Compile Sketch
+
+# Test-compile an Arduino example for the ESP32-S3 on the RockBLOCK 9604 Shield
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  compile-sketch:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        board:
+          # ESP32-S3 (ESP32-S3-WROOM-1U-N16R8): ESP32S3 Dev Module, USB CDC On Boot Enabled, 16MB flash, OPI PSRAM
+          # https://github.com/espressif/arduino-esp32/blob/master/boards.txt
+          - fqbn: esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi
+            platforms: |
+              - name: esp32:esp32
+                source-url: https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Branch name
+        run: echo running on branch ${GITHUB_REF##*/}
+
+      - name: Compile Sketch
+        uses: arduino/compile-sketches@v1.1.0
+        with:
+          platforms: ${{ matrix.board.platforms }}
+          fqbn: ${{ matrix.board.fqbn }}
+          libraries: |
+            - source-url: https://github.com/sparkfun/SparkFun_Iridium_9604_Library.git
+            - name: SparkFun SSD168x Library
+            - name: SparkFun I2C Expander Arduino Library
+          sketch-paths: |
+            - examples/Example22_9604_Ping
+          enable-warnings-report: true
+          # Set enable-deltas-report to true to see the change in memory usage from the previous commit
+          enable-deltas-report: false
+          # verbose: true
