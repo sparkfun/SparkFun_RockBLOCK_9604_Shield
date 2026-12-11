@@ -5251,6 +5251,20 @@
 		)
 		(uuid "374955bc-5973-44a5-a2bc-503de7149a3f")
 	)
+	(text "3.3V is provided by the RT9058 linear regulator U4.\nUse must be limited to low current loads (e.g. pull-ups).\nCurrent draw higher than a few mA may cause the\nregulator to overheat when the Shield is powered\nfrom the barrel jack."
+		(exclude_from_sim no)
+		(at 188.214 105.664 0)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+				(bold yes)
+				(color 132 132 132 1)
+			)
+			(justify left)
+		)
+		(uuid "464df9c3-f6bc-4954-a746-6f8535a673e0")
+	)
 	(text "Open drain output"
 		(exclude_from_sim no)
 		(at 390.398 67.564 0)
@@ -5322,7 +5336,7 @@
 	)
 	(text "Breakouts"
 		(exclude_from_sim no)
-		(at 214.376 96.774 0)
+		(at 223.266 96.774 0)
 		(effects
 			(font
 				(size 3 3)
@@ -5547,7 +5561,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 107.95) (xy 213.36 109.22)
+			(xy 237.49 106.68) (xy 237.49 107.95)
 		)
 		(stroke
 			(width 0)
@@ -5598,7 +5612,7 @@
 	)
 	(polyline
 		(pts
-			(xy 185.42 140.97) (xy 238.76 140.97)
+			(xy 185.42 140.97) (xy 260.35 140.97)
 		)
 		(stroke
 			(width 0)
@@ -5659,7 +5673,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 124.46) (xy 214.63 124.46)
+			(xy 237.49 123.19) (xy 238.76 123.19)
 		)
 		(stroke
 			(width 0)
@@ -5699,7 +5713,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 119.38) (xy 214.63 119.38)
+			(xy 237.49 118.11) (xy 238.76 118.11)
 		)
 		(stroke
 			(width 0)
@@ -5869,7 +5883,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 116.84) (xy 214.63 116.84)
+			(xy 237.49 115.57) (xy 238.76 115.57)
 		)
 		(stroke
 			(width 0)
@@ -6039,7 +6053,7 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 109.22) (xy 213.36 109.22)
+			(xy 238.76 107.95) (xy 237.49 107.95)
 		)
 		(stroke
 			(width 0)
@@ -6705,7 +6719,7 @@
 	)
 	(polyline
 		(pts
-			(xy 238.76 140.97) (xy 238.76 91.44)
+			(xy 260.35 140.97) (xy 260.35 91.44)
 		)
 		(stroke
 			(width 0)
@@ -6807,7 +6821,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 127) (xy 213.36 128.27)
+			(xy 237.49 125.73) (xy 237.49 127)
 		)
 		(stroke
 			(width 0)
@@ -6948,7 +6962,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 111.76) (xy 214.63 111.76)
+			(xy 237.49 110.49) (xy 238.76 110.49)
 		)
 		(stroke
 			(width 0)
@@ -6998,7 +7012,7 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 127) (xy 213.36 127)
+			(xy 238.76 125.73) (xy 237.49 125.73)
 		)
 		(stroke
 			(width 0)
@@ -7199,7 +7213,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 114.3) (xy 214.63 114.3)
+			(xy 237.49 113.03) (xy 238.76 113.03)
 		)
 		(stroke
 			(width 0)
@@ -7260,7 +7274,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 121.92) (xy 214.63 121.92)
+			(xy 237.49 120.65) (xy 238.76 120.65)
 		)
 		(stroke
 			(width 0)
@@ -7784,7 +7798,7 @@
 	)
 	(global_label "~{BOOT}"
 		(shape output)
-		(at 213.36 119.38 180)
+		(at 237.49 118.11 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7794,7 +7808,7 @@
 		)
 		(uuid "696ba3a3-0d24-44a4-ac01-0c87d2963053")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.4762 119.38 0)
+			(at 229.6062 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7904,7 +7918,7 @@
 	)
 	(global_label "PA12"
 		(shape bidirectional)
-		(at 213.36 114.3 180)
+		(at 237.49 113.03 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7914,7 +7928,7 @@
 		)
 		(uuid "7f5d15c8-9e63-4898-8f9c-b8c262ecdd12")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 204.4859 114.3 0)
+			(at 228.6159 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7928,7 +7942,7 @@
 	)
 	(global_label "~{RESET}"
 		(shape output)
-		(at 213.36 116.84 180)
+		(at 237.49 115.57 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7938,7 +7952,7 @@
 		)
 		(uuid "7f875f2a-5436-49dc-8ed9-e148b5f5fcb0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 204.6297 116.84 0)
+			(at 228.7597 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8168,7 +8182,7 @@
 	)
 	(global_label "PB0"
 		(shape bidirectional)
-		(at 213.36 111.76 180)
+		(at 237.49 110.49 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8178,7 +8192,7 @@
 		)
 		(uuid "a8ab16fa-3f4f-4a7b-8f54-f08087a10ee3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.514 111.76 0)
+			(at 229.644 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8576,7 +8590,7 @@
 	)
 	(global_label "RB_PWR"
 		(shape output)
-		(at 213.36 124.46 180)
+		(at 237.49 123.19 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8586,7 +8600,7 @@
 		)
 		(uuid "e2317f2b-67ec-4765-a4c7-9b13c028b47a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 202.8758 124.46 0)
+			(at 227.0058 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8624,7 +8638,7 @@
 	)
 	(global_label "~{WAKE}"
 		(shape output)
-		(at 213.36 121.92 180)
+		(at 237.49 120.65 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8634,7 +8648,7 @@
 		)
 		(uuid "ec77da1f-ce34-4705-a95f-b161dfa8053e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.4158 121.92 0)
+			(at 229.5458 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11331,7 +11345,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:3.3V")
-		(at 213.36 107.95 0)
+		(at 237.49 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11342,7 +11356,7 @@
 		(fields_autoplaced yes)
 		(uuid "70278d1c-a199-4bdb-b2c2-786616c3e415")
 		(property "Reference" "#PWR0194"
-			(at 213.36 111.76 0)
+			(at 237.49 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11353,7 +11367,7 @@
 			)
 		)
 		(property "Value" "3.3V"
-			(at 213.36 104.14 0)
+			(at 237.49 102.87 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -11363,7 +11377,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 213.36 107.95 0)
+			(at 237.49 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11374,7 +11388,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 213.36 107.95 0)
+			(at 237.49 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11385,7 +11399,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"3.3V\""
-			(at 213.36 114.3 0)
+			(at 237.49 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12992,7 +13006,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-Connector:Conn_01x08_P2.54mm")
-		(at 219.71 116.84 0)
+		(at 243.84 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13003,7 +13017,7 @@
 		(fields_autoplaced yes)
 		(uuid "a5793eb4-6835-418d-8faa-e117eace6ba0")
 		(property "Reference" "J15"
-			(at 222.25 116.8399 0)
+			(at 246.38 115.5699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13014,7 +13028,7 @@
 			)
 		)
 		(property "Value" "Conn_01x08"
-			(at 222.25 119.3799 0)
+			(at 246.38 118.1099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13025,7 +13039,7 @@
 			)
 		)
 		(property "Footprint" "SparkFun-Connector:1x08_P2.54mm"
-			(at 219.71 132.08 0)
+			(at 243.84 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13036,7 +13050,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 219.71 134.62 0)
+			(at 243.84 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13047,7 +13061,7 @@
 			)
 		)
 		(property "Description" "Basic 0.1\" PTH"
-			(at 219.71 137.16 0)
+			(at 243.84 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15426,7 +15440,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 213.36 128.27 0)
+		(at 237.49 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15437,7 +15451,7 @@
 		(fields_autoplaced yes)
 		(uuid "f1464714-c85f-4fc7-8f67-0a3b6d0ba12e")
 		(property "Reference" "#PWR0191"
-			(at 213.36 134.62 0)
+			(at 237.49 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15448,7 +15462,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 213.36 132.08 0)
+			(at 237.49 130.81 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -15458,7 +15472,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 213.36 128.27 0)
+			(at 237.49 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15469,7 +15483,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 213.36 128.27 0)
+			(at 237.49 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15480,7 +15494,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 213.36 137.16 0)
+			(at 237.49 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
