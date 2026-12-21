@@ -6,7 +6,7 @@
 	(paper "USLedger")
 	(title_block
 		(title "SparkFun RockBLOCK 9604 Shield")
-		(date "2026-12-16")
+		(date "2026-12-21")
 		(rev "v1.0")
 		(company "SparkFun Electronics")
 		(comment 1 "Designed by: P.C.")
@@ -15062,7 +15062,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "SparkFun-RF:SMA_EdgeMount_8mm"
+		(symbol "SparkFun-RF:RP-SMA_EdgeMount"
 			(pin_numbers
 				(hide yes)
 			)
@@ -15085,8 +15085,8 @@
 					)
 				)
 			)
-			(property "Value" "SMA_Edge"
-				(at 3.81 0 90)
+			(property "Value" "RP-SMA_Edge"
+				(at 2.921 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -15095,40 +15095,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SparkFun-Connector:SMA_Edge_8mm"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://cdn.sparkfun.com/assets/c/2/9/a/7/SMA-KE-347C-H13.5-1.pdf"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "SMA PCB Edge Mount connector"
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "PROD_ID" "CONN-19593"
+			(property "Footprint" "SparkFun-Connector:RP-SMA_Edge"
 				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -15139,7 +15106,40 @@
 					)
 				)
 			)
-			(property "ki_keywords" "SparkFun SMA coxaial connector antenna"
+			(property "Datasheet" "https://www.sparkfun.com/datasheets/Wireless/Antenna/RPSMA-Connector.pdf"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Reverse Polarized SMA PCB Edge Mount connector"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PROD_ID" "CONN-00827"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "SparkFun Rever Polarized RP SMA coaxial connector antenna"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -15161,7 +15161,7 @@
 					)
 				)
 			)
-			(symbol "SMA_EdgeMount_8mm_0_1"
+			(symbol "RP-SMA_EdgeMount_0_1"
 				(polyline
 					(pts
 						(xy -2.54 0) (xy -0.508 0)
@@ -15222,7 +15222,7 @@
 					)
 				)
 			)
-			(symbol "SMA_EdgeMount_8mm_1_1"
+			(symbol "RP-SMA_EdgeMount_1_1"
 				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -30366,15 +30366,15 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-RF:SMA_EdgeMount_8mm")
+		(lib_id "SparkFun-RF:RP-SMA_EdgeMount")
 		(at 114.3 59.69 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "181e141a-7184-41a9-a948-524394d055cc")
@@ -30388,7 +30388,7 @@
 				)
 			)
 		)
-		(property "Value" "SMA_Edge"
+		(property "Value" "RP-SMA_Edge"
 			(at 114.6174 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30398,8 +30398,8 @@
 				)
 			)
 		)
-		(property "Footprint" "SparkFun-Connector:SMA_Edge_8mm"
-			(at 114.3 69.85 0)
+		(property "Footprint" "SparkFun-Connector:RP-SMA_Edge"
+			(at 114.3 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30409,7 +30409,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.sparkfun.com/assets/c/2/9/a/7/SMA-KE-347C-H13.5-1.pdf"
+		(property "Datasheet" "https://www.sparkfun.com/datasheets/Wireless/Antenna/RPSMA-Connector.pdf"
 			(at 114.3 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -30420,7 +30420,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA PCB Edge Mount connector"
+		(property "Description" "Reverse Polarized SMA PCB Edge Mount connector"
 			(at 114.3 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -30431,8 +30431,8 @@
 				)
 			)
 		)
-		(property "PROD_ID" "CONN-19593"
-			(at 114.3 67.31 0)
+		(property "PROD_ID" "CONN-00827"
+			(at 114.3 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
