@@ -9,7 +9,7 @@
 	(paper "USLetter")
 	(title_block
 		(title "SparkFun RockBLOCK 9604 Shield")
-		(date "2026-12-11")
+		(date "2026-12-21")
 		(rev "v1.0")
 		(company "SparkFun Electronics")
 		(comment 1 "Designed by: P.C.")
@@ -12113,6 +12113,12 @@
 		(path "/e8afb2f7-2f88-4314-bd24-77f3167fedaf")
 		(sheetname "/")
 		(sheetfile "SparkFun_RockBLOCK_9604_Shield.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "PWR" "GNDBREAK" "GND")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18438,14 +18444,14 @@
 			)
 		)
 	)
-	(footprint "SparkFun-Connector:SMA_Edge_8mm"
+	(footprint "SparkFun-Connector:RP-SMA_Edge"
 		(layer "F.Cu")
 		(uuid "67cbcc76-3049-484e-b36d-a7e77f038153")
 		(at 164.57 122.150343 180)
 		(descr "SMA Antenna Connector")
 		(tags "SparkFun")
 		(property "Reference" "J8"
-			(at 0 2.6 180)
+			(at 0 2.5 180)
 			(layer "F.Fab")
 			(uuid "158e89e3-faa0-4f06-8164-60292133e5ad")
 			(effects
@@ -18456,8 +18462,8 @@
 				)
 			)
 		)
-		(property "Value" "SMA_Edge"
-			(at 0 3.4 180)
+		(property "Value" "RP-SMA_Edge"
+			(at 0 3.3 180)
 			(layer "F.Fab")
 			(uuid "0e5a9646-8e00-4280-9137-ed4281d54293")
 			(effects
@@ -18468,20 +18474,20 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.sparkfun.com/assets/c/2/9/a/7/SMA-KE-347C-H13.5-1.pdf"
-			(at 0 0 180)
+		(property "Datasheet" "https://www.sparkfun.com/datasheets/Wireless/Antenna/RPSMA-Connector.pdf"
+			(at 0 5.5 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "df470122-4a3e-4842-8b8f-1db7a4798463")
 			(effects
 				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.1)
 				)
 			)
 		)
-		(property "Description" "SMA PCB Edge Mount connector"
+		(property "Description" "Reverse Polarized SMA PCB Edge Mount connector"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18494,12 +18500,12 @@
 				)
 			)
 		)
-		(property "PROD_ID" "CONN-19593"
+		(property "PROD_ID" "CONN-00827"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ff3407ec-b574-468b-bf5e-561a93128c56")
+			(uuid "e76dbe6b-e810-4981-97b7-47dc84b96a4b")
 			(effects
 				(font
 					(size 1 1)
@@ -18517,11 +18523,11 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd exclude_from_pos_files exclude_from_bom)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start 3.5 2.2)
-			(end -3.5 -2.2)
+			(start -3.556 -2.286)
+			(end 3.556 2.286)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -18549,46 +18555,6 @@
 			)
 			(layer "F.Fab")
 			(uuid "b8c2b007-40cb-4b41-9cfb-0410361e5f12")
-		)
-		(fp_line
-			(start 3.177711 -9.399614)
-			(end 2.669711 -9.145614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "d2be88d7-c859-4a71-811c-4c151ae58ceb")
-		)
-		(fp_line
-			(start 3.177711 -9.907614)
-			(end 2.669711 -9.653614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "136d2cce-6f9d-4f64-9ede-1a91b1a46b24")
-		)
-		(fp_line
-			(start 3.177711 -10.415614)
-			(end 2.669711 -10.161614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "018f4044-72e0-4452-bf3c-35cdb2590e8a")
-		)
-		(fp_line
-			(start 3.177711 -10.415614)
-			(end -3.172289 -10.415614)
-			(stroke
-				(width 0.0254)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "65a3365b-6cc4-4d24-83f6-7b0793efe924")
 		)
 		(fp_line
 			(start 3.175 -5.842)
@@ -18661,54 +18627,14 @@
 			(uuid "0169c0a3-03ec-4bb1-a34b-c2d7f13817f7")
 		)
 		(fp_line
-			(start 2.669711 -9.145614)
-			(end 3.177711 -8.891614)
+			(start 3.175 -8.89)
+			(end -3.175 -8.89)
 			(stroke
-				(width 0.0762)
+				(width 0.0254)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "9cdfd23a-4da6-46e9-9880-1a26b6027c6e")
-		)
-		(fp_line
-			(start 2.669711 -9.653614)
-			(end 3.177711 -9.399614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "65d57919-b61c-41a0-94f5-604613bea731")
-		)
-		(fp_line
-			(start 2.669711 -10.161614)
-			(end 3.177711 -9.907614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "e78ba9ce-c12a-4d8f-95d2-d8b4665e8a5f")
-		)
-		(fp_line
-			(start 2.669711 -10.669614)
-			(end 3.177711 -10.415614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "93dfa78f-8c81-45be-9096-629189c4112d")
-		)
-		(fp_line
-			(start 2.669711 -11.406214)
-			(end 2.669711 -10.669614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "0c691642-9c2c-4bf0-856b-96e675961fea")
+			(uuid "65a3365b-6cc4-4d24-83f6-7b0793efe924")
 		)
 		(fp_line
 			(start 2.667 -5.588)
@@ -18791,84 +18717,34 @@
 			(uuid "58f827be-3af6-4011-9a5d-99e39226dd6d")
 		)
 		(fp_line
-			(start -2.664289 -9.145614)
-			(end 3.177711 -9.399614)
-			(stroke
-				(width 0.0254)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "45e154c1-2666-49e0-aa18-48d2ef0bfb47")
-		)
-		(fp_line
-			(start -2.664289 -9.653614)
-			(end 3.177711 -9.907614)
-			(stroke
-				(width 0.0254)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "acf3289a-e47f-4388-bbc3-67e1c030f44a")
-		)
-		(fp_line
-			(start -2.664289 -9.653614)
-			(end -3.172289 -9.907614)
+			(start 2.667 -9.8806)
+			(end 2.667 -9.144)
 			(stroke
 				(width 0.0762)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "81b966b9-65d9-49e5-8ef7-884aecf3cd0f")
+			(uuid "65d57919-b61c-41a0-94f5-604613bea731")
 		)
 		(fp_line
-			(start -2.664289 -10.161614)
-			(end 3.177711 -10.415614)
-			(stroke
-				(width 0.0254)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "bd8cc2a2-fbca-4772-8781-5c50575dbfaa")
-		)
-		(fp_line
-			(start -2.664289 -10.161614)
-			(end -3.172289 -10.415614)
+			(start 0 -10.58)
+			(end 0.4 -9.906)
 			(stroke
 				(width 0.0762)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "1a4d1b44-cd9d-462c-a3c8-5bfeebfc635d")
+			(uuid "9cdfd23a-4da6-46e9-9880-1a26b6027c6e")
 		)
 		(fp_line
-			(start -2.664289 -10.669614)
-			(end 2.669711 -10.669614)
+			(start -0.4 -9.906)
+			(end 0 -10.58)
 			(stroke
 				(width 0.0762)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "c660c7f6-cc8d-462d-ae07-46c42a9c2e15")
-		)
-		(fp_line
-			(start -2.664289 -10.669614)
-			(end -2.664289 -11.406214)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "42c1169a-3b55-431f-b626-aa1e9dcb84c9")
-		)
-		(fp_line
-			(start -2.664289 -11.406214)
-			(end 2.669711 -11.406214)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "e80d7d6c-ba24-41ef-98d8-e374a684bbb8")
+			(uuid "0c691642-9c2c-4bf0-856b-96e675961fea")
 		)
 		(fp_line
 			(start -2.667 -3.5814)
@@ -19011,74 +18887,34 @@
 			(uuid "46a570a6-1532-495f-9922-7ae04edeadbf")
 		)
 		(fp_line
-			(start -3.172289 -8.891614)
-			(end 2.669711 -9.145614)
-			(stroke
-				(width 0.0254)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "3ffb9d77-8d3e-4958-a645-4437ac02020c")
-		)
-		(fp_line
-			(start -3.172289 -9.399614)
-			(end 2.669711 -9.653614)
-			(stroke
-				(width 0.0254)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "fdb6a2e7-6658-4717-a0a9-6385647e1cdb")
-		)
-		(fp_line
-			(start -3.172289 -9.399614)
-			(end -2.664289 -9.145614)
+			(start -2.667 -9.144)
+			(end 2.667 -9.144)
 			(stroke
 				(width 0.0762)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "25dc0d21-c607-4b44-94aa-4dbb2053a671")
+			(uuid "d2be88d7-c859-4a71-811c-4c151ae58ceb")
 		)
 		(fp_line
-			(start -3.172289 -9.399614)
-			(end -2.664289 -9.653614)
+			(start -2.667 -9.144)
+			(end -2.667 -9.8806)
 			(stroke
 				(width 0.0762)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "8cef0039-986e-4c20-87e3-644217a92580")
+			(uuid "018f4044-72e0-4452-bf3c-35cdb2590e8a")
 		)
 		(fp_line
-			(start -3.172289 -9.907614)
-			(end 2.669711 -10.161614)
-			(stroke
-				(width 0.0254)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "59db2c69-23bb-4578-93fe-9623e393a17f")
-		)
-		(fp_line
-			(start -3.172289 -9.907614)
-			(end -2.664289 -10.161614)
+			(start -2.667 -9.8806)
+			(end 2.667 -9.8806)
 			(stroke
 				(width 0.0762)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "b11e4e53-7e6e-435d-9094-50d2deaa634e")
-		)
-		(fp_line
-			(start -3.172289 -10.415614)
-			(end -2.664289 -10.669614)
-			(stroke
-				(width 0.0762)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "113e8d0c-ffdc-4eef-93d8-95e705d0ad2a")
+			(uuid "136d2cce-6f9d-4f64-9ede-1a91b1a46b24")
 		)
 		(fp_line
 			(start -3.175 -5.842)
@@ -19337,15 +19173,15 @@
 			(uuid "13093184-55bc-4e5f-b66c-45caff30d4e5")
 		)
 		(embedded_fonts no)
-		(model "${SPARKFUN_KICAD_LIBRARY}/3dmodels/Connector.3dshapes/SMA-Edge-8mm.step"
+		(model "${SPARKFUN_KICAD_LIBRARY}/3dmodels/Connector.3dshapes/RP-SMA-Edge.step"
 			(offset
-				(xyz 0 3.9 0.66)
+				(xyz 0 2.5 0.7)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -0)
+				(xyz 0 0 0)
 			)
 		)
 	)
